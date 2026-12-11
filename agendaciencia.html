@@ -25,7 +25,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <style>
 header{background:var(--band);color:#fff;position:relative;overflow:hidden}
 header::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 20%,#fff9,transparent),radial-gradient(1px 1px at 32% 70%,#fff7,transparent),radial-gradient(1.5px 1.5px at 48% 12%,#fff8,transparent),radial-gradient(1px 1px at 66% 40%,#fff6,transparent),radial-gradient(1.5px 1.5px at 84% 80%,#fff7,transparent),radial-gradient(1px 1px at 92% 18%,#fff8,transparent),radial-gradient(circle at 85% 30%,rgba(252,209,22,.14),transparent 45%);pointer-events:none}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:40px 20px 30px;align-items:center}
+.topbar{position:relative;padding:18px 20px 0}
+.brandlogo{display:block;height:clamp(84px,12vw,124px);width:auto;max-width:100%}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:18px 20px 30px;align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .kick{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--sun);font-size:15px;margin-bottom:10px}
 .kick.sub{font:700 clamp(20px,2.6vw,26px)/1.2 "Red Hat Display",sans-serif;margin:12px 0 0}
@@ -62,6 +64,24 @@ header h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:-.015e
 .maphint{position:absolute;left:0;bottom:0;font-size:13px;color:#9fb0d6}
 </style>
 <header>
+ <div class="wrap topbar"><svg class="brandlogo" viewBox="0 0 700 200" role="img" aria-label="ECC · Eventos Colombianos en Ciencias">
+
+<g transform="translate(10 0)">
+
+<g transform="translate(100 108)" stroke="#0b2a5b" stroke-width="6" stroke-linejoin="round">
+ <path d="M-36 -62L0 -83L36 -62L36 -21L0 0L-36 -21Z" fill="#fcd116"/>
+ <path d="M-72 0L-36 -21L0 0L0 41L-36 62L-72 41Z" fill="#1f5fd1"/>
+ <path d="M0 0L36 -21L72 0L72 41L36 62L0 41Z" fill="#d81e2c"/>
+ <circle r="10" fill="#fff"/>
+ <circle cx="0" cy="-42" r="6" fill="#0b2a5b" stroke="none"/>
+ <circle cx="-36" cy="20" r="6" fill="#fff" stroke="none"/>
+ <circle cx="36" cy="20" r="6" fill="#fff" stroke="none"/>
+</g>
+</g>
+<text x="215" y="100" fill="#fff" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="4">ECC</text>
+<text x="218" y="138" fill="#fff" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="23" font-weight="700">Eventos Colombianos en Ciencias</text>
+<text x="218" y="166" fill="#fcd116" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="17" font-weight="600">Agenda científica</text>
+</svg></div>
  <div class="wrap hero">
   <div>
    <h1>Eventos Colombianos en Ciencias</h1>
