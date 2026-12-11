@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eventos Colombianos en Ciencias</title>
-<meta name="claude:search" content="Eventos Colombianos en Ciencias, agenda visual de eventos de ciencias naturales en Colombia: congresos, simposios, escuelas y talleres de matemáticas, física, química, biología, ciencias de la Tierra y astronomía. Mapa de Colombia con las ciudades sede, línea de tiempo de los próximos 12 meses, tarjetas por rama con colores e íconos y cuenta regresiva. Incluye un formulario para proponer eventos nuevos, que se revisan antes de publicarse. Se busca por texto y se filtra por rama, ciudad, institución, tipo, mes y convocatorias abiertas.">
+<meta name="claude:search" content="Eventos Colombianos en Ciencias, agenda visual de eventos de ciencias naturales en Colombia: congresos, simposios, escuelas y talleres de matemáticas, física, química, biología, ciencias de la Tierra, astronomía y farmacia. Mapa de Colombia con las ciudades sede, línea de tiempo de los próximos 12 meses, tarjetas por rama con colores e íconos y cuenta regresiva. Incluye un formulario para proponer eventos nuevos, que se revisan antes de publicarse. Se busca por texto y se filtra por rama, ciudad, institución, tipo, mes y convocatorias abiertas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#070d1f);--card:light-dark(#fff,#101935);--ink:light-dark(#0e1630,#e8ecf6);--mute:light-dark(#56607a,#9aa4bf);--line:light-dark(#dde2ec,#24305a);--band:#0b2a5b;--band2:#06183a;--sun:#fcd116;--red:light-dark(#c4101f,#ff5a66);--chip:light-dark(#eef1f7,#1a2550);--neu:light-dark(#0b2a5b,#84b9f3);--b0:light-dark(#257de0,#338ced);--k0:#fff;--b1:light-dark(#f47230,#e76624);--k1:#1f0e00;--b2:light-dark(#00b894,#00a888);--k2:#03211a;--b3:light-dark(#f2a600,#d28e05);--k3:#1f1500;--b4:light-dark(#ee7fac,#e24d8b);--k4:#2a0715;--b5:light-dark(#008a17,#0aac23);--k5:light-dark(#fff,#04200a)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#070d1f);--card:light-dark(#fff,#101935);--ink:light-dark(#0e1630,#e8ecf6);--mute:light-dark(#56607a,#9aa4bf);--line:light-dark(#dde2ec,#24305a);--band:#0b2a5b;--band2:#06183a;--sun:#fcd116;--red:light-dark(#c4101f,#ff5a66);--chip:light-dark(#eef1f7,#1a2550);--neu:light-dark(#0b2a5b,#84b9f3);--b0:light-dark(#257de0,#338ced);--k0:#fff;--b1:light-dark(#f47230,#e76624);--k1:#1f0e00;--b2:light-dark(#00b894,#00a888);--k2:#03211a;--b3:light-dark(#f2a600,#d28e05);--k3:#1f1500;--b4:light-dark(#ee7fac,#e24d8b);--k4:#2a0715;--b5:light-dark(#008a17,#0aac23);--k5:light-dark(#fff,#04200a);--b6:light-dark(#6a4ce2,#9887ef);--k6:light-dark(#fff,#140a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
@@ -84,7 +84,7 @@ header h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:-.015e
 <text x="218" y="138" fill="#fff" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="23" font-weight="700">Eventos Colombianos en Ciencias</text>
 <text x="218" y="166" fill="#fcd116" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="17" font-weight="600">Agenda científica</text>
 </svg></h1>
-   <p class="lead">Congresos, simposios, escuelas y talleres de matemáticas, física, química, biología, ciencias de la Tierra y astronomía en todo el país.</p>
+   <p class="lead">Congresos, simposios, escuelas y talleres de matemáticas, física, química, biología, ciencias de la Tierra, astronomía y farmacia en todo el país.</p>
    <form class="search" id="f" role="search">
     <input id="q" type="search" placeholder="Ej.: botánica, Medellín, exoplanetas, Universidad Nacional" aria-label="Buscar eventos" autocomplete="off">
     <button type="submit">Buscar</button>
@@ -108,8 +108,9 @@ header h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:-.015e
 </header>
 
 <style>
-.branches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:-22px;position:relative}
-@media(max-width:980px){.branches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.branches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:-22px;position:relative}
+@media(max-width:1100px){.branches{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.branches{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.branches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .br{border:0;border-radius:16px;padding:16px 14px;text-align:left;cursor:pointer;color:var(--k,#fff);background:var(--c);min-height:120px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 22px rgba(11,42,91,.18);transition:transform .15s}
 .br:hover{transform:translateY(-2px)}
@@ -316,7 +317,7 @@ dialog#prop::backdrop{background:rgba(6,24,58,.6)}
   </div>
   <div>
    <h2>Qué entra aquí</h2>
-   <p>Solo ciencias naturales o básicas: matemáticas (con estadística), física, química (con ciencia de materiales), biología (con ecología y genética), ciencias de la Tierra y del mar, y astronomía. El mapa es esquemático.</p>
+   <p>Ciencias naturales o básicas: matemáticas (con estadística), física, química (con ciencia de materiales), biología (con ecología y genética), ciencias de la Tierra y del mar, astronomía, y farmacia (ciencias farmacéuticas y farmacología). El mapa es esquemático.</p>
   </div>
  </div>
 </footer>
@@ -329,9 +330,10 @@ const IC={
 "Química":'<path d="M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7 15h10"/>',
 "Biología":'<path d="M5 20C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 20l9-9"/>',
 "Ciencias de la Tierra":'<path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M7.5 10.5l1.5 1.5 1.5-1.5"/>',
-"Astronomía":'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/>'
+"Astronomía":'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/>',
+"Farmacia":'<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'
 };
-const COL={"Matemáticas":"var(--b0);--k:var(--k0)","Física":"var(--b1);--k:var(--k1)","Química":"var(--b2);--k:var(--k2)","Ciencias de la Tierra":"var(--b3);--k:var(--k3)","Astronomía":"var(--b4);--k:var(--k4)","Biología":"var(--b5);--k:var(--k5)"};
+const COL={"Matemáticas":"var(--b0);--k:var(--k0)","Física":"var(--b1);--k:var(--k1)","Química":"var(--b2);--k:var(--k2)","Ciencias de la Tierra":"var(--b3);--k:var(--k3)","Astronomía":"var(--b4);--k:var(--k4)","Biología":"var(--b5);--k:var(--k5)","Farmacia":"var(--b6);--k:var(--k6)"};
 const SW=a=>"var(--b"+AREAS0.indexOf(a)+")";
 const AREAS=Object.keys(COL),AREAS0=AREAS;
 const icon=(a,cls="i")=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[a]||'<circle cx="12" cy="12" r="6"/>')+'</svg>';

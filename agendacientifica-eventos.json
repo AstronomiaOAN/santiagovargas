@@ -316,6 +316,73 @@
 "cierre": "",
 "url": "https://acictios.org/xviii-congreso-colombiano-de-ictiologia-circular-2/",
 "agregado": "2026-12-11"
+},
+{
+"id": "cnqfc-talento-2027",
+"titulo": "Talento Farmacéutico para los retos del país",
+"tipo": "Encuentro",
+"area": "Farmacia",
+"disciplina": "Ciencias farmacéuticas",
+"temas": [
+"profesión farmacéutica",
+"medicamentos",
+"talento"
+],
+"institucion": "Colegio Nacional de Químicos Farmacéuticos de Colombia",
+"ciudad": "Cali",
+"inicio": "",
+"fin": "",
+"fechaTexto": "Segundo semestre de 2027 (fecha por confirmar)",
+"mes": "2027-12",
+"modalidad": "Presencial",
+"convocatoria": "",
+"cierre": "",
+"url": "https://www.cnqfcolombia.org/eventos-noticias/",
+"agregado": "2026-12-11"
+},
+{
+"id": "asocolfarma-2026",
+"titulo": "Congreso Internacional ASOCOLFARMA 2026",
+"tipo": "Congreso",
+"area": "Farmacia",
+"disciplina": "Farmacología",
+"temas": [
+"farmacología",
+"medicamentos",
+"regulación"
+],
+"institucion": "ASOCOLFARMA",
+"ciudad": "Pereira",
+"inicio": "2026-08-30",
+"fin": "2026-09-02",
+"fechaTexto": "",
+"modalidad": "Presencial",
+"convocatoria": "",
+"cierre": "",
+"url": "https://www.cnqfcolombia.org/eventos-noticias/",
+"agregado": "2026-12-11"
+},
+{
+"id": "estudiantes-qf-xxv",
+"titulo": "XXV Congreso Nacional de Estudiantes de Química Farmacéutica",
+"tipo": "Congreso",
+"area": "Farmacia",
+"disciplina": "Química farmacéutica",
+"temas": [
+"química farmacéutica",
+"estudiantes",
+"investigación"
+],
+"institucion": "Universidad Icesi",
+"ciudad": "Cali",
+"inicio": "2026-10-08",
+"fin": "",
+"fechaTexto": "",
+"modalidad": "Presencial",
+"convocatoria": "",
+"cierre": "",
+"url": "https://www.icesi.edu.co/eventos/xxv-congreso-nacional-estudiantes-quimica-farmaceutica-2026/",
+"agregado": "2026-12-11"
 }
 ]
 }
