@@ -25,9 +25,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <style>
 header{background:var(--band);color:#fff;position:relative;overflow:hidden}
 header::before{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 20%,#fff9,transparent),radial-gradient(1px 1px at 32% 70%,#fff7,transparent),radial-gradient(1.5px 1.5px at 48% 12%,#fff8,transparent),radial-gradient(1px 1px at 66% 40%,#fff6,transparent),radial-gradient(1.5px 1.5px at 84% 80%,#fff7,transparent),radial-gradient(1px 1px at 92% 18%,#fff8,transparent),radial-gradient(circle at 85% 30%,rgba(252,209,22,.14),transparent 45%);pointer-events:none}
-.topbar{position:relative;padding:18px 20px 0}
-.brandlogo{display:block;height:clamp(84px,12vw,124px);width:auto;max-width:100%}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:18px 20px 30px;align-items:center}
+.lh{margin:0;line-height:0}
+.brandlogo{display:block;width:min(100%,640px);height:auto;margin-left:-8px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding:30px 20px 30px;align-items:center}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .kick{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--sun);font-size:15px;margin-bottom:10px}
 .kick.sub{font:700 clamp(20px,2.6vw,26px)/1.2 "Red Hat Display",sans-serif;margin:12px 0 0}
@@ -64,7 +64,9 @@ header h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:-.015e
 .maphint{position:absolute;left:0;bottom:0;font-size:13px;color:#9fb0d6}
 </style>
 <header>
- <div class="wrap topbar"><svg class="brandlogo" viewBox="0 0 700 200" role="img" aria-label="ECC · Eventos Colombianos en Ciencias">
+ <div class="wrap hero">
+  <div>
+   <h1 class="lh"><svg class="brandlogo" viewBox="0 0 700 200" role="img" aria-label="ECC · Eventos Colombianos en Ciencias">
 
 <g transform="translate(10 0)">
 
@@ -81,11 +83,7 @@ header h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;letter-spacing:-.015e
 <text x="215" y="100" fill="#fff" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="4">ECC</text>
 <text x="218" y="138" fill="#fff" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="23" font-weight="700">Eventos Colombianos en Ciencias</text>
 <text x="218" y="166" fill="#fcd116" font-family="'Red Hat Display','Montserrat','Segoe UI',Arial,sans-serif" font-size="17" font-weight="600">Agenda científica</text>
-</svg></div>
- <div class="wrap hero">
-  <div>
-   <h1>Eventos Colombianos en Ciencias</h1>
-   <div class="kick sub">Agenda científica</div>
+</svg></h1>
    <p class="lead">Congresos, simposios, escuelas y talleres de matemáticas, física, química, biología, ciencias de la Tierra y astronomía en todo el país.</p>
    <form class="search" id="f" role="search">
     <input id="q" type="search" placeholder="Ej.: botánica, Medellín, exoplanetas, Universidad Nacional" aria-label="Buscar eventos" autocomplete="off">
