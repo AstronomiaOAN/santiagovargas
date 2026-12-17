@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ciencia al día · versión B</title>
-<meta name="claude:search" content="Versión de prueba de Ciencia al día, la agenda científica de Colombia, con aspecto de periódico diario de fondo claro. Muestra el evento destacado, las convocatorias que cierran pronto y una lista, un calendario mensual y un mapa de eventos de ciencias naturales y farmacia. Cada evento se puede guardar, añadir a Google Calendar o compartir por WhatsApp.">
+<meta name="claude:search" content="Versión de prueba de Ciencia al día, la agenda científica de Colombia, con aspecto de periódico diario de fondo claro. Muestra el evento destacado, las convocatorias que cierran pronto, recuadros de colores con íconos por rama, una línea de tiempo de 12 meses, un mapa, una lista y un calendario mensual de eventos de ciencias naturales y farmacia. Cada evento se puede guardar, añadir a Google Calendar o compartir por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#111214);--ink:light-dark(#111111,#f2f2f0);--mute:light-dark(#5b5b5b,#a7a7a2);--rule:light-dark(#111111,#e9e9e4);--hair:light-dark(#dedcd6,#2c2d30);--soft:light-dark(#f4f3ef,#1b1c1f);--hl:#ffd400;--blue:light-dark(#1747d6,#7aa2ff);--red:light-dark(#d81e2c,#ff6b74);
---b0:light-dark(#257de0,#338ced);--b1:light-dark(#f47230,#e76624);--b2:light-dark(#00b894,#00a888);--b3:light-dark(#f2a600,#d28e05);--b4:light-dark(#ee7fac,#e24d8b);--b5:light-dark(#008a17,#0aac23);--b6:light-dark(#6a4ce2,#9887ef)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--paper:#ffffff;--ink:#111111;--mute:#5b5b5b;--rule:#111111;--hair:#dedcd6;--soft:#f4f3ef;--hl:#ffd400;--blue:#1747d6;--red:#d81e2c;
+--b0:#257de0;--b1:#f47230;--b2:#00b894;--b3:#f2a600;--b4:#ee7fac;--b5:#008a17;--b6:#6a4ce2;--paper2:#faf8f3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper2);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
 a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -80,6 +79,46 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </section>
 
 <style>
+.sec{padding:26px 20px;border-bottom:1px solid var(--rule)}
+.sec>h2{font-size:28px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec>h2 small{font:500 14px "Public Sans",sans-serif;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{position:relative;overflow:hidden;border:2px solid var(--ink);background:var(--c);color:var(--k);text-align:left;padding:14px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile svg.bg{position:absolute;right:-18px;bottom:-22px;width:120px;height:120px;opacity:.18}
+.tile b{font:900 34px/1 Fraunces,serif;color:var(--k)}
+.tile span{font-weight:700;font-size:15px;position:relative}
+.tile .ttop{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.tiles.some .tile[aria-pressed=false]{filter:grayscale(.85);opacity:.55}
+.tl{position:relative;height:96px;margin-top:16px}
+.tl .axis{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--ink)}
+.tl .tick{position:absolute;top:42px;width:1px;height:14px;background:var(--ink)}
+.tl .mo{position:absolute;top:62px;font-size:12px;font-weight:700;text-transform:uppercase;transform:translateX(-50%)}
+.tl .today{position:absolute;top:18px;bottom:34px;width:2px;background:var(--red)}
+.tl .today::after{content:"hoy";position:absolute;top:-16px;left:4px;font-size:11px;color:var(--red);font-weight:700}
+.tl .pt{position:absolute;top:32px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:3px solid var(--paper2);background:var(--c);color:var(--k);cursor:pointer;display:grid;place-items:center;padding:0}
+.tl .pt.up{top:4px}
+.tl .pt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+.mapw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:10px;align-items:start}
+@media(max-width:760px){.mapw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec wrap" aria-labelledby="ramasT">
+ <h2 id="ramasT">Ramas de la ciencia <small>Toca una para filtrar</small></h2>
+ <div class="tiles" id="tiles"></div>
+</section>
+<section class="sec wrap" aria-labelledby="tlT">
+ <h2 id="tlT">Línea de tiempo <small>próximos 12 meses · toca un punto para ver el evento</small></h2>
+ <div class="tl" id="tl"></div>
+</section>
+<section class="sec wrap" aria-labelledby="mapT">
+ <h2 id="mapT">Dónde son <small>toca una ciudad para filtrar</small></h2>
+ <div id="mapsec"></div>
+</section>
+
+<style>
 .tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
 .tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
 .tabs,.views{display:flex;border:1px solid var(--rule)}
@@ -110,11 +149,9 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
   <div class="views" id="views" role="group" aria-label="Vista">
    <button type="button" data-v="list" aria-pressed="true">Lista</button>
    <button type="button" data-v="cal" aria-pressed="false">Calendario</button>
-   <button type="button" data-v="map" aria-pressed="false">Mapa</button>
   </div>
  </div>
 </div>
-<div class="wrap chips" id="chips" aria-label="Ramas"></div>
 
 <style>
 main{padding:30px 0 60px}
@@ -205,6 +242,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 {
 const COL={"Matemáticas":"var(--b0)","Física":"var(--b1)","Química":"var(--b2)","Ciencias de la Tierra":"var(--b3)","Astronomía":"var(--b4)","Biología":"var(--b5)","Farmacia":"var(--b6)"};
 const AREAS=Object.keys(COL);
+const INK={"Matemáticas":"#fff","Física":"#1f0e00","Química":"#03211a","Ciencias de la Tierra":"#1f1500","Astronomía":"#2a0715","Biología":"#fff","Farmacia":"#fff"};
+const IC={
+"Matemáticas":'<path d="M18 4H6l6 8-6 8h12"/>',
+"Física":'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/>',
+"Química":'<path d="M9 3h6M10 3v6L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7 15h10"/>',
+"Biología":'<path d="M5 20C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 20l9-9"/>',
+"Ciencias de la Tierra":'<path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M7.5 10.5l1.5 1.5 1.5-1.5"/>',
+"Astronomía":'<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/>',
+"Farmacia":'<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'
+};
+const icon=(a,c="")=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[a]||'<circle cx="12" cy="12" r="6"/>')+'</svg>';
 const CITY={"Bogotá":[-74.08,4.61],"Medellín":[-75.57,6.25],"Cali":[-76.53,3.45],"Barranquilla":[-74.8,10.96],"Cartagena":[-75.51,10.39],"Santa Marta":[-74.2,11.24],"Bucaramanga":[-73.12,7.12],"Cúcuta":[-72.5,7.89],"Pereira":[-75.69,4.81],"Manizales":[-75.51,5.07],"Armenia":[-75.68,4.53],"Ibagué":[-75.23,4.44],"Tunja":[-73.36,5.53],"Villavicencio":[-73.63,4.14],"Neiva":[-75.28,2.93],"Popayán":[-76.61,2.44],"Pasto":[-77.28,1.21],"Florencia":[-75.61,1.61],"Montería":[-75.88,8.75],"Sincelejo":[-75.4,9.3],"Valledupar":[-73.25,10.46],"La Paz (Cesar)":[-73.17,10.39],"Riohacha":[-72.91,11.54],"Quibdó":[-76.65,5.69],"Yopal":[-72.4,5.34],"Leticia":[-69.94,-4.21],"San Andrés":[-81.7,12.58],"Rionegro":[-75.37,6.15],"Palmira":[-76.3,3.53],"Duitama":[-73.03,5.83],"Sogamoso":[-72.93,5.71],"Girardot":[-74.8,4.3],"Buenaventura":[-77.07,3.88],"Tumaco":[-78.79,1.8],"Mocoa":[-76.65,1.15],"San José del Guaviare":[-72.64,2.57],"Arauca":[-70.76,7.08],"Puerto Carreño":[-67.49,6.19],"Inírida":[-67.92,3.87],"Mitú":[-70.23,1.25],"Providencia":[-81.37,13.36]};
 const OUT=[[-71.7,12.4],[-71.1,11.9],[-72.2,11.1],[-72.5,10.5],[-73,9.3],[-72.8,8.5],[-72.4,8],[-72.3,7.4],[-71.2,7],[-70.1,7],[-69.4,6.1],[-67.8,6.2],[-67.4,5.5],[-67.8,4.5],[-67.8,2.8],[-67.2,2.3],[-67.1,1.2],[-67.6,0.9],[-69.5,0.8],[-70,0.6],[-70,-0.2],[-69.6,-0.6],[-69.4,-1.2],[-69.9,-4.2],[-70.7,-3.8],[-70.3,-2.6],[-71.5,-2.3],[-72.9,-2.4],[-73.7,-1.3],[-75.2,-0.1],[-77,0.4],[-78.8,1.4],[-78.4,2.6],[-77.3,3.9],[-77.4,5.5],[-77.3,6.6],[-77.9,7.2],[-77.2,8.6],[-76.8,8.1],[-76.2,9.3],[-75.6,10.4],[-74.8,11],[-74.2,11.3],[-73.3,11.3],[-72.2,11.9]];
 const SANANDRES=[[-81.735,12.605],[-81.695,12.6],[-81.68,12.545],[-81.705,12.485],[-81.735,12.53]];
@@ -286,6 +334,9 @@ function renderFront(){
 }
 function renderChips(){
  const base=EV.filter(e=>match(e,"area"));
+ $("tiles").className="tiles"+(st.area?" some":"");
+ $("tiles").innerHTML=AREAS.map(a=>'<button type="button" class="tile" data-a="'+esc(a)+'" aria-pressed="'+(st.area==a)+'" style="--c:'+COL[a]+';--k:'+INK[a]+'">'+icon(a,"bg")+'<div class="ttop">'+icon(a)+'<b>'+base.filter(e=>e.area==a).length+'</b></div><span>'+esc(a)+'</span></button>').join("");
+ return;
  $("chips").innerHTML='<button type="button" data-a="" aria-pressed="'+(!st.area)+'" style="--c:var(--ink)"><i></i>Todas <b>'+base.length+'</b></button>'+AREAS.map(a=>'<button type="button" data-a="'+esc(a)+'" aria-pressed="'+(st.area==a)+'" style="--c:'+COL[a]+'"><i></i>'+esc(a)+' <b>'+base.filter(e=>e.area==a).length+'</b></button>').join("");
 }
 function list(r){
@@ -308,7 +359,17 @@ function map(r){
  const L=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
  const dots=L.map(([n,{c,n:k}])=>{const[x,y]=P(...c);const rr=6+Math.sqrt(k)*4;const lf=["Armenia","Pereira","Manizales","Ibagué","Rionegro"].includes(n)||x>270;return '<g class="c'+(st.city==n?' on':'')+'" data-city="'+esc(n)+'" tabindex="0" role="button" aria-label="'+esc(n)+': '+k+' eventos"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr+'"/><text class="n" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+k+'</text><text x="'+(lf?x-rr-4:x+rr+4).toFixed(1)+'" y="'+(y+4).toFixed(1)+'"'+(lf?' text-anchor="end"':'')+'>'+esc(n)+'</text></g>'}).join("");
  return '<div class="mapw"><svg id="map" viewBox="0 0 380 510" role="group" aria-label="Mapa de eventos por ciudad">'+poly(OUT)+'<g class="inset"><rect x="4" y="4" width="86" height="104" rx="6"/>'+poly(PROVIDENCIA,3.2)+poly(SANANDRES,3.2)+'<text x="59" y="40" text-anchor="middle">Providencia</text><text x="33" y="86" text-anchor="middle">San Andrés</text></g>'+dots+'</svg>'
- +'<div><h3 style="font-size:22px;border-bottom:1px solid var(--rule);padding-bottom:8px">Ciudades sede</h3><ul class="citylist">'+L.map(([n,{n:k}])=>'<li><button type="button" data-city="'+esc(n)+'">'+esc(n)+'</button><span>'+k+(k==1?' evento':' eventos')+'</span></li>').join("")+'</ul></div></div>';
+ +'<div><h3 style="font-size:22px;border-bottom:1px solid var(--rule);padding-bottom:8px">Ciudades sede</h3><p style="color:var(--mute);font-size:14px;margin:8px 0 0">Según los filtros de arriba.</p><ul class="citylist">'+L.map(([n,{n:k}])=>'<li><button type="button" data-city="'+esc(n)+'">'+esc(n)+'</button><span>'+k+(k==1?' evento':' eventos')+'</span></li>').join("")+'</ul></div></div>';
+}
+function renderTL(){
+ const s0=new Date(today.getFullYear(),today.getMonth(),1),s1=new Date(today.getFullYear(),today.getMonth()+12,1),span=s1-s0,pos=d=>(d-s0)/span*100;
+ let h='<div class="axis"></div>';
+ for(let i=0;i<=12;i++){const d=new Date(s0.getFullYear(),s0.getMonth()+i,1);h+='<div class="tick" style="left:'+pos(d)+'%"></div>';if(i<12)h+='<div class="mo" style="left:'+pos(new Date(d.getFullYear(),d.getMonth(),15))+'%">'+MES[d.getMonth()]+'</div>'}
+ h+='<div class="today" style="left:'+pos(today)+'%"></div>';
+ const pts=EV.filter(e=>pd(e.inicio)&&!isPast(e)&&pd(e.inicio)<s1&&(!st.area||e.area==st.area)&&(!st.city||e.ciudad==st.city)).sort((a,b)=>pd(a.inicio)-pd(b.inicio));
+ let lx=-99,fl=false;for(const e of pts){const x=pos(pd(e.inicio)<today?today:pd(e.inicio));fl=(x-lx<3)?!fl:false;lx=x;
+  h+='<button type="button" class="pt'+(fl?' up':'')+'" style="left:'+x+'%;--c:'+COL[e.area]+';--k:'+INK[e.area]+'" data-go="'+esc(e.id)+'" title="'+esc(e.titulo)+' · '+esc(range(e))+'" aria-label="'+esc(e.titulo)+', '+esc(range(e))+'">'+icon(e.area)+'</button>'}
+ $("tl").innerHTML=h;
 }
 function render(){
  renderChips();
@@ -320,7 +381,9 @@ function render(){
  const T={week:"Esta semana",month:"Este mes",q:"Próximos 3 meses",all:"Próximos eventos",past:"Eventos pasados",saved:"Mis eventos guardados"};
  $("ttl").textContent=T[st.t]+(st.city?" en "+st.city:"");
  $("cnt").textContent=r.length+(r.length==1?" evento":" eventos");
- $("out").innerHTML=st.view=="cal"?cal(r):st.view=="map"?map(r):list(r);
+ $("out").innerHTML=st.view=="cal"?cal(r):list(r);
+ renderTL();
+ const rm=EV.filter(e=>{const c=st.city;st.city="";const ok=match(e);st.city=c;return ok});$("mapsec").innerHTML=map(rm);
 }
 function fill(){const cs=[...new Set(EV.map(e=>e.ciudad))].sort((a,b)=>a.localeCompare(b,"es"));$("city").innerHTML='<option value="">Todas las ciudades</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join("")}
 function go(id){const e=EV.find(x=>x.id==id);if(!e)return;
@@ -329,7 +392,7 @@ function go(id){const e=EV.find(x=>x.id==id);if(!e)return;
 
 $("tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st.t=b.dataset.t;render()});
 $("views").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st.view=b.dataset.v;render()});
-$("chips").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st.area=st.area==b.dataset.a?"":b.dataset.a;render()});
+$("tiles").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;st.area=st.area==b.dataset.a?"":b.dataset.a;render()});
 let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=$("q").value.trim();render()},180)});
 $("city").addEventListener("change",ev=>{st.city=ev.target.value;render()});
 document.addEventListener("click",async ev=>{
