@@ -687,6 +687,30 @@
    "cierre": "",
    "url": "https://www.setac.org/discover-events/global-meetings/setac-latin-america-17th-biennial-meeting.html",
    "agregado": "2026-12-17"
+  },
+  {
+   "id": "cocoa-2026",
+   "titulo": "COCOA 2026 · Congreso Colombiano de Astronomía y Astrofísica",
+   "tipo": "Congreso",
+   "area": "Astronomía",
+   "disciplina": "Astrofísica",
+   "temas": [
+    "astrofísica estelar",
+    "exoplanetas",
+    "galaxias y cosmología",
+    "astronomía multimensajera",
+    "instrumentación"
+   ],
+   "institucion": "Universidad Nacional de Colombia · Universidad Distrital Francisco José de Caldas · Universidad de los Andes",
+   "ciudad": "Bogotá",
+   "inicio": "2026-09-01",
+   "fin": "2026-09-04",
+   "fechaTexto": "",
+   "modalidad": "Presencial",
+   "convocatoria": "",
+   "cierre": "",
+   "url": "https://accefyn.com/microsites/nodos/astroco/cocoa-2026/",
+   "agregado": "2026-12-17"
   }
  ]
 }
