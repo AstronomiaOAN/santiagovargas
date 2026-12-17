@@ -24,15 +24,15 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 <body>
 
 <style>
-.top{border-bottom:1px solid var(--hair);font-size:13px;color:var(--mute)}
+.top{font-size:13px;color:var(--mute)}
 .top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px}
-.mast{text-align:center;padding:26px 20px 14px;border-bottom:4px double var(--rule)}
+.mast{text-align:center;padding:26px 20px 14px}
 .mast .logo{display:inline-flex;align-items:center;gap:16px}
 .mast svg{width:64px;height:64px}
 .mast h1{font-size:clamp(46px,9vw,104px);font-weight:900;letter-spacing:-.03em}
 .mast p{margin:6px 0 0;font:600 15px "Public Sans",sans-serif;letter-spacing:.02em}
 .mast p b{color:var(--blue)}
-.ticker{border-bottom:1px solid var(--rule);overflow:hidden;white-space:nowrap}
+.ticker{overflow:hidden;white-space:nowrap}
 .ticker .row{display:inline-flex;gap:40px;padding:9px 0;animation:tk 60s linear infinite}
 .ticker span{font-weight:600;font-size:14px}
 .ticker span i{font-style:normal;color:var(--red);margin-right:6px}
@@ -49,7 +49,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </header>
 
 <style>
-.front{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;padding:28px 20px;border-bottom:1px solid var(--rule)}
+.front{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;padding:28px 20px}
 @media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}}
 .kick{font:700 13px "Public Sans",sans-serif;color:var(--red);margin-bottom:8px}
 .lead h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;letter-spacing:-.02em}
@@ -59,9 +59,9 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .count div{border:1px solid var(--rule);padding:10px 14px;min-width:84px;text-align:center}
 .count b{display:block;font:900 38px/1 Fraunces,serif}
 .count span{font-size:12px;color:var(--mute)}
-.side h3{font-size:22px;font-weight:800;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:6px}
+.side h3{font-size:22px;font-weight:800;padding-bottom:8px;margin-bottom:6px}
 .dl{list-style:none;margin:0;padding:0}
-.dl li{padding:12px 0;border-bottom:1px solid var(--hair)}
+.dl li{padding:10px 0 14px}
 .dl a{font-weight:700;text-decoration:none;display:block}
 .dl a:hover{text-decoration:underline}
 .dl .bar{height:6px;background:var(--soft);margin-top:8px;position:relative}
@@ -71,7 +71,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .empty-s{color:var(--mute);font-size:15px;padding:12px 0}
 </style>
 <style>
-.about{padding:26px 20px;border-bottom:1px solid var(--rule)}
+.about{padding:26px 20px}
 .about .lede{font:600 clamp(19px,2.2vw,23px)/1.45 Fraunces,Georgia,serif;max-width:62ch;margin:0 auto 20px;text-align:center}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -99,7 +99,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </section>
 
 <style>
-.sec{padding:26px 20px;border-bottom:1px solid var(--rule)}
+.sec{padding:26px 20px}
 .sec>h2{font-size:28px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec>h2 small{font:500 14px "Public Sans",sans-serif;color:var(--mute)}
 .tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:14px}
@@ -139,7 +139,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </section>
 
 <style>
-.tools{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.tools{position:sticky;top:0;z-index:5;background:var(--paper2);margin-top:56px}
 .tools .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
 .tabs,.views{display:flex;border:1px solid var(--rule)}
 .tabs button,.views button{border:0;background:none;padding:0 14px;min-height:42px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
@@ -174,11 +174,11 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </div>
 
 <style>
-main{padding:30px 0 60px}
-.res{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:4px}
+main.wrap{padding:64px 20px 60px}
+.res{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;padding-bottom:8px;margin-bottom:4px}
 .res h2{font-size:28px;font-weight:800}
 .res span{color:var(--mute);font-size:14px}
-.mo{font:800 14px "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:30px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.mo{font:800 14px "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:30px 0 0;padding-bottom:6px}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;margin-top:14px}
 .ev{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;padding:18px;background:#fff;border:1px solid var(--hair);border-left:8px solid var(--c);border-radius:8px;box-shadow:0 2px 0 rgba(19,40,92,.06),0 6px 18px rgba(19,40,92,.06);scroll-margin-top:130px;transition:box-shadow .15s,transform .15s}
 .ev:hover{box-shadow:0 2px 0 rgba(19,40,92,.08),0 12px 28px rgba(19,40,92,.12);transform:translateY(-2px)}
@@ -234,7 +234,7 @@ main{padding:30px 0 60px}
 #map .c text{font:700 11px "Public Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
 #map .c text.n{fill:#fff;stroke:none;text-anchor:middle;dominant-baseline:central}
 .citylist{list-style:none;margin:0;padding:0}
-.citylist li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--hair)}
+.citylist li{display:flex;justify-content:space-between;padding:10px 0}
 .citylist button{border:0;background:none;padding:0;font-weight:700;cursor:pointer;text-align:left}
 .citylist button:hover{text-decoration:underline}
 </style>
@@ -247,7 +247,7 @@ main{padding:30px 0 60px}
 .prop p{margin:8px 0 0;opacity:.8}
 .prop a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--hl);color:#111;font-weight:800;text-decoration:none}
 footer{padding:22px 0 40px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:4px double var(--rule);padding-top:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 </style>
@@ -381,7 +381,7 @@ function map(r){
  const L=Object.entries(by).sort((a,b)=>b[1].n-a[1].n);
  const dots=L.map(([n,{c,n:k}])=>{const[x,y]=P(...c);const rr=6+Math.sqrt(k)*4;const lf=["Armenia","Pereira","Manizales","Ibagué","Rionegro"].includes(n)||x>270;return '<g class="c'+(st.city==n?' on':'')+'" data-city="'+esc(n)+'" tabindex="0" role="button" aria-label="'+esc(n)+': '+k+' eventos"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr+'"/><text class="n" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+k+'</text><text x="'+(lf?x-rr-4:x+rr+4).toFixed(1)+'" y="'+(y+4).toFixed(1)+'"'+(lf?' text-anchor="end"':'')+'>'+esc(n)+'</text></g>'}).join("");
  return '<div class="mapw"><svg id="map" viewBox="0 0 380 510" role="group" aria-label="Mapa de eventos por ciudad">'+poly(OUT)+'<g class="inset"><rect x="4" y="4" width="86" height="104" rx="6"/>'+poly(PROVIDENCIA,3.2)+poly(SANANDRES,3.2)+'<text x="59" y="40" text-anchor="middle">Providencia</text><text x="33" y="86" text-anchor="middle">San Andrés</text></g>'+dots+'</svg>'
- +'<div><h3 style="font-size:22px;border-bottom:1px solid var(--rule);padding-bottom:8px">Ciudades sede</h3><p style="color:var(--mute);font-size:14px;margin:8px 0 0">Según los filtros de arriba.</p><ul class="citylist">'+L.map(([n,{n:k}])=>'<li><button type="button" data-city="'+esc(n)+'">'+esc(n)+'</button><span>'+k+(k==1?' evento':' eventos')+'</span></li>').join("")+'</ul></div></div>';
+ +'<div><h3 style="font-size:22px;padding-bottom:8px">Ciudades sede</h3><p style="color:var(--mute);font-size:14px;margin:8px 0 0">Según los filtros de arriba.</p><ul class="citylist">'+L.map(([n,{n:k}])=>'<li><button type="button" data-city="'+esc(n)+'">'+esc(n)+'</button><span>'+k+(k==1?' evento':' eventos')+'</span></li>').join("")+'</ul></div></div>';
 }
 function renderTL(){
  const s0=new Date(today.getFullYear(),today.getMonth(),1),s1=new Date(today.getFullYear(),today.getMonth()+12,1),span=s1-s0,pos=d=>(d-s0)/span*100;
