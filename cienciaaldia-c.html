@@ -45,7 +45,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
   <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 108)" stroke="var(--paper)" stroke-width="6" stroke-linejoin="round"><path d="M-36 -62L0 -83L36 -62L36 -21L0 0L-36 -21Z" fill="#fcd116"/><path d="M-72 0L-36 -21L0 0L0 41L-36 62L-72 41Z" fill="#1f5fd1"/><path d="M0 0L36 -21L72 0L72 41L36 62L0 41Z" fill="#d81e2c"/><circle r="10" fill="var(--paper)"/></g></svg>
   <h1>Ciencia al día</h1>
  </div>
- <p>Agenda científica de <b>Colombia</b> · ciencias naturales y farmacia</p>
+ <p>Agenda científica de <b>Colombia</b></p>
 </header>
 
 <style>
@@ -191,8 +191,8 @@ main.wrap{padding:64px 20px 60px}
 .ev h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .ev h3 a{text-decoration:none}.ev h3 a:hover{text-decoration:underline}
 .tagl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-bottom:6px}
-.br{font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
-.br i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.br{font-weight:700;color:var(--k,#fff);background:var(--c);display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;letter-spacing:.02em}
+.br i{display:none}
 .new{background:var(--hl);color:#111;font-weight:800;padding:1px 6px;font-size:11px}
 .soon{color:var(--red);font-weight:700}
 .ev .meta{color:var(--mute);font-size:15px;margin-top:6px}
@@ -329,7 +329,7 @@ function card(e){
  const cl=pd(e.cierre),cd=cl?days(cl):null;
  return '<article class="ev'+(past?' past':'')+'" id="'+esc(e.id)+'" style="--c:'+(COL[e.area]||"#999")+'">'
  +'<div class="dt">'+(a?'<b>'+a.getDate()+'</b><span>'+MES[a.getMonth()]+' '+a.getFullYear()+'</span>':'<span>Por confirmar</span>')+(when?'<small>'+esc(when)+'</small>':'')+'</div><div>'
- +'<div class="tagl"><span class="br"><i></i>'+esc(e.area)+'</span><span>'+esc(e.tipo)+'</span>'+(isNew?'<span class="new">NUEVO</span>':'')+(a&&!past&&n<=14&&n>0?'<span class="soon">¡Pronto!</span>':'')+'</div>'
+ +'<div class="tagl"><span class="br" style="--k:'+(INK[e.area]||"#fff")+'">'+esc(e.area)+'</span><span>'+esc(e.tipo)+'</span>'+(isNew?'<span class="new">NUEVO</span>':'')+(a&&!past&&n<=14&&n>0?'<span class="soon">¡Pronto!</span>':'')+'</div>'
  +'<h3><a href="'+esc(safeUrl(e.url))+'" target="_blank" rel="noopener">'+esc(e.titulo)+'</a></h3>'
  +'<div class="meta">'+esc(range(e))+' · '+esc(e.ciudad)+' · '+esc(e.institucion)+'</div>'
  +(callOpen(e)?'<div class="call">Convocatoria abierta: '+esc(e.convocatoria)+(cl?' · <b>cierra en '+cd+(cd==1?' día':' días')+'</b>':'')+'</div>':'')
