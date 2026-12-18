@@ -17,6 +17,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let vb = D.views.mundo.slice();
   let selected = null;
+  let dragged = false;
 
   // Países: el contorno se carga desde assets/mapa-mundo.svg (Natural Earth, dominio público)
   fetch(svg.dataset.src).then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
@@ -57,11 +58,11 @@
     g.addEventListener('mouseleave', hideTip);
     g.addEventListener('focus', () => { if (g.matches(':focus-visible')) showTip(p); });
     g.addEventListener('blur', hideTip);
-    g.addEventListener('click', e => { e.stopPropagation(); select(p); });
+    g.addEventListener('click', e => { e.stopPropagation(); if (!dragged) select(p); });
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p); } });
     return { p, g, cats };
   });
-  svg.addEventListener('click', () => { selected = null; hideTip(); mark(); showDetail(null); });
+  svg.addEventListener('click', () => { if (dragged) return; selected = null; hideTip(); mark(); showDetail(null); });
 
   function layout() {
     const s = vb[2] / 1000;                                         // grosor de líneas del mapa
@@ -75,9 +76,93 @@
       if (ring) { ring.setAttribute('r', 7 * u); ring.setAttribute('stroke-width', 2 * u); }
     });
     svg.style.setProperty('--tm-s', s);
+    if (typeof touchMode === 'function') touchMode();
     svg.setAttribute('viewBox', vb.map(v => v.toFixed(2)).join(' '));
   }
   window.addEventListener('resize', layout);
+
+  // ---- Zoom y desplazamiento libres ----
+  const [WW, WH] = D.world;
+  const MAXW = D.views.mundo[2] * 1.15, MINW = 18;
+  const ratio = D.views.mundo[3] / D.views.mundo[2];
+  function clampVB(v) {
+    let [x, y, w] = v; w = Math.max(MINW, Math.min(MAXW, w)); const h = w * ratio;
+    const pad = w * .25;
+    x = Math.max(-pad, Math.min(WW - w + pad, x)); y = Math.max(-pad * ratio, Math.min(WH - h + pad * ratio, y));
+    if (w >= WW) x = (WW - w) / 2;
+    return [x, y, w, h];
+  }
+  function freeView() { root.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+  function toMap(clientX, clientY) {
+    const r = svg.getBoundingClientRect();
+    return [vb[0] + (clientX - r.left) / r.width * vb[2], vb[1] + (clientY - r.top) / r.height * vb[3]];
+  }
+  function zoomAt(f, cx, cy) {
+    const w = Math.max(MINW, Math.min(MAXW, vb[2] * f)), k = w / vb[2];
+    vb = clampVB([cx - (cx - vb[0]) * k, cy - (cy - vb[1]) * k, w]); freeView(); layout();
+  }
+  function zoomCenter(f, animate) {
+    const cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2;
+    if (!animate || reduce) return zoomAt(f, cx, cy);
+    const from = vb.slice(), w = Math.max(MINW, Math.min(MAXW, vb[2] * f));
+    const to = clampVB([cx - w / 2, cy - w * ratio / 2, w]), t0 = performance.now();
+    freeView();
+    const step = now => { const k = Math.min(1, (now - t0) / 280), e = 1 - Math.pow(1 - k, 3);
+      vb = from.map((v, i) => v + (to[i] - v) * e); layout(); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  root.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+    hideTip();
+    if (b.dataset.zoom === 'reset') zoomTo('mundo'); else zoomCenter(b.dataset.zoom === 'in' ? 1 / 1.6 : 1.6, true);
+  }));
+  const hint = root.querySelector('.tm-hint'); let hintT;
+  svg.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault(); hideTip();
+      const [cx, cy] = toMap(e.clientX, e.clientY);
+      zoomAt(Math.exp(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0022)), cx, cy);
+    } else if (hint) { hint.classList.add('tm-show'); clearTimeout(hintT); hintT = setTimeout(() => hint.classList.remove('tm-show'), 1400); }
+  }, { passive: false });
+  svg.addEventListener('dblclick', e => { e.preventDefault(); const [cx, cy] = toMap(e.clientX, e.clientY); zoomAt(1 / 2, cx, cy); });
+
+  // Arrastrar (ratón o un dedo cuando ya hay zoom) y pellizcar con dos dedos
+  const pts = new Map(); let start = null;
+  function touchMode() { svg.style.touchAction = vb[2] < MAXW / 1.15 * 0.98 ? 'none' : 'pan-y'; }
+  svg.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (e.pointerType === 'touch' && pts.size === 1 && svg.style.touchAction !== 'none') return;
+    start = { vb: vb.slice(), pts: new Map(pts) }; dragged = false;
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!start) { if (pts.size === 2) start = { vb: vb.slice(), pts: new Map(pts) }; else return; }
+    const r = svg.getBoundingClientRect(), s0 = start.vb[2] / r.width;
+    const a = [...pts.values()], a0 = [...start.pts.values()];
+    if (pts.size >= 2 && a0.length >= 2) {
+      const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]), d0 = Math.hypot(a0[0][0] - a0[1][0], a0[0][1] - a0[1][1]);
+      const m = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2], m0 = [(a0[0][0] + a0[1][0]) / 2, (a0[0][1] + a0[1][1]) / 2];
+      const w = Math.max(MINW, Math.min(MAXW, start.vb[2] * d0 / Math.max(d, 1))), k = w / start.vb[2];
+      const cx = start.vb[0] + (m0[0] - r.left) * s0, cy = start.vb[1] + (m0[1] - r.top) * s0;
+      vb = clampVB([cx - (m[0] - r.left) * s0 * k, cy - (m[1] - r.top) * s0 * k, w]);
+      dragged = true;
+    } else {
+      const [x0, y0] = start.pts.get(e.pointerId) || a0[0];
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!dragged && Math.hypot(dx, dy) < 5) return;
+      if (!dragged) { try { svg.setPointerCapture(e.pointerId); } catch (_) {} }
+      dragged = true; hideTip(); svg.classList.add('tm-dragging');
+      vb = clampVB([start.vb[0] - dx * s0, start.vb[1] - dy * s0, start.vb[2]]);
+    }
+    freeView(); layout();
+  });
+  const end = e => {
+    pts.delete(e.pointerId);
+    if (pts.size === 0) { start = null; svg.classList.remove('tm-dragging'); setTimeout(() => { dragged = false; }, 0); }
+    else start = { vb: vb.slice(), pts: new Map(pts) };
+  };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
 
   function zoomTo(name) {
     const target = D.views[name];

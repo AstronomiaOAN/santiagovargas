@@ -78,9 +78,10 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 .tm-cats button span{color:var(--muted);font-weight:400}
 .tm-cats button[aria-pressed="false"]{opacity:.45;background:#f4f6f7}
 .tm-cats button[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
-.tm-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:stretch}
+.tm-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:stretch}
 .tm-map{position:relative;margin:0;background:#f5f7f8;border:1px solid var(--line);padding:14px 14px 10px}
-.tm-svg{display:block;width:100%;height:auto;aspect-ratio:1000/437.7;overflow:hidden}
+.tm-svg{display:block;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.tm-svg.tm-dragging{cursor:grabbing}
 .tm-sphere{fill:#fbfcfc;stroke:var(--line);stroke-width:calc(1px*var(--tm-s,1))}
 .tm-grat{fill:none;stroke:#e6ebee;stroke-width:calc(.6px*var(--tm-s,1))}
 .tm-countries path{fill:#dfe5e9;stroke:#fbfcfc;stroke-width:calc(.5px*var(--tm-s,1));stroke-linejoin:round}
@@ -134,3 +135,13 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 .tm-tip .tm-brief li>span{color:var(--ink)}
 @media(max-width:1000px){.tm-panel{max-height:none}.tm-list{flex:none;max-height:420px}.tm-detail{max-height:none}}
 .tm-tip .tm-more{margin:6px 0 0;font-size:12px;color:var(--accent)}
+.wrap.travel-map{max-width:1360px}
+.tm-zoom{position:absolute;z-index:4;top:24px;right:24px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(10,24,37,.08)}
+.tm-zoom button{width:34px;height:34px;border:0;background:#fff;font:600 18px/1 Arial,Helvetica,sans-serif;color:var(--ink);cursor:pointer}
+.tm-zoom button+button{border-top:1px solid var(--line)}
+.tm-zoom button[data-zoom="reset"]{font-size:16px}
+.tm-zoom button:hover{background:#f5f7f8}
+.tm-zoom button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tm-hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,24,37,.78);color:#fff;font:600 14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.tm-hint.tm-show{opacity:1}
+@media(max-width:600px){.tm-zoom{top:12px;right:12px}.tm-zoom button{width:32px;height:32px}.tm-hint{display:none}}
