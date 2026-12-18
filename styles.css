@@ -133,3 +133,4 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 @media(max-width:1000px){.tm-detail{max-height:none}}
 .tm-tip .tm-brief li>span{color:var(--ink)}
 @media(max-width:1000px){.tm-panel{max-height:none}.tm-list{flex:none;max-height:420px}.tm-detail{max-height:none}}
+.tm-tip .tm-more{margin:6px 0 0;font-size:12px;color:var(--accent)}

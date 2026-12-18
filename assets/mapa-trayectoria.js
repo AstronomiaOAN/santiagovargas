@@ -106,9 +106,11 @@
     tip.style.top = (above > 4 ? above : y + 16) + 'px';
   }
   function showTip(p) {
-    const rows = p.items.filter(i => active.has(i.cat)).map(i =>
+    const its = p.items.filter(i => active.has(i.cat)), MAX = 5;
+    const rows = its.slice(0, MAX).map(i =>
       `<li><i style="--c:${cat[i.cat].color}"></i><span>${i.year ? `<b>${i.year}</b> · ` : ''}${i.title}</span></li>`).join('');
-    tip.innerHTML = `<p class="tm-place">${p.name}</p><p class="tm-country">${p.country}</p><ul class="tm-brief">${rows}</ul>`;
+    const more = its.length > MAX ? `<p class="tm-more">y ${its.length - MAX} más · toca el punto para ver todo</p>` : '';
+    tip.innerHTML = `<p class="tm-place">${p.name}</p><p class="tm-country">${p.country}</p><ul class="tm-brief">${rows}</ul>${more}`;
     tip.hidden = false; placeTip(p);
   }
   function showDetail(p) {
@@ -146,7 +148,18 @@
     if (active.has(c) && active.size === 1) return;          // siempre queda al menos una
     active.has(c) ? active.delete(c) : active.add(c);
     btn.setAttribute('aria-pressed', String(active.has(c)));
-    markers.forEach(({ g, cats }) => g.classList.toggle('tm-off', !cats.some(k => active.has(k))));
+    markers.forEach(({ g, cats }) => {
+      const on = cats.filter(k => active.has(k));
+      g.classList.toggle('tm-off', !on.length);
+      if (!on.length) return;
+      g.querySelector('.tm-dot').setAttribute('fill', cat[on[0]].color);
+      let ring = g.querySelector('.tm-ring');
+      if (on.length > 1) {
+        if (!ring) { ring = document.createElementNS(NS, 'circle'); ring.setAttribute('class', 'tm-ring'); g.appendChild(ring); }
+        ring.setAttribute('stroke', cat[on[1]].color);
+      } else if (ring) ring.remove();
+    });
+    layout();
     panel.querySelectorAll('[data-place]').forEach(b => {
       const p = D.places.find(q => q.id === b.dataset.place);
       b.closest('li').hidden = !p.items.some(i => active.has(i.cat));
