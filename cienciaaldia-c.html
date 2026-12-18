@@ -29,6 +29,31 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .tools .sbox input:focus{outline:4px solid rgba(255,210,63,.5);outline-offset:2px}
 .tools .sbox select{min-height:60px;flex:0 1 220px;border:3px solid #ffd23f;border-radius:10px;background:#fff;color:var(--ink);font-size:17px}
 @media (max-width:640px){.tools{position:static}.tabs{flex-wrap:wrap;width:100%}.tabs button{flex:1 1 30%;min-width:0;padding-inline:6px}.tools .sbox input{font-size:17px}.tools .sbox select{flex:1 1 100%}}
+
+dialog#pdlg{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:14px;padding:0;background:#fff;color:var(--ink);box-shadow:0 24px 60px rgba(19,40,92,.35)}
+dialog#pdlg::backdrop{background:rgba(13,24,56,.6)}
+#pform,.pok{padding:22px 24px 24px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.phead h2,.pok h2{font-size:28px;font-weight:800;margin:0}
+.px{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px}
+.pnote{color:var(--mute);font-size:14px;margin:4px 0 16px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.pgrid label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px}
+.pgrid .full{grid-column:1/-1}
+.pgrid input,.pgrid select,.pgrid textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);border:1.5px solid #b9c0d4;border-radius:8px;padding:10px 12px;background:#fff;min-height:46px}
+.pgrid input:focus,.pgrid select:focus,.pgrid textarea:focus{outline:3px solid rgba(37,125,224,.35);border-color:var(--ink)}
+.pgrid .bad{border-color:#c62828;background:#fff6f6}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.perr{color:#c62828;font-weight:700;font-size:14px;min-height:1.2em;margin:12px 0 0}
+.pact{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.pbtn,.pbtn2{min-height:48px;padding:0 22px;border-radius:8px;font:inherit;font-weight:800;cursor:pointer}
+.pbtn{background:var(--ink);color:#fff;border:0}
+.pbtn[disabled]{opacity:.6;cursor:wait}
+.pbtn2{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.pok{text-align:center;padding:40px 28px}
+.pok p{font-size:18px;margin:10px 0 24px}
+.pokic{width:64px;height:64px;border-radius:50%;background:#008a17;color:#fff;font-size:36px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}
+@media (max-width:600px){.pgrid{grid-template-columns:1fr}#pform{padding:18px}}
 </style>
 </head>
 <body>
@@ -270,11 +295,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 </style>
 <section class="prop" id="proponer">
  <div class="wrap">
-  <div><h2>¿Organizas un evento científico?</h2><p>Mándanos el nombre, la fecha, la ciudad y el enlace oficial. Lo revisamos y, si es de ciencias naturales o farmacia en Colombia, sale en la próxima edición.</p></div>
-  <div><a id="propmail" href="mailto:svargasd@unal.edu.co?subject=Propuesta%20de%20evento%20para%20Ciencia%20al%20d%C3%ADa">Proponer un evento</a><p style="font-size:14px">svargasd@unal.edu.co</p></div>
+  <div><h2>¿Organizas un evento científico?</h2><p>Llena un formulario corto con los datos del evento. Lo revisamos y, si es un evento científico en Colombia, lo publicamos en la agenda.</p></div>
+  <div><a id="propmail" href="#formulario">Proponer un evento</a></div>
  </div>
 </section>
 <footer><div class="wrap"><span>Ciencia al día · Agenda científica de Colombia</span><span>Confirma fechas y costos en el sitio oficial de cada evento.</span></div></footer>
+<dialog id="pdlg" aria-labelledby="ptit">
+ <form id="pform" novalidate>
+  <div class="phead"><h2 id="ptit">Proponer un evento</h2><button type="button" class="px" id="pclose" aria-label="Cerrar">×</button></div>
+  <p class="pnote">Los campos con * son obligatorios. Revisaremos la información antes de publicarla.</p>
+  <div class="pgrid">
+   <label class="full">Nombre del evento *<input name="evento" required maxlength="200"></label>
+   <label>Tipo de evento *<select name="tipo" required><option value="">Elige…</option><option>Congreso</option><option>Simposio</option><option>Conferencia</option><option>Escuela</option><option>Taller</option><option>Seminario</option><option>Encuentro</option><option>Coloquio</option><option>Otro</option></select></label>
+   <label>Rama *<select name="rama" id="prama" required><option value="">Elige…</option></select></label>
+   <label>Fecha de inicio *<input type="date" name="inicio" required></label>
+   <label>Fecha de cierre<input type="date" name="fin"></label>
+   <label>Ciudad *<input name="ciudad" required maxlength="80"></label>
+   <label>Modalidad *<select name="modalidad" required><option value="">Elige…</option><option>Presencial</option><option>Virtual</option><option>Híbrida</option></select></label>
+   <label class="full">Institución organizadora *<input name="institucion" required maxlength="200"></label>
+   <label class="full">Enlace oficial del evento *<input type="url" name="enlace" required placeholder="https://…"></label>
+   <label class="full">Temas principales<input name="temas" maxlength="200" placeholder="Separados por comas"></label>
+   <label class="full">Convocatoria, inscripciones y otros detalles<textarea name="detalles" rows="3" maxlength="1500" placeholder="¿Reciben ponencias? ¿Hasta cuándo? ¿Tiene costo?"></textarea></label>
+   <label>Tu nombre *<input name="nombre" required maxlength="120" autocomplete="name"></label>
+   <label>Correo institucional *<input type="email" name="correo" id="pcorreo" required autocomplete="email" placeholder="nombre@universidad.edu.co"></label>
+   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </div>
+  <p class="perr" id="perr" role="alert"></p>
+  <div class="pact"><button type="button" class="pbtn2" id="pcancel">Cancelar</button><button type="submit" class="pbtn" id="psend">Enviar propuesta</button></div>
+ </form>
+ <div id="pok" class="pok" hidden>
+  <div class="pokic" aria-hidden="true">✓</div>
+  <h2>¡Gracias por tu propuesta!</h2>
+  <p>Estaremos verificando y publicando la información próximamente.</p>
+  <button type="button" class="pbtn" id="pdone">Cerrar</button>
+ </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -448,6 +503,51 @@ fetch("cienciaaldia-c-eventos.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 
  const h=location.hash.slice(1);if(h&&EV.some(e=>e.id==h))setTimeout(()=>go(h),300);
 }).catch(()=>{$("out").innerHTML='<p class="none">No se pudieron cargar los eventos. Recarga la página en un momento.</p>'});
 }
+
+/* ---- Formulario para proponer eventos ---- */
+(function(){
+ const D=document.getElementById("pdlg"),F=document.getElementById("pform"),OK=document.getElementById("pok"),ER=document.getElementById("perr"),SB=document.getElementById("psend");
+ const DEST="svargasd@unal.edu.co";
+ const FREE=/@(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|gmx|mail|zoho|yandex)\./i;
+ const rs=document.getElementById("prama"); ["Matemáticas","Física","Química","Ciencias de la Tierra","Astronomía","Biología","Farmacia"].forEach(a=>{const o=document.createElement("option");o.textContent=a;rs.appendChild(o)});
+ function open(e){if(e)e.preventDefault();F.hidden=false;OK.hidden=true;ER.textContent="";if(D.showModal)D.showModal();else D.setAttribute("open","");F.elements.evento.focus()}
+ function close(){D.close?D.close():D.removeAttribute("open")}
+ document.getElementById("propmail").addEventListener("click",open);
+ document.querySelectorAll('a[href="#formulario"],a[href="#proponer"]').forEach(a=>a.id!=="propmail"&&a.addEventListener("click",open));
+ ["pclose","pcancel","pdone"].forEach(id=>document.getElementById(id).addEventListener("click",close));
+ D.addEventListener("click",e=>{if(e.target===D)close()});
+ function check(){
+  let first=null;[...F.elements].forEach(el=>el.classList&&el.classList.remove("bad"));
+  const bad=(el,msg)=>{el.classList.add("bad");if(!first){first=el;ER.textContent=msg}};
+  [...F.querySelectorAll("[required]")].forEach(el=>{if(!el.value.trim())bad(el,"Completa los campos obligatorios marcados en rojo.")});
+  const u=F.elements.enlace; if(u.value.trim()&&!/^https?:\/\/\S+\.\S+/.test(u.value.trim()))bad(u,"El enlace oficial debe empezar por http:// o https://");
+  const c=F.elements.correo,v=c.value.trim();
+  if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))bad(c,"Escribe un correo válido.");
+  else if(v&&FREE.test(v))bad(c,"Usa tu correo institucional (de tu universidad, centro o entidad), no uno personal.");
+  const i=F.elements.inicio.value,f=F.elements.fin.value; if(i&&f&&f<i)bad(F.elements.fin,"La fecha de cierre no puede ser anterior a la de inicio.");
+  if(first){first.focus();return false}return true;
+ }
+ function data(){const g=n=>F.elements[n].value.trim();return{
+  "Evento":g("evento"),"Tipo":g("tipo"),"Rama":g("rama"),"Fecha de inicio":g("inicio"),"Fecha de cierre":g("fin")||"(no indicada)",
+  "Ciudad":g("ciudad"),"Modalidad":g("modalidad"),"Institución":g("institucion"),"Enlace oficial":g("enlace"),
+  "Temas":g("temas")||"-","Detalles":g("detalles")||"-","Propuesto por":g("nombre"),"Correo institucional":g("correo")}}
+ function done(){F.reset();F.hidden=true;OK.hidden=false;document.getElementById("pdone").focus()}
+ F.addEventListener("submit",async e=>{
+  e.preventDefault(); if(F.elements._honey.value)return done(); if(!check())return;
+  const d=data(); SB.disabled=true; SB.textContent="Enviando…"; ER.textContent="";
+  try{
+   const r=await fetch("https://formsubmit.co/ajax/"+DEST,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(Object.assign({_subject:"Ciencia al día · Propuesta: "+d["Evento"],_template:"table",_captcha:"false",_replyto:d["Correo institucional"]},d))});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||String(j.success)==="false")throw new Error(j.message||"envío");
+   done();
+  }catch(err){
+   const body=Object.entries(d).map(([k,v])=>k+": "+v).join("\n");
+   ER.innerHTML='No pudimos enviar el formulario automáticamente. <a href="mailto:'+DEST+'?subject='+encodeURIComponent("Propuesta de evento: "+d["Evento"])+'&body='+encodeURIComponent(body)+'" style="color:inherit">Envíalo por correo aquí</a>.';
+  }finally{SB.disabled=false;SB.textContent="Enviar propuesta"}
+ });
+ if(location.hash==="#formulario")open();
+})();
 </script>
 </body>
 </html>
