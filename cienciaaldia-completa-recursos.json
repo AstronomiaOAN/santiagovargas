@@ -208,15 +208,15 @@
    "ciudad": "Bogotá",
    "rama": "Astronomía",
    "detalle": "Funciones de domo, exposiciones y observaciones públicas. Su domo es el más grande del país.",
-   "url": "https://www.planetariodebogota.gov.co"
+   "url": "https://planetariodebogota.gov.co"
   },
   {
    "nombre": "Observatorio Astronómico Nacional (UNAL)",
    "tipo": "Observatorio",
    "ciudad": "Bogotá",
    "rama": "Astronomía",
-   "detalle": "Observatorio de la Universidad Nacional, fundado en 1803. Investigación, posgrados y divulgación.",
-   "url": "https://observatorio.unal.edu.co"
+   "detalle": "El primer observatorio construido en América (1803), hoy parte de la Facultad de Ciencias de la UNAL. Investigación, posgrados y divulgación.",
+   "url": "https://es.wikipedia.org/wiki/Observatorio_Astron%C3%B3mico_Nacional_de_Colombia"
   },
   {
    "nombre": "Maloka",
@@ -224,7 +224,7 @@
    "ciudad": "Bogotá",
    "rama": "Física",
    "detalle": "Centro interactivo de ciencia y tecnología, con salas para todas las edades y domo de cine.",
-   "url": "https://www.maloka.org"
+   "url": "https://maloka.org"
   },
   {
    "nombre": "Jardín Botánico de Bogotá",
@@ -247,8 +247,8 @@
    "tipo": "Museo",
    "ciudad": "Bogotá",
    "rama": "Biología",
-   "detalle": "Colecciones biológicas de referencia nacional: herbario, zoología y más.",
-   "url": "https://www.icn.unal.edu.co"
+   "detalle": "Colecciones biológicas de referencia nacional, como el Herbario Nacional Colombiano. Consulta sus colecciones en línea.",
+   "url": "https://www.biovirtual.unal.edu.co/es/"
   },
   {
    "nombre": "Parque Explora y Planetario de Medellín",
@@ -328,7 +328,7 @@
    "titulo": "Olimpiadas Colombianas (Universidad Antonio Nariño)",
    "detalle": "Matemáticas, física, astronomía, biología, ciencias, computación y más, de primaria a grado 11. De aquí salen los equipos que representan a Colombia en las olimpiadas internacionales.",
    "cuando": "Inscripciones a comienzos de año; en 2026 la ronda final fue a finales de mayo.",
-   "url": "https://inscripciones.olimpiadasuan.edu.co"
+   "url": "https://oc.uan.edu.co"
   },
   {
    "titulo": "Olimpiadas STEM+ Colombia (MinEducación)",
