@@ -349,6 +349,34 @@ body[data-bg=papel] .hprop:hover{color:#fff}
 .ramas .tile b{font:900 38px/1 "Public Sans",sans-serif;letter-spacing:-.03em}
 .ramas .tiles.some .tile[aria-pressed=false]{opacity:1;filter:saturate(.18) brightness(.82) contrast(.9)}
 .ramas .tiles.some .tile[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--c),0 12px 26px rgba(13,24,56,.3)}
+
+.ev.ev2{display:block;padding:0;border:1px solid #e4dccb;border-left:1px solid #e4dccb;border-radius:18px;overflow:hidden;background:#fbf7ee;box-shadow:0 2px 10px rgba(19,40,92,.06)}
+.ev2 .eb{position:relative;overflow:hidden;background:var(--c);color:var(--k);display:flex;align-items:center;gap:18px;padding:18px 22px;min-height:118px}
+.ev2 .eb svg.bg{position:absolute;right:-26px;top:50%;transform:translateY(-50%);width:150px;height:150px;opacity:.2;fill:none;stroke:currentColor;stroke-width:1.6}
+.ev2 .ed{flex:none;width:82px;height:82px;border-radius:12px;background:rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.ev2 .ed b{font:900 36px/1 "Public Sans",sans-serif;letter-spacing:-.03em}
+.ev2 .ed span{font:500 15px/1.2 "Public Sans",sans-serif;text-transform:uppercase;margin-top:4px}
+.ev2 .et{position:relative;min-width:0}
+.ev2 .ea{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev2 .ea svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ev2 .ea b{font:800 20px "Public Sans",sans-serif}
+.ev2 .ea .new{background:#ffd23f;color:#13285c;font:800 11px "Public Sans",sans-serif;padding:3px 7px;border-radius:4px}
+.ev2 .es{font-size:16px;margin-top:4px;opacity:.9}
+.ev2 .ebody{padding:20px 22px 20px;background:#fbf7ee}
+.ev2 h3{font:800 clamp(19px,1.8vw,23px)/1.25 "Public Sans",sans-serif;letter-spacing:-.02em}
+.ev2 h3 a{color:#13285c;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(19,40,92,.35)}
+.ev2 h3 a:hover{text-decoration-color:var(--c)}
+.ev2 .einfo{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;color:#4b5878;font-size:16px}
+.ev2 .einfo li{display:flex;gap:10px;align-items:flex-start}
+.ev2 .einfo svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ev2 .call{margin-top:12px;background:#fff;border:1px solid #eadfc6;border-radius:10px;padding:8px 12px}
+.ev2 .chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ev2 .chips2 span{background:#efe7d6;color:#13285c;border-radius:999px;padding:7px 14px;font-size:14.5px}
+.ev2 .acts{margin-top:16px}
+.ev2 .acts a,.ev2 .acts button{background:#fff;border-radius:8px}
+.ev.ev2.past{opacity:.72}
+.ev.ev2.past .eb{filter:saturate(.55)}
+@media(max-width:480px){.ev2 .eb{padding:14px 16px;gap:14px}.ev2 .ed{width:68px;height:68px}.ev2 .ed b{font-size:30px}.ev2 .ebody{padding:16px}}
 </style>
 <section class="prop" id="proponer">
  <div class="wrap">
@@ -454,17 +482,23 @@ function gcal(e){const a=pd(e.inicio);if(!a)return"";const b=pd(e.fin)||a;const 
 const link=e=>location.href.split("#")[0]+"#"+e.id;
 function card(e){
  const a=pd(e.inicio),past=isPast(e),n=a?days(a):null,isNew=e.agregado&&days(pd(e.agregado))>=-7;
- const when=!a?"":past?"":n<=0?"En curso":n==1?"Mañana":"En "+n+" días";
+ const when=!a?"Fecha por confirmar":past?"Finalizado":n<=0?"En curso":n==1?"Mañana":"En "+n+" días";
  const cl=pd(e.cierre),cd=cl?days(cl):null;
- return '<article class="ev'+(past?' past':'')+'" id="'+esc(e.id)+'" style="--c:'+(COL[e.area]||"#999")+'">'
- +'<div class="dt">'+(a?'<b>'+a.getDate()+'</b><span>'+MES[a.getMonth()]+' '+a.getFullYear()+'</span>':'<span>Por confirmar</span>')+(when?'<small>'+esc(when)+'</small>':'')+'</div><div>'
- +'<div class="tagl"><span class="br" style="--k:'+(INK[e.area]||"#fff")+'">'+esc(e.area)+'</span><span>'+esc(e.tipo)+'</span>'+(isNew?'<span class="new">NUEVO</span>':'')+(a&&!past&&n<=14&&n>0?'<span class="soon">¡Pronto!</span>':'')+'</div>'
+ const ico=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+ const I={cal:ico('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),pin:ico('<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),inst:ico('<path d="M3 20h18M5 20V10M19 20V10M9.5 20v-6h5v6M2.5 10 12 4l9.5 6"/>')};
+ const temas=[e.area].concat(Array.isArray(e.temas)?e.temas:[]).filter((t,k,arr)=>t&&arr.indexOf(t)==k).slice(0,6);
+ return '<article class="ev ev2'+(past?' past':'')+'" id="'+esc(e.id)+'" style="--c:'+(COL[e.area]||"#999")+';--k:'+(INK[e.area]||"#fff")+'">'
+ +'<header class="eb">'+icon(e.area,"bg")
+ +'<div class="ed">'+(a?'<b>'+a.getDate()+'</b><span>'+MES[a.getMonth()]+'</span>':'<span>Por<br>confirmar</span>')+'</div>'
+ +'<div class="et"><div class="ea">'+icon(e.area)+'<b>'+esc(e.area)+'</b>'+(isNew?'<span class="new">NUEVO</span>':'')+'</div><div class="es">'+esc(when)+' · '+esc(e.tipo)+'</div></div></header>'
+ +'<div class="ebody">'
  +'<h3><a href="'+esc(safeUrl(e.url))+'" target="_blank" rel="noopener">'+esc(e.titulo)+'</a></h3>'
- +'<div class="meta">'+esc(range(e))+' · '+esc(e.ciudad)+' · '+esc(e.institucion)+'</div>'
+ +'<ul class="einfo"><li>'+I.cal+'<span>'+esc(range(e))+(e.modalidad?' · '+esc(e.modalidad):'')+'</span></li><li>'+I.pin+'<span>'+esc(e.ciudad)+'</span></li><li>'+I.inst+'<span>'+esc(e.institucion)+'</span></li></ul>'
  +(callOpen(e)?'<div class="call">Convocatoria abierta: '+esc(e.convocatoria)+(cl?' · <b>cierra en '+cd+(cd==1?' día':' días')+'</b>':'')+'</div>':'')
+ +'<div class="chips2">'+temas.map(t=>'<span>'+esc(t)+'</span>').join("")+'</div>'
  +'<div class="acts"><button type="button" data-save="'+esc(e.id)+'" class="'+(saved.has(e.id)?'on':'')+'" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'★ Guardado':'☆ Guardar')+'</button>'
  +(a&&!past?'<a href="'+esc(gcal(e))+'" target="_blank" rel="noopener">＋ Google Calendar</a>':'')
- +'<a href="https://wa.me/?text='+encodeURIComponent(e.titulo+" · "+range(e)+" · "+e.ciudad+" "+link(e))+'" target="_blank" rel="noopener">Compartir por WhatsApp</a>'
+ +'<a href="https://wa.me/?text='+encodeURIComponent(e.titulo+" · "+range(e)+" · "+e.ciudad+" "+link(e))+'" target="_blank" rel="noopener">WhatsApp</a>'
  +'<button type="button" data-copy="'+esc(e.id)+'">Copiar enlace</button>'
  +'<a href="'+esc(safeUrl(e.url))+'" target="_blank" rel="noopener">Sitio oficial ↗</a></div></div></article>';
 }
