@@ -377,6 +377,8 @@ body[data-bg=papel] .hprop:hover{color:#fff}
 .ev.ev2.past{opacity:.72}
 .ev.ev2.past .eb{filter:saturate(.55)}
 @media(max-width:480px){.ev2 .eb{padding:14px 16px;gap:14px}.ev2 .ed{width:68px;height:68px}.ev2 .ed b{font-size:30px}.ev2 .ebody{padding:16px}}
+.ev2 .ed span.tbd{font:800 13.5px/1.2 "Public Sans",sans-serif;text-transform:none;letter-spacing:-.01em;margin:0;padding:0 4px}
+@media(max-width:480px){.ev2 .ed span.tbd{font-size:12px;padding:0 2px}}
 </style>
 <section class="prop" id="proponer">
  <div class="wrap">
@@ -489,7 +491,7 @@ function card(e){
  const temas=[e.area].concat(Array.isArray(e.temas)?e.temas:[]).filter((t,k,arr)=>t&&arr.indexOf(t)==k).slice(0,6);
  return '<article class="ev ev2'+(past?' past':'')+'" id="'+esc(e.id)+'" style="--c:'+(COL[e.area]||"#999")+';--k:'+(INK[e.area]||"#fff")+'">'
  +'<header class="eb">'+icon(e.area,"bg")
- +'<div class="ed">'+(a?'<b>'+a.getDate()+'</b><span>'+MES[a.getMonth()]+'</span>':'<span>Por<br>confirmar</span>')+'</div>'
+ +'<div class="ed">'+(a?'<b>'+a.getDate()+'</b><span>'+MES[a.getMonth()]+'</span>':'<span class="tbd">Por<br>confirmar</span>')+'</div>'
  +'<div class="et"><div class="ea">'+icon(e.area)+'<b>'+esc(e.area)+'</b>'+(isNew?'<span class="new">NUEVO</span>':'')+'</div><div class="es">'+esc(when)+' · '+esc(e.tipo)+'</div></div></header>'
  +'<div class="ebody">'
  +'<h3><a href="'+esc(safeUrl(e.url))+'" target="_blank" rel="noopener">'+esc(e.titulo)+'</a></h3>'
