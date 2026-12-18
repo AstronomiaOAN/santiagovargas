@@ -78,15 +78,6 @@ dialog#pdlg::backdrop{background:rgba(13,24,56,.6)}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker:hover .row{animation-play-state:paused}
 </style>
-<div class="top"><div class="wrap"><span id="today"></span><span>Se actualiza cada mañana</span></div></div>
-<header class="mast wrap">
- <div class="logo">
-  <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 108)" stroke="var(--paper)" stroke-width="6" stroke-linejoin="round"><path d="M-36 -62L0 -83L36 -62L36 -21L0 0L-36 -21Z" fill="#fcd116"/><path d="M-72 0L-36 -21L0 0L0 41L-36 62L-72 41Z" fill="#1f5fd1"/><path d="M0 0L36 -21L72 0L72 41L36 62L0 41Z" fill="#d81e2c"/><circle r="10" fill="var(--paper)"/></g></svg>
-  <h1>Ciencia al día</h1>
- </div>
- <p>Agenda científica de <b>Colombia</b></p>
-</header>
-
 <style>
 .front{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;padding:28px 20px}
 @media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}}
@@ -108,8 +99,7 @@ dialog#pdlg::backdrop{background:rgba(13,24,56,.6)}
 .dl .when{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .dl .when b{color:var(--red)}
 .empty-s{color:var(--mute);font-size:15px;padding:12px 0}
-</style>
-<style>
+</style><style>
 .about{padding:26px 20px}
 .about .lede{font:600 clamp(19px,2.2vw,23px)/1.45 Fraunces,Georgia,serif;max-width:62ch;margin:0 auto 20px;text-align:center}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -118,27 +108,7 @@ dialog#pdlg::backdrop{background:rgba(13,24,56,.6)}
 .feat div{background:#fff;border:1px solid var(--hair);border-top:5px solid var(--c);padding:14px 16px;border-radius:6px}
 .feat b{display:block;font:800 17px Fraunces,Georgia,serif;margin-bottom:4px}
 .feat p{margin:0;font-size:14.5px;color:var(--mute)}
-</style>
-<section class="about wrap" aria-labelledby="aboutT">
- <h2 id="aboutT" class="sr">Qué encontrarás aquí</h2>
- <p class="lede">Aquí encontrarás, en un solo lugar, los congresos, simposios, escuelas y talleres científicos que se hacen en Colombia. La agenda se revisa y se actualiza cada mañana.</p>
- <div class="feat">
-  <div style="--c:var(--b0)"><b>Todos los eventos</b><p>Matemáticas, física, química, biología, ciencias de la Tierra, astronomía y farmacia, con fechas, ciudad, organizadores y enlace oficial.</p></div>
-  <div style="--c:var(--red)"><b>Convocatorias abiertas</b><p>Qué eventos reciben ponencias o resúmenes y cuántos días quedan para enviarlos.</p></div>
-  <div style="--c:var(--b5)"><b>Calendario y mapa</b><p>Mira los eventos mes a mes, en la línea de tiempo o por ciudad en el mapa de Colombia.</p></div>
-  <div style="--c:var(--b3)"><b>Guarda y comparte</b><p>Marca tus eventos favoritos, agrégalos a Google Calendar o compártelos por WhatsApp.</p></div>
- </div>
-</section>
-<section class="front wrap" aria-label="Portada">
- <article class="lead" id="lead"><p class="empty-s">Cargando la edición de hoy…</p></article>
- <aside class="side">
-  <h3>Dónde son</h3>
-  <p class="mhint">Toca una ciudad para ver sus eventos.</p>
-  <div id="mapsec"></div>
- </aside>
-</section>
-
-<style>
+</style><style>
 .sec{padding:26px 20px}
 .sec>h2{font-size:28px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .sec>h2 small{font:500 14px "Public Sans",sans-serif;color:var(--mute)}
@@ -165,10 +135,36 @@ dialog#pdlg::backdrop{background:rgba(13,24,56,.6)}
 .mapw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:10px;align-items:start}
 @media(max-width:760px){.mapw{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec wrap" aria-labelledby="ramasT">
- <h2 id="ramasT">Ramas de la ciencia <small>Toca una para filtrar</small></h2>
+<section class="hero" aria-label="Portada">
+ <div class="wrap hgrid">
+  <div class="hleft">
+   <div class="brand">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 108)" stroke="var(--h-gap)" stroke-width="6" stroke-linejoin="round"><path d="M-36 -62L0 -83L36 -62L36 -21L0 0L-36 -21Z" fill="#fcd116"/><path d="M-72 0L-36 -21L0 0L0 41L-36 62L-72 41Z" fill="#1f5fd1"/><path d="M0 0L36 -21L72 0L72 41L36 62L0 41Z" fill="#d81e2c"/><circle r="10" fill="#fff"/><circle cx="0" cy="-41" r="8" fill="var(--h-gap)" stroke="none"/><circle cx="-36" cy="21" r="8" fill="#fff" stroke="none"/><circle cx="36" cy="21" r="8" fill="#fff" stroke="none"/></g></svg>
+    <div><h1>Ciencia al día</h1><p class="sub">Agenda científica de Colombia</p></div>
+   </div>
+   <p class="hlede">Congresos, simposios, escuelas y talleres de matemáticas, física, química, biología, ciencias de la Tierra, astronomía y farmacia en todo el país.</p>
+   <form class="hsearch" id="hs" role="search">
+    <input id="hq" type="search" placeholder="Ej.: botánica, Medellín, exoplanetas, Universidad Nacional" aria-label="Buscar eventos">
+    <button type="submit">Buscar</button>
+   </form>
+   <a class="hprop" href="#formulario"><span aria-hidden="true">＋</span> Proponer un evento</a>
+   <div class="hstats" id="hstats"></div>
+   <a class="hnext" id="hnext" href="#"><span class="empty-s">Cargando…</span></a>
+  </div>
+  <div class="hright">
+   <div class="mapbox"><div id="mapsec"></div></div>
+   <p class="mhint">Toca una ciudad para filtrar</p>
+  </div>
+ </div>
+</section>
+<section class="ramas wrap" aria-label="Ramas de la ciencia">
+ <h2 class="sr">Ramas de la ciencia</h2>
  <div class="tiles" id="tiles"></div>
 </section>
+<div class="bgpick" role="group" aria-label="Probar fondo">
+ <span>Fondo</span>
+ <button type="button" data-bg="noche">Noche</button><button type="button" data-bg="cielo">Cielo</button><button type="button" data-bg="azul">Azul</button><button type="button" data-bg="papel">Papel</button>
+</div>
 <section class="sec wrap" aria-labelledby="tlT">
  <h2 id="tlT">Línea de tiempo <small>próximos 12 meses · toca un punto para ver el evento</small></h2>
  <div class="tl" id="tl"></div>
@@ -293,6 +289,64 @@ footer{padding:22px 0 40px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
+
+body{--h-bg:#13285c;--h-gap:#13285c;--h-fg:#fff;--h-mute:#c9d2ea;--h-acc:#ffd23f;--h-card:rgba(255,255,255,.07);--h-line:rgba(255,255,255,.16);--h-grid:rgba(255,255,255,.07);--m-land:rgba(255,255,255,.07);--m-stroke:#d9b84a;--m-dot:#ffd23f;--m-dotk:#13285c;--m-lab:#fff;--m-labs:#13285c}
+body[data-bg=noche]{--h-bg:radial-gradient(120% 90% at 85% 0%,#2a3d78 0%,#182d66 40%,#0f2050 100%);--h-gap:#162a62}
+body[data-bg=cielo]{--h-bg:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 9%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 41% 72%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 64%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 23% 88%,#fff7 50%,transparent 51%),linear-gradient(160deg,#0b1636 0%,#241c5a 55%,#4d2767 100%);--h-gap:#1a1a4a;--m-stroke:#b9a4f0;--h-grid:rgba(185,164,240,.10)}
+body[data-bg=azul]{--h-bg:linear-gradient(135deg,#1f5fd1 0%,#2a7de0 60%,#3c9bea 100%);--h-gap:#2368d6;--h-mute:#e6efff;--h-card:rgba(255,255,255,.14);--h-line:rgba(255,255,255,.3);--h-grid:rgba(255,255,255,.14);--m-land:rgba(255,255,255,.16);--m-stroke:#fff;--m-labs:#1f5fd1}
+body[data-bg=papel]{--h-bg:#faf8f3;--h-gap:#faf8f3;--h-fg:#13285c;--h-mute:#4b5878;--h-acc:#d81e2c;--h-card:#fff;--h-line:#d9dce6;--h-grid:rgba(19,40,92,.08);--m-land:#eef1f8;--m-stroke:#13285c;--m-dot:#d81e2c;--m-dotk:#fff;--m-lab:#13285c;--m-labs:#faf8f3}
+.hero{background:var(--h-bg);color:var(--h-fg);padding:48px 0 130px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
+.brand{display:flex;align-items:center;gap:22px}
+.brand svg{width:clamp(96px,12vw,150px);height:auto;flex:none}
+.hero h1{white-space:nowrap;font:900 clamp(38px,5.2vw,74px)/1 "Public Sans",sans-serif;letter-spacing:-.045em;color:var(--h-fg)}
+.hero .sub{font:800 clamp(19px,2.3vw,28px)/1.2 "Public Sans",sans-serif;letter-spacing:-.03em;color:var(--h-acc);margin:8px 0 0}
+.hlede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--h-mute);margin:30px 0 24px;max-width:60ch}
+.hsearch{display:flex;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.22);border:1px solid var(--h-line)}
+.hsearch input{flex:1;min-width:0;border:0;background:none;font:400 18px "Public Sans",sans-serif;color:#13285c;padding:14px 16px;outline:0}
+.hsearch input::placeholder{color:#6b7591}
+.hsearch:focus-within{outline:3px solid var(--h-acc);outline-offset:3px}
+.hsearch button{border:0;border-radius:11px;background:#ffd23f;color:#13285c;font:800 18px "Public Sans",sans-serif;padding:0 26px;cursor:pointer}
+body[data-bg=papel] .hsearch button{background:#13285c;color:#fff}
+.hprop{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 22px;border:2.5px solid var(--h-acc);border-radius:12px;color:var(--h-acc);font:800 18px "Public Sans",sans-serif;text-decoration:none}
+.hprop:hover{background:var(--h-acc);color:var(--h-gap)}
+body[data-bg=papel] .hprop:hover{color:#fff}
+.hstats{display:flex;gap:clamp(24px,4vw,52px);margin:30px 0 26px;flex-wrap:wrap}
+.hstats b{display:block;font:900 clamp(38px,4vw,54px)/1 "Public Sans",sans-serif;letter-spacing:-.04em}
+.hstats .ac b{color:var(--h-acc)}
+.hstats span{font-size:16px;color:var(--h-mute)}
+.hnext{display:flex;align-items:center;gap:16px;background:var(--h-card);border:1px solid var(--h-line);border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--h-fg)}
+.hnext:hover{border-color:var(--h-acc)}
+.hnext .ni{flex:none;width:58px;height:58px;border-radius:12px;background:var(--c);color:var(--k);display:grid;place-items:center}
+.hnext .ni svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hnext .nt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hnext small{font:800 14px "Public Sans",sans-serif;color:var(--h-acc)}
+.hnext .nt b{font:800 clamp(16px,1.6vw,20px)/1.25 "Public Sans",sans-serif;letter-spacing:-.02em}
+.hnext em{font-style:normal;color:var(--h-mute);font-size:15px}
+.hnext .nd{text-align:center;flex:none}
+.hnext .nd b{display:block;font:900 40px/1 "Public Sans",sans-serif;color:var(--h-acc);letter-spacing:-.04em}
+.hnext .nd small{color:var(--h-mute);font-weight:500}
+.mapbox{border-radius:18px;background-image:linear-gradient(var(--h-grid) 1px,transparent 1px),linear-gradient(90deg,var(--h-grid) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px;padding:14px}
+.hero .mapw{display:block;margin:0}
+.hero #map{width:100%;max-width:520px;max-height:none;height:auto;display:block;margin:0 auto}
+.hero #map .land{fill:var(--m-land);stroke:var(--m-stroke);stroke-width:1.2}
+.hero #map .inset rect{fill:none;stroke:var(--m-stroke)}
+.hero #map .inset text{fill:var(--h-mute)}
+.hero #map .c circle{fill:var(--m-dot);fill-opacity:1;stroke:var(--h-line);stroke-width:5}
+.hero #map .c.on circle{fill:#fff}
+.hero #map .c text{fill:var(--m-lab);stroke:var(--m-labs)}
+.hero #map .c text.n{fill:var(--m-dotk);stroke:none;font-size:12px}
+.hero .mhint{color:var(--h-mute);font-size:15px;margin:8px 0 0 14px}
+.ramas{margin-top:-96px;position:relative;z-index:2;padding-bottom:10px}
+.ramas .tiles{margin-top:0}
+.ramas .tile{border:0;border-radius:16px;min-height:150px;box-shadow:0 10px 24px rgba(13,24,56,.22)}
+.bgpick{position:fixed;left:14px;bottom:14px;z-index:20;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #d9dce6;border-radius:999px;padding:5px;box-shadow:0 6px 20px rgba(13,24,56,.2);font:700 13px "Public Sans",sans-serif;color:#13285c}
+.bgpick span{padding:0 8px}
+.bgpick button{border:0;background:none;border-radius:999px;padding:7px 11px;font:inherit;color:inherit;cursor:pointer}
+.bgpick button[aria-pressed=true]{background:#13285c;color:#fff}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hright{order:2}.hero{padding-bottom:120px}}
+@media(max-width:520px){.brand{gap:14px}.hsearch input{font-size:16px;padding:12px}.hsearch button{padding:0 16px;font-size:16px}.hnext{flex-wrap:wrap}.hstats span{font-size:14px}}
+.ramas .tile b{font:900 38px/1 "Public Sans",sans-serif;letter-spacing:-.03em}
 </style>
 <section class="prop" id="proponer">
  <div class="wrap">
@@ -375,7 +429,7 @@ const persist=()=>{try{localStorage.setItem("cad-guardados",JSON.stringify([...s
 const st={t:"all",q:"",area:"",city:"",view:"list",calY:today.getFullYear(),calM:today.getMonth()};
 let EV=[];
 
-$("today").textContent=DIAS[today.getDay()][0].toUpperCase()+DIAS[today.getDay()].slice(1)+" "+today.getDate()+" de "+MESL[today.getMonth()]+" de "+today.getFullYear();
+if($("today"))$("today").textContent=DIAS[today.getDay()][0].toUpperCase()+DIAS[today.getDay()].slice(1)+" "+today.getDate()+" de "+MESL[today.getMonth()]+" de "+today.getFullYear();
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)}
 
 function inPeriod(e){
@@ -415,14 +469,12 @@ function card(e){
 function renderFront(){
  const up=EV.filter(e=>pd(e.inicio)&&end(e)>=today).sort((a,b)=>pd(a.inicio)-pd(b.inicio));
  const e=up.find(x=>pd(x.inicio)>today)||up[0];
- if(e){const n=days(pd(e.inicio)),w=Math.floor(Math.max(n,0)/7);
-  $("lead").innerHTML='<div class="kick">LO PRÓXIMO · '+esc(e.area.toUpperCase())+'</div><h2><a href="#'+esc(e.id)+'" data-go="'+esc(e.id)+'">'+esc(e.titulo)+'</a></h2>'
-  +'<div class="meta">'+esc(range(e))+' · <span class="hl">'+esc(e.ciudad)+'</span> · '+esc(e.institucion)+'</div>'
-  +'<div class="count"><div><b>'+Math.max(n,0)+'</b><span>días</span></div><div><b>'+w+'</b><span>semanas</span></div></div>'
-  +'<div class="acts">'+'<a href="'+esc(gcal(e))+'" target="_blank" rel="noopener">＋ Google Calendar</a><a href="'+esc(safeUrl(e.url))+'" target="_blank" rel="noopener">Sitio oficial ↗</a></div>'}
- const calls=EV.filter(e=>callOpen(e)).sort((a,b)=>(pd(a.cierre)||9e15)-(pd(b.cierre)||9e15)).slice(0,5);
- if($("calls"))$("calls").innerHTML=calls.length?calls.map(e=>{const c=pd(e.cierre),n=c?days(c):null,p=n==null?0:Math.max(4,100-Math.min(n,90)/90*100);
-  return '<li><a href="#'+esc(e.id)+'" data-go="'+esc(e.id)+'">'+esc(e.titulo)+'</a><div class="bar"><i style="width:'+p+'%"></i></div><div class="when"><span>'+esc(e.ciudad)+'</span>'+(c?'<b>'+(n==0?'cierra hoy':'quedan '+n+(n==1?' día':' días'))+'</b>':'<span>fecha de cierre por confirmar</span>')+'</div></li>'}).join(""):'<li class="empty-s">No hay convocatorias abiertas ahora mismo.</li>';
+ const cities=new Set(up.filter(x=>!isPast(x)).map(x=>x.ciudad));
+ $("hstats").innerHTML='<div><b>'+up.length+'</b><span>próximos eventos</span></div><div class="ac"><b>'+EV.filter(x=>callOpen(x)).length+'</b><span>convocatorias abiertas</span></div><div><b>'+cities.size+'</b><span>ciudades sede</span></div>';
+ const hn=$("hnext");
+ if(e){const n=Math.max(days(pd(e.inicio)),0);hn.href="#"+e.id;hn.dataset.go=e.id;
+  hn.innerHTML='<span class="ni" style="--c:'+COL[e.area]+';--k:'+INK[e.area]+'">'+icon(e.area)+'</span><span class="nt"><small>Lo próximo</small><b>'+esc(e.titulo)+'</b><em>'+esc(range(e))+' · '+esc(e.ciudad)+'</em></span><span class="nd"><b>'+n+'</b><small>'+(n==1?'día':'días')+'</small></span>'}
+ else hn.hidden=true;
  const tk=EV.filter(e=>!isPast(e)&&pd(e.inicio)).sort((a,b)=>pd(a.inicio)-pd(b.inicio)).slice(0,10);
  const s=tk.map(e=>'<span><i>●</i>'+esc(range(e))+' — '+esc(e.titulo)+' ('+esc(e.ciudad)+')</span>').join("");
 
@@ -548,6 +600,16 @@ fetch("cienciaaldia-c-eventos.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 
   }finally{SB.disabled=false;SB.textContent="Enviar propuesta"}
  });
  if(location.hash==="#formulario")open();
+})();
+
+/* ---- Portada: buscador grande y fondos de prueba ---- */
+(function(){
+ const hq=document.getElementById("hq"),q=document.getElementById("q");
+ document.getElementById("hs").addEventListener("submit",ev=>{ev.preventDefault();q.value=hq.value;q.dispatchEvent(new Event("input",{bubbles:true}));const t=document.querySelector(".tools");if(t)t.scrollIntoView({behavior:"smooth"})});
+ q.addEventListener("input",()=>{if(document.activeElement!==hq)hq.value=q.value});
+ const set=b=>{document.body.dataset.bg=b;document.querySelectorAll(".bgpick button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.bg==b));try{localStorage.setItem("cad-fondo",b)}catch(e){}};
+ let b="noche";try{b=localStorage.getItem("cad-fondo")||b}catch(e){}
+ set(b);document.querySelector(".bgpick").addEventListener("click",ev=>{const x=ev.target.closest("button");if(x)set(x.dataset.bg)});
 })();
 </script>
 </body>
