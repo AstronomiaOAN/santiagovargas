@@ -19,6 +19,16 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hl{background:var(--hl);color:#111;padding:0 5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.search{flex:1 1 100%;background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px 18px;box-shadow:0 8px 24px rgba(19,40,92,.18)}
+.search label{display:block;font:800 13px "Public Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:#ffd23f}
+.sbox{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;position:relative}
+.sbox svg{position:absolute;left:16px;top:17px;width:26px;height:26px;color:var(--ink);pointer-events:none;z-index:1}
+.tools .sbox input{flex:1 1 280px;min-height:60px;font-size:19px;padding:0 16px 0 54px;border:3px solid #ffd23f;border-radius:10px;background:#fff;color:var(--ink)}
+.tools .sbox input::placeholder{color:#6b7591}
+.tools .sbox input:focus{outline:4px solid rgba(255,210,63,.5);outline-offset:2px}
+.tools .sbox select{min-height:60px;flex:0 1 220px;border:3px solid #ffd23f;border-radius:10px;background:#fff;color:var(--ink);font-size:17px}
+@media (max-width:640px){.tools{position:static}.tabs{flex-wrap:wrap;width:100%}.tabs button{flex:1 1 30%;min-width:0;padding-inline:6px}.tools .sbox input{font-size:17px}.tools .sbox select{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -156,6 +166,14 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <div class="tools">
  <div class="wrap">
+  <div class="search">
+   <label for="q">Busca un evento</label>
+   <div class="sbox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Tema, institución, ciudad… por ejemplo «agujeros negros» o «Medellín»">
+    <select id="city" aria-label="Ciudad"></select>
+   </div>
+  </div>
   <div class="tabs" id="tabs" role="group" aria-label="Periodo">
    <button type="button" data-t="week" aria-pressed="false">Esta semana</button>
    <button type="button" data-t="month" aria-pressed="false">Este mes</button>
@@ -164,8 +182,7 @@ a{color:inherit}button,input,select{font:inherit;font-size:16px;color:inherit}
    <button type="button" data-t="past" aria-pressed="false">Pasados</button>
    <button type="button" data-t="saved" aria-pressed="false">★ Guardados <span id="nsaved"></span></button>
   </div>
-  <input id="q" type="search" placeholder="Buscar tema, institución o ciudad" aria-label="Buscar">
-  <select id="city" aria-label="Ciudad"></select>
+
   <div class="views" id="views" role="group" aria-label="Vista">
    <button type="button" data-v="list" aria-pressed="true">Lista</button>
    <button type="button" data-v="cal" aria-pressed="false">Calendario</button>
