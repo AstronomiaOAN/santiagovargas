@@ -6,9 +6,10 @@
 <title>Investigación · Santiago Vargas Domínguez</title>
 <meta name="description" content="Santiago Vargas Domínguez. Director del Observatorio Astronómico Nacional de Colombia, astrofísico y profesor de la Universidad Nacional de Colombia. Investigación solar, docencia, libros y cultura científica.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <script src="script.js" defer>
 </script>
+<script src="assets/fuq.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -70,7 +71,7 @@
 </article>
 </section>
 <section class="wrap"><p class="eyebrow">PROYECTOS Y COLABORACIONES</p><h2>Una ciencia que se construye en equipo.</h2><div class="project-grid"><article class="media-card"><img src="assets/sunrise.jpg" alt="Imagen solar del equipo Sunrise · MPS" loading="lazy"><p class="small">Imagen solar del equipo Sunrise · MPS</p><p class="eyebrow">Sunrise / IMaX</p><h3>Observaciones desde la estratosfera</h3><p>Trabajo doctoral en calidad de imagen, aberraciones ópticas y restauración de imágenes dentro del proyecto Sunrise.</p><a class="textlink" href="https://www.mps.mpg.de/solar-physics/sunrise" target="_blank" rel="noopener noreferrer">Más información ↗</a></article><article class="media-card"><img src="assets/hinode.jpg" alt="Imagen de la misión Hinode · NASA" loading="lazy"><p class="small">Imagen de la misión Hinode · NASA</p><p class="eyebrow">Hinode / EIS</p><h3>El Sol desde el espacio</h3><p>Coordinación de observaciones con el espectrómetro EIS y análisis de datos solares durante su trabajo en UCL–MSSL.</p><a class="textlink" href="https://science.nasa.gov/mission/hinode/" target="_blank" rel="noopener noreferrer">Más información ↗</a></article><article class="media-card"><img class="project-logo" src="assets/dynasun.webp" alt="Logo de DynaSun" loading="lazy"><p class="small">DynaSun · red internacional</p><p class="eyebrow">DynaSun</p><h3>Dinámica solar en colaboración</h3><p>GoSA participa en DynaSun (Dynamics of the solar corona in the era of data intensive observations), una red internacional para estudiar la corona solar mediante observaciones y análisis de grandes volúmenes de datos. El intercambio de investigadores conecta grupos, herramientas y formación en física solar.</p><a class="textlink" href="https://cordis.europa.eu/project/id/101131534" target="_blank" rel="noopener noreferrer">Más información ↗</a></article><article class="media-card"><img src="assets/aula.webp" alt="Formación científica · archivo personal" loading="lazy"><p class="small">Formación científica · archivo personal</p><p class="eyebrow">Beyond Research</p><h3>Investigar sin fronteras</h3><p>Acompañamiento a proyectos de estudiantes en un programa de internacionalización que conecta investigadores de la UNAL y del exterior.</p><a class="textlink" href="https://ciencias.bogota.unal.edu.co/internacionalizacion/convocatorias_convenios_y_programas_especiales/" target="_blank" rel="noopener noreferrer">Más información ↗</a></article></div></section>
-<section class="wrap" id="clima-espacial"><p class="eyebrow">CLIMA ESPACIAL EN COLOMBIA</p><h2>Del Sol a la Tierra.</h2><p class="lead">La actividad solar afecta satélites, comunicaciones y sistemas de posicionamiento. Estas iniciativas llevan ese conocimiento al contexto colombiano.</p>
+<section class="wrap" id="clima-espacial"><p class="eyebrow">CLIMA ESPACIAL EN COLOMBIA</p><h2>Del Sol a la Tierra.</h2><p class="lead">La actividad solar afecta satélites, comunicaciones y sistemas de posicionamiento. Estas iniciativas y observaciones llevan ese conocimiento al contexto colombiano.</p>
 <article class="editorial-row">
 <div class="rowlabel">Iniciativa</div>
 <div>
@@ -79,6 +80,48 @@
 <a class="button" href="http://astronomiaoan.co/santiagovargas/climaespacial" target="_blank" rel="noopener noreferrer">Ver la prueba piloto ↗</a>
 </div>
 </article>
+<article class="editorial-row" id="fuquene">
+<div class="rowlabel">Observatorio</div>
+<div>
+<h3>Observatorio Geomagnético de Fúquene · FUQ</h3>
+<p>En la Isla El Santuario, en la laguna de Fúquene (Cundinamarca), el Instituto Geográfico Agustín Codazzi registra de forma continua la variación del campo magnético terrestre. La construcción del observatorio empezó en 1953; hoy forma parte de la Red Geomagnética de la Red Geodésica Nacional, con código IAGA FUQ (5,470° N · 73,737° O · 2.543 m). Un variómetro LEMI025 mide las componentes H, E y Z, y un magnetómetro GSM19 la intensidad total F. Sus registros permiten seguir desde Colombia las tormentas geomagnéticas que llegan del Sol.</p>
+<a class="button" href="https://monitor-fuq.igac.gov.co/" target="_blank" rel="noopener noreferrer">Ver el monitor en vivo del IGAC ↗</a>
+</div>
+</article>
+<div class="fuq" id="fuq" data-src="https://raw.githubusercontent.com/AstronomiaOAN/santiagovargas/datos-fuq/fuq.json" aria-label="Datos del Observatorio Geomagnético de Fúquene">
+<div class="fuq-status">
+<div><span>Índice K</span><strong data-v="k">—</strong><small data-v="kt"></small></div>
+<div><span>ΔH ahora</span><strong data-v="dh">—</strong><small>respecto al nivel tranquilo</small></div>
+<div><span>Campo total F</span><strong data-v="f">—</strong><small>magnetómetro GSM19</small></div>
+<div><span>Último registro</span><strong data-v="ult">—</strong><small>hora de Colombia</small></div>
+</div>
+<p class="fuq-stale" hidden></p>
+<p class="fuq-loading">Cargando los datos del observatorio…</p>
+<p class="fuq-err">No fue posible cargar los datos en este momento. Puedes verlos directamente en el <a href="https://monitor-fuq.igac.gov.co/" target="_blank" rel="noopener noreferrer">monitor del IGAC ↗</a>.</p>
+<figure class="fuq-card fuq-wide">
+<figcaption><h4>Magnetograma · últimas 24 horas</h4><p>Variación de las componentes H (norte magnético), E (este magnético) y Z (vertical) del variómetro, en nT respecto a su línea base, y del campo total F. Un valor por minuto.</p></figcaption>
+<div class="fuq-chart" data-chart="mag"><div class="fuq-tip" hidden></div></div>
+</figure>
+<div class="fuq-cards">
+<figure class="fuq-card">
+<figcaption><h4>Índice K · cada 3 horas, 7 días</h4><p>De 0 a 9: cuánto se perturbó el campo en cada tramo, ya descontada su variación diaria. Desde K 5 hay tormenta geomagnética. K local de Fúquene.</p></figcaption>
+<div class="fuq-chart" data-chart="k"><div class="fuq-tip" hidden></div></div>
+</figure>
+<figure class="fuq-card">
+<figcaption><h4>ΔH de tormenta · 7 días</h4><p>Cuánto se aparta la componente horizontal de su nivel tranquilo (media de 10 min). Una caída de decenas de nT es la huella de una tormenta.</p></figcaption>
+<div class="fuq-chart" data-chart="dh"><div class="fuq-tip" hidden></div></div>
+</figure>
+<figure class="fuq-card">
+<figcaption><h4>Ak diario · 30 días</h4><p>La actividad de cada día en un solo número, a partir de los ocho K del día. Las barras claras son preliminares.</p></figcaption>
+<div class="fuq-chart" data-chart="ak"><div class="fuq-tip" hidden></div></div>
+</figure>
+<figure class="fuq-card">
+<figcaption><h4>Rapidez de cambio dH/dt · 7 días</h4><p>El cambio más rápido de la componente horizontal en cada hora, en nT por minuto. Los cambios bruscos inducen corrientes en redes eléctricas y cables largos.</p></figcaption>
+<div class="fuq-chart" data-chart="dhdt"><div class="fuq-tip" hidden></div></div>
+</figure>
+</div>
+<p class="fuq-source">Datos: <a href="https://monitor-fuq.igac.gov.co/" target="_blank" rel="noopener noreferrer">Sistema de Monitoreo Geomagnético FUQ</a>, Instituto Geográfico Agustín Codazzi (IGAC). Valores preliminares, sin validación definitiva. Se actualizan cada 15 minutos. <span data-v="act"></span></p>
+</div>
 <article class="editorial-row">
 <div class="rowlabel">Estudio</div>
 <div>

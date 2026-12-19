@@ -145,3 +145,42 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 .tm-hint{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,24,37,.78);color:#fff;font:600 14px Arial,Helvetica,sans-serif;padding:10px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
 .tm-hint.tm-show{opacity:1}
 @media(max-width:600px){.tm-zoom{top:12px;right:12px}.tm-zoom button{width:32px;height:32px}.tm-hint{display:none}}
+
+/* ===== Investigación · Observatorio Geomagnético de Fúquene ===== */
+.fuq{margin:30px 0 56px;font-family:Arial,Helvetica,sans-serif}
+.fuq-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:#fff}
+.fuq-status>div{padding:14px 18px;display:grid;gap:3px;border-left:1px solid var(--line)}
+.fuq-status>div:first-child{border-left:0}
+.fuq-status span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.fuq-status strong{font:700 1.25rem Georgia,serif;color:var(--ink);display:flex;align-items:center;gap:8px}
+.fuq-status small{font-size:12px;color:var(--muted)}
+.fuq-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.fuq-stale{margin:12px 0 0;padding:10px 14px;background:#fbf1eb;border-left:3px solid var(--accent);font-size:14px;color:var(--ink)}
+.fuq-loading,.fuq-err{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.fuq-err{display:none}
+.fuq.fuq-error .fuq-err{display:block}
+.fuq.fuq-ok .fuq-loading,.fuq.fuq-error .fuq-loading{display:none}
+.fuq.fuq-error .fuq-card,.fuq.fuq-error .fuq-cards{display:none}
+.fuq-card{margin:18px 0 0;border:1px solid var(--line);background:#fff;padding:16px 18px 10px}
+.fuq-card figcaption h4{font:700 1.05rem Georgia,serif;margin:0 0 4px;color:var(--ink)}
+.fuq-card figcaption p{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--muted);max-width:820px}
+.fuq-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.fuq-chart{position:relative;min-height:190px}
+.fuq-chart[data-chart="mag"]{min-height:420px}
+.fuq-svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.fuq-svg .fuq-grid{stroke:#e4e9ec;stroke-width:1}
+.fuq-svg .fuq-zero{stroke:#9aa6af;stroke-width:1}
+.fuq-svg .fuq-ref{stroke:#b3261e;stroke-width:1;stroke-dasharray:4 4}
+.fuq-svg .fuq-refl{fill:#b3261e}
+.fuq-svg .fuq-frame{fill:none;stroke:#d8dfe3}
+.fuq-svg .fuq-line{fill:none;stroke-width:1.4;stroke-linejoin:round}
+.fuq-svg .fuq-axis{font:11px Arial,Helvetica,sans-serif;fill:#6a7884}
+.fuq-svg .fuq-comp{font:700 12px Arial,Helvetica,sans-serif}
+.fuq-svg .fuq-cross{stroke:#14202c;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.fuq-tip{position:absolute;top:-6px;z-index:3;background:rgba(10,24,37,.92);color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.fuq-tip span{filter:brightness(1.9) saturate(.6)}
+.fuq-source{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.fuq-source a{color:var(--ink)}
+@media(max-width:900px){.fuq-status{grid-template-columns:repeat(2,minmax(0,1fr))}.fuq-status>div:nth-child(3){border-left:0}.fuq-status>div:nth-child(n+3){border-top:1px solid var(--line)}.fuq-cards{grid-template-columns:1fr}}
+@media(max-width:520px){.fuq-card{padding:12px 12px 8px}.fuq-status>div{padding:12px}.fuq-status strong{font-size:1.05rem}.fuq-chart[data-chart="mag"]{min-height:340px}}
+.fuq-svg .fuq-comp{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}

@@ -1,0 +1,44 @@
+# Copia cada 15 minutos los datos públicos del Observatorio Geomagnético de Fúquene (IGAC)
+# a la rama datos-fuq, de donde los lee la sección de clima espacial de investigacion.html.
+# La rama se reescribe en cada ejecución (un solo commit), así no crece el historial.
+name: Datos del Observatorio de Fúquene
+
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-fuq
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Descargar datos de la API del IGAC
+        run: python3 .github/scripts/fuq.py "$RUNNER_TEMP/fuq.json"
+
+      - name: Publicar en la rama datos-fuq
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          git init -q -b datos-fuq
+          cp "$RUNNER_TEMP/fuq.json" fuq.json
+          printf '%s\n' '# Datos del Observatorio Geomagnético de Fúquene (FUQ)' '' \
+            'Copia automática de la API pública del IGAC (https://monitor-fuq.igac.gov.co/),' \
+            'hecha por .github/workflows/datos-fuq.yml cada 15 minutos. No editar a mano.' > README.md
+          git add fuq.json README.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Datos FUQ $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datos-fuq
