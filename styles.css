@@ -187,3 +187,5 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 .fuq.fuq-wait .fuq-status,.fuq.fuq-wait .fuq-card,.fuq.fuq-wait .fuq-cards,.fuq.fuq-wait .fuq-loading,.fuq.fuq-wait .fuq-source,.fuq.fuq-wait .fuq-stale{display:none}
 .fuq.fuq-wait .fuq-err{display:block;margin:0;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);background:#fbf7f4;color:var(--ink);font-size:14.5px;line-height:1.5}
 .fuq.fuq-wait{margin-bottom:40px}
+
+@media(min-width:901px) and (max-width:1100px){#navegacion{max-width:none;gap:2px 14px}}
