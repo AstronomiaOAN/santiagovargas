@@ -3,9 +3,11 @@
 # La rama se reescribe en cada ejecución (un solo commit), así no crece el historial.
 name: Datos del Observatorio de Fúquene
 
+# En pausa: el servidor del IGAC no entrega los datos a GitHub. Para reactivarlo cuando el IGAC
+# autorice el acceso, vuelve a añadir:
+#   schedule:
+#     - cron: '4,19,34,49 * * * *'
 on:
-  schedule:
-    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
 
 permissions:

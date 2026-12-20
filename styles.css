@@ -184,3 +184,6 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 @media(max-width:900px){.fuq-status{grid-template-columns:repeat(2,minmax(0,1fr))}.fuq-status>div:nth-child(3){border-left:0}.fuq-status>div:nth-child(n+3){border-top:1px solid var(--line)}.fuq-cards{grid-template-columns:1fr}}
 @media(max-width:520px){.fuq-card{padding:12px 12px 8px}.fuq-status>div{padding:12px}.fuq-status strong{font-size:1.05rem}.fuq-chart[data-chart="mag"]{min-height:340px}}
 .fuq-svg .fuq-comp{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.fuq.fuq-wait .fuq-status,.fuq.fuq-wait .fuq-card,.fuq.fuq-wait .fuq-cards,.fuq.fuq-wait .fuq-loading,.fuq.fuq-wait .fuq-source,.fuq.fuq-wait .fuq-stale{display:none}
+.fuq.fuq-wait .fuq-err{display:block;margin:0;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);background:#fbf7f4;color:var(--ink);font-size:14.5px;line-height:1.5}
+.fuq.fuq-wait{margin-bottom:40px}

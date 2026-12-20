@@ -182,15 +182,42 @@
     root.classList.add('fuq-ok');
   }
 
-  async function load() {
-    try {
-      const r = await fetch(root.dataset.src + '?v=' + Math.floor(Date.now() / 300000), { cache: 'no-store' });
+  // Fuente 1: la API pública del IGAC (requiere que el IGAC autorice este sitio con Access-Control-Allow-Origin).
+  // Fuente 2: la copia en la rama datos-fuq (workflow datos-fuq.yml).
+  const API = 'https://monitor-fuq.igac.gov.co/api/v1/data/latest?';
+  async function fromIGAC() {
+    const get = async q => {
+      const r = await fetch(API + q, { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
-      D = await r.json();
-      render();
-    } catch (e) {
-      if (!D) root.classList.add('fuq-error');
+      const b = await r.json(); if (b.status !== 'success') throw new Error('estado');
+      return b.data.slice().sort((a, b) => a.timestamp < b.timestamp ? -1 : 1);
+    };
+    const [lemi, gsm, k, dh, ak, dhdt] = await Promise.all([
+      get('limit=1442&step=1&sensor_id=LEMI025_97_0001&agregado=minuto'), get('limit=1442&step=1&sensor_id=GSM19_3079549_0001&agregado=minuto'),
+      get('indice=k&limit=56'), get('indice=dh&limit=1008&step=10'), get('indice=ak&limit=30'), get('indice=dhdt&limit=168')]);
+    const ts = s => Math.round(Date.parse(s + 'Z') / 1000), t0 = ts(lemi[0].timestamp), off = s => (ts(s) - t0) / 60;
+    return {
+      actualizado: new Date().toISOString(), directo: true,
+      mag: { t0, paso: 60, hez: lemi.filter(d => d.x != null).map(d => [off(d.timestamp), d.x, d.y, d.z]),
+             f: gsm.filter(d => d.f != null).map(d => [off(d.timestamp), d.f]) },
+      k: k.filter(d => d.k != null).map(d => [ts(d.timestamp), d.k, d.preliminar ? 1 : 0]),
+      dh: dh.filter(d => d.dh != null).map(d => [ts(d.timestamp), d.dh, d.dh_min]),
+      ak: ak.filter(d => d.ak != null).map(d => [ts(d.timestamp), d.ak, d.preliminar ? 1 : 0]),
+      dhdt: dhdt.filter(d => d.dhdt != null).map(d => [ts(d.timestamp), d.dhdt]),
+    };
+  }
+  async function fromCopy() {
+    const r = await fetch(root.dataset.src + '?v=' + Math.floor(Date.now() / 300000), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  let direct = true;
+  async function load() {
+    for (const src of direct ? [fromIGAC, fromCopy] : [fromCopy]) {
+      try { D = await src(); root.classList.remove('fuq-wait'); render(); return; }
+      catch (e) { console.warn('FUQ', src.name, e); if (src === fromIGAC) direct = false; }
     }
+    if (!D) { root.classList.remove('fuq-ok'); root.classList.add('fuq-wait'); }
   }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); setInterval(load, 10 * 60 * 1000); } }, { rootMargin: '300px' });
