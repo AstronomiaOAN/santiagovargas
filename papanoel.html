@@ -44,6 +44,7 @@ button,select,input{font:inherit;color:inherit}
 #busca{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid #ffffff33;padding-top:16px}#busca label{font-weight:600}
 #ciu{min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:var(--hondo);max-width:100%}#ficha{flex:1 1 300px}
 #globo{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}#globo.ag{cursor:grabbing}#globo.zo{border-radius:24px}[hidden]{display:none!important}
+#pista{position:fixed;right:16px;bottom:16px;z-index:9;min-height:44px;padding:10px 18px;border:0;border-radius:22px;background:var(--oro);color:#3d0712;font:600 16px Figtree,system-ui,sans-serif;box-shadow:0 6px 20px #0006;cursor:pointer}
 #pinos{display:block;width:100%;height:clamp(40px,7vw,90px)}
 @media(min-width:900px){#cielo .in{grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr auto}#nav{grid-column:1/-1}
 #globo{grid-column:2;grid-row:2/4;height:min(64vh,620px);min-height:480px}#mandos{grid-column:1/-1}}
@@ -349,7 +350,7 @@ let audio;function campana(f){if(!$('cs').checked||!audio)return;const o=audio.c
 // ---------- Música de fondo: «Jingle Bells» (J. L. Pierpont, 1857, dominio público), sintetizada ----------
 const MEL=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],
  [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4],[0,4]];
-const BAJO=[48,48,48,48,53,48,50,55,48,48,48,48,53,48,55,48,48],PULSO=.36,hz=m=>440*2**((m-69)/12);
+const BAJO=[48,48,48,48,53,48,50,55,48,48,48,48,53,48,55,48,48],PULSO=.28,hz=m=>440*2**((m-69)/12);
 let mus={on:false,t:0,i:0,b:0,timer:null,gan:null};
 function nota(f,ini,dur,tipo,vol){const o=audio.createOscillator(),g=audio.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,ini);g.gain.linearRampToValueAtTime(vol,ini+.02);g.gain.exponentialRampToValueAtTime(.0008,ini+dur);o.connect(g).connect(mus.gan);o.start(ini);o.stop(ini+dur+.05)}
 let ruido;function cascabel(ini){ruido??=(()=>{const b=audio.createBuffer(1,audio.sampleRate*.08,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;return b})();
@@ -361,9 +362,11 @@ function programa(){while(mus.t<audio.currentTime+.6){const[m,d]=MEL[mus.i],dur=
 function musica(on){if(on===mus.on)return;mus.on=on;if(on){audio??=new(window.AudioContext||webkitAudioContext)();audio.resume();mus.gan??=(g=>(g.connect(audio.destination),g))(audio.createGain());
   mus.gan.gain.cancelScheduledValues(audio.currentTime);mus.gan.gain.setValueAtTime(.0001,audio.currentTime);mus.gan.gain.exponentialRampToValueAtTime(.35,audio.currentTime+1.2);mus.t=audio.currentTime+.1;mus.i=mus.b=0;programa();mus.timer=setInterval(programa,150)}
  else{clearInterval(mus.timer);mus.gan.gain.cancelScheduledValues(audio.currentTime);mus.gan.gain.setTargetAtTime(0,audio.currentTime,.15)}}
-$('cm').onchange=()=>musica($('cm').checked);
+$('cm').onchange=()=>{pista.hidden=true;musica($('cm').checked)};
 window.musicaEstado=()=>({on:mus.on,estado:audio&&audio.state,nota:mus.i,vol:mus.gan?+mus.gan.gain.value.toFixed(3):0});
-const arranque=()=>{removeEventListener('pointerdown',arranque,true);removeEventListener('keydown',arranque,true);if($('cm').checked)musica(true)};
+const pista=document.createElement('button');pista.id='pista';pista.type='button';pista.hidden=true;pista.textContent='♪ Toca para oír la música';document.body.append(pista);
+const arranque=()=>{removeEventListener('pointerdown',arranque,true);removeEventListener('keydown',arranque,true);pista.hidden=true;if(!$('cm').checked)return;if(mus.on)audio.resume();else musica(true)};
+if($('cm').checked){try{musica(true);setTimeout(()=>{if(audio.state!=='running'&&$('cm').checked)pista.hidden=false},400)}catch(e){pista.hidden=false}}
 addEventListener('pointerdown',arranque,true);addEventListener('keydown',arranque,true);
 document.addEventListener('visibilitychange',()=>{if(!audio)return;document.hidden?audio.suspend():audio.resume()});
 $('cs').onchange=()=>{if($('cs').checked){audio??=new(window.AudioContext||webkitAudioContext)();audio.resume();campana(1175)}};
