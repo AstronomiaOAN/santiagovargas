@@ -68,7 +68,7 @@ button,select,input{font:inherit;color:inherit}
 
 <div class="fila" id="rep"><button id="play" class="oro">Pausa</button><button id="vivo" aria-pressed="false">Ahora mismo</button><progress id="tiempo" max="26.5" value="0" aria-label="Avance del viaje"></progress></div>
 <div class="fila"><button id="zm" aria-label="Alejar">−</button><button id="zp" aria-label="Acercar">+</button><button id="seg" hidden>Volver a centrar</button>
-<label class="ch"><input type="checkbox" id="cn" checked>Noche</label><label class="ch"><input type="checkbox" id="cr">Ruta completa</label><label class="ch"><input type="checkbox" id="ct">Nombres</label><label class="ch"><input type="checkbox" id="cs">Sonido</label></div>
+<label class="ch"><input type="checkbox" id="cn" checked>Noche</label><label class="ch"><input type="checkbox" id="cr">Ruta completa</label><label class="ch"><input type="checkbox" id="ct">Nombres</label><label class="ch"><input type="checkbox" id="cm" checked>Música</label><label class="ch"><input type="checkbox" id="cs">Campanas</label></div>
 <p id="aviso" role="status"></p>
 <div id="busca"><label for="ciu">¿A qué hora llega a…?</label><select id="ciu"></select><div id="ficha" aria-live="polite"></div></div></div>
 </div><svg id="pinos" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"></svg></section>
@@ -111,6 +111,7 @@ section.b{padding-block:clamp(34px,5vw,68px)}
 <li>Distancia casa por casa: ruta mínima aproximada 0,7124·√(N·A), con N hogares repartidos por igual en A = 135 millones de km² (tierra firme sin la Antártida). Es un máximo: los hogares reales están agrupados y la ruta sería más corta.</li>
 <li>Energía mundial: unos 600 EJ al año (<a href="https://dieselnet.com/news/2026/07energyreview.php">Energy Institute, 2026</a>). Sonda Parker: <a href="https://spacedaily.com/?p=1081752">692 000 km/h</a>.</li>
 <li>Rozamiento: aire a 10 km de altura (0,41 kg/m³), 10 m² de frente y coeficiente 1. La fórmula es un orden de magnitud a estas velocidades.</li>
+<li>Música: «Jingle Bells» (James Lord Pierpont, 1857, dominio público), sintetizada en el navegador.</li>
 <li>El globo muestra <span id="nc"></span> ciudades como resumen de la ruta. El trineo no está a escala. Mapa: Natural Earth.</li></ul></div></section>
 
 <script>// Natural Earth 1:110m (dominio público)
@@ -345,6 +346,26 @@ $('play').onclick=()=>{if(vivo){vivo=false;jug=true}else jug=!jug;if(jug&&t>=36)
 $('vivo').onclick=()=>{vivo=!vivo;jug=!vivo&&!calma;cae=[];botones();antes=-1};
 // ---------- Interacción ----------
 let audio;function campana(f){if(!$('cs').checked||!audio)return;const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+.35);o.connect(g).connect(audio.destination);o.start(n);o.stop(n+.36)}
+// ---------- Música de fondo: «Jingle Bells» (J. L. Pierpont, 1857, dominio público), sintetizada ----------
+const MEL=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],
+ [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4],[0,4]];
+const BAJO=[48,48,48,48,53,48,50,55,48,48,48,48,53,48,55,48,48],PULSO=.36,hz=m=>440*2**((m-69)/12);
+let mus={on:false,t:0,i:0,b:0,timer:null,gan:null};
+function nota(f,ini,dur,tipo,vol){const o=audio.createOscillator(),g=audio.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,ini);g.gain.linearRampToValueAtTime(vol,ini+.02);g.gain.exponentialRampToValueAtTime(.0008,ini+dur);o.connect(g).connect(mus.gan);o.start(ini);o.stop(ini+dur+.05)}
+let ruido;function cascabel(ini){ruido??=(()=>{const b=audio.createBuffer(1,audio.sampleRate*.08,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;return b})();
+ const s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();s.buffer=ruido;f.type='highpass';f.frequency.value=6500;g.gain.value=.18;s.connect(f).connect(g).connect(mus.gan);s.start(ini)}
+function programa(){while(mus.t<audio.currentTime+.6){const[m,d]=MEL[mus.i],dur=d*PULSO;
+  if(m)nota(hz(m),mus.t,Math.min(dur*.95,1.2),'triangle',.22),nota(hz(m+12),mus.t,.25,'sine',.05);
+  for(let k=0;k<d;k+=1){const tb=mus.t+k*PULSO,bt=mus.b+k;if(Number.isInteger(bt)){if(bt%2===0)nota(hz(BAJO[Math.floor(bt/4)%BAJO.length]),tb,PULSO*1.8,'sine',.2);cascabel(tb)}}
+  mus.b+=d;mus.t+=dur;if(++mus.i>=MEL.length){mus.i=0;mus.b=0}}}
+function musica(on){if(on===mus.on)return;mus.on=on;if(on){audio??=new(window.AudioContext||webkitAudioContext)();audio.resume();mus.gan??=(g=>(g.connect(audio.destination),g))(audio.createGain());
+  mus.gan.gain.cancelScheduledValues(audio.currentTime);mus.gan.gain.setValueAtTime(.0001,audio.currentTime);mus.gan.gain.exponentialRampToValueAtTime(.35,audio.currentTime+1.2);mus.t=audio.currentTime+.1;mus.i=mus.b=0;programa();mus.timer=setInterval(programa,150)}
+ else{clearInterval(mus.timer);mus.gan.gain.cancelScheduledValues(audio.currentTime);mus.gan.gain.setTargetAtTime(0,audio.currentTime,.15)}}
+$('cm').onchange=()=>musica($('cm').checked);
+window.musicaEstado=()=>({on:mus.on,estado:audio&&audio.state,nota:mus.i,vol:mus.gan?+mus.gan.gain.value.toFixed(3):0});
+const arranque=()=>{removeEventListener('pointerdown',arranque,true);removeEventListener('keydown',arranque,true);if($('cm').checked)musica(true)};
+addEventListener('pointerdown',arranque,true);addEventListener('keydown',arranque,true);
+document.addEventListener('visibilitychange',()=>{if(!audio)return;document.hidden?audio.suspend():audio.resume()});
 $('cs').onchange=()=>{if($('cs').checked){audio??=new(window.AudioContext||webkitAudioContext)();audio.resume();campana(1175)}};
 const redibuja=()=>{antes=-1;$('seg').hidden=!man&&zo===1;cv.classList.toggle('zo',zo>1.05)};
 const zoom=k=>{zo=Math.max(1,Math.min(3,zo*k));redibuja()};
