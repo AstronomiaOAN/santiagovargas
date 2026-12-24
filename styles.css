@@ -189,3 +189,9 @@ img[src$="paisaje.webp"]{object-position:center bottom!important}.media-card img
 .fuq.fuq-wait{margin-bottom:40px}
 
 @media(min-width:901px) and (max-width:1100px){#navegacion{max-width:none;gap:2px 14px}}
+
+.xmas-banner{background:radial-gradient(circle at 75% 40%,#b81f35,#98152a 40%,#5c0a1b);color:#fff8ef}
+.xmas-banner .wrap{padding-top:56px;padding-bottom:56px}
+.xmas-banner .eyebrow{color:#ffd166}
+.xmas-banner h2{margin-bottom:18px}
+.xmas-banner p{max-width:640px;color:#f6d5cf}
