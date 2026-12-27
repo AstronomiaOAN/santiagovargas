@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--fondo);color:var(--claro);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:Unbounded,Figtree,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(28px,5vw,48px)}h2{font-size:clamp(21px,3vw,30px)}p{margin:0;max-width:66ch}a{color:var(--oro)}
+p{text-wrap:pretty}#jug span,#jug b{white-space:nowrap}h1{font-size:clamp(28px,5vw,48px)}h2{font-size:clamp(21px,3vw,30px)}p{margin:0;max-width:66ch}a{color:var(--oro)}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;padding:9px 18px;border:0;border-radius:10px;background:#2c4042;font-weight:700;cursor:pointer;touch-action:manipulation}
@@ -23,14 +23,14 @@ button[aria-pressed=true]{background:var(--claro);color:#17302f}
 #ini{position:relative;min-height:min(100vh,860px);display:grid;align-items:start;isolation:isolate}
 #esc{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 #ini .in{width:100%;padding-block:22px 40px}
-@media(max-width:800px){#ini .in{padding-bottom:max(210px,27vh)}}
+@media(max-width:800px){#ini .in{padding-bottom:max(250px,32vh)}}
 #ini header{max-width:560px;display:grid;gap:14px}#ini header>p{text-shadow:0 1px 8px #0b1416}
 .vol{color:var(--suave);font-size:15px}
 .op{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.op span{flex-basis:100%;font-weight:700}
 #emp{font-size:19px;min-height:56px;justify-self:start;padding-inline:30px}
 #cr{font-weight:700;color:var(--oro)}
 </style>
-<section id="ini"><canvas id="esc" role="img" aria-label="La torre blanca del Observatorio Astronómico Nacional bajo el cielo nocturno de Bogotá, con los cerros al fondo"></canvas><div class="in"><header>
+<section id="ini"><canvas id="esc" role="img" aria-label="El Observatorio Astronómico Nacional de noche: cuerpo octogonal blanco y, a un lado, la torre de la escalera con la cúpula, que gira mientras las estrellas salen sobre los cerros de Bogotá"></canvas><div class="in"><header>
 <a class="vol" href="index.html">← Volver al inicio</a>
 <h1>2026 desde el Observatorio</h1>
 <p>Comienza tu jornada de observación en el Observatorio Astronómico Nacional de Colombia. Lanza el dado, recorre los 365 días del año y capta desde su cúpula cada descubrimiento antes de la medianoche del 31.</p>
@@ -38,7 +38,7 @@ button[aria-pressed=true]{background:var(--claro);color:#17302f}
 <div class="op" id="oj" role="group" aria-label="Jugadores"><span>Jugadores</span></div>
 <div class="op" id="om" role="group" aria-label="Duración"><span>Duración</span><button data-c="1" aria-pressed="true">Corta: 14 hitos</button><button data-c="0" aria-pressed="false">Completa: 32 hitos</button></div>
 <button class="oro" id="emp">Empezar la jornada de observación</button><button id="con" hidden>Continuar la partida guardada</button>
-<p class="vol">Los hechos y las fechas son reales. El Observatorio es tu base en el juego; cada ficha dice quién hizo de verdad el descubrimiento.</p>
+<p class="vol">Los hechos y las fechas son reales. El Observatorio es tu base en el juego; cada ficha dice quién hizo de verdad el descubrimiento. Las estrellas son las que se ven desde Bogotá hacia el oriente en la noche del 31 de diciembre, con el giro de la Tierra acelerado.</p>
 </header></div></section>
 
 <style>
@@ -196,6 +196,65 @@ function tiro(t,i,bot,tol,si,no,pinta){return{t,i,f(z,fin){const[v,c]=lienzo(z),
  const falla=m=>{n--;if(!n){ya=true;s.textContent=m;setTimeout(()=>fin(false,no),900)}else{s.textContent=m+` Quedan ${n}.`;par=1.1}};
  b.onclick=()=>{if(ya||par>0)return;if(Math.abs(u)<=tol){ya=true;s.textContent='¡Perfecto!';setTimeout(()=>fin(true,si),900)}else falla(u<0?'Muy pronto.':'Muy tarde.')};
  bucle(v,dt=>{if(ya){pinta(c,u);return}if(par>0){par-=dt;if(par<=0){u=-1.25-azar(0,.6);ve=azar(.75,1)}}else{u+=ve*dt;if(u>1.2)falla('Pasó de largo.')}pinta(c,u)})}}}
+// Estrellas brillantes: ascensión recta (h), declinación (°), magnitud
+const EST=[[5.944,7.41,0.5],[5.264,-8.17,0.2],[5.444,6.37,1.6],[5.818,-9.66,2.1],[5.703,-1.93,1.7],[5.627,-1.19,1.7],[5.557,-0.28,2.2],[6.773,-16.75,-1.4],[6.399,-17.97,2.0],[6.995,-29.01,1.5],[7.159,-26.44,1.8],[6.41,-52.71,-0.6],[7.679,5.15,0.4],[7.606,31.83,1.6],[7.783,27.96,1.2],[6.655,16.37,1.9],[4.625,16.56,0.9],[5.467,28.63,1.6],[3.819,24.19,2.9],[5.312,46.03,0.1],[6.026,44.95,1.9],[10.164,11.83,1.4],[10.358,19.7,2.0],[11.841,14.42,2.1],[9.482,-8.78,2.0],[13.444,-11.3,1.0],[14.282,19.04,-0.1],[16.518,-26.49,1.1],[17.591,-37.12,1.6],[18.631,38.81,0.0],[19.868,8.94,0.8],[20.705,45.38,1.2],[12.469,-63.24,0.8],[12.822,-59.83,1.2],[12.545,-57.26,1.6],[14.096,-60.5,0.6],[1.646,-57.1,0.5],[22.986,-29.48,1.2],[2.145,23.59,2.0],[3.062,4.2,2.5],[11.09,61.6,1.8],[11.058,56.23,2.3],[12.92,55.81,1.8],[13.417,54.78,2.2],[13.81,49.17,1.9],[11.921,53.54,2.4],[12.28,56.88,3.3],[3.144,89.38,2.0],[0.701,56.69,2.2],[1.188,35.77,2.1],[0.163,29.24,2.1],[23.102,15.35,2.5],[21.758,10.0,2.4],[17.603,12.54,2.1],[14.844,74.04,2.1],[0.163,29.24,2.1],[12.287,-17.69,2.6],[14.873,-16.15,2.8],[18.949,-26.26,2.0],[18.433,-34.37,1.8],[5.566,-17.8,2.6],[5.491,-20.74,2.8],[3.847,24.14,3.6],[3.438,49.96,1.8],[3.166,41.06,2.1],[8.076,-40.08,2.2],[8.385,-59.59,1.9],[9.225,-69.83,1.7],[20.463,-56.65,1.9],[22.165,-46.83,1.7],[15.597,26.62,2.2],[14.769,26.96,2.4],[13.059,10.81,2.9],[12.192,-22.77,3.0],[15.76,6.34,2.6],[20.386,40.34,2.2],[19.53,28.02,3.0],[0.749,-17.84,2.0],[19.429,-40.56,4.0],[17.199,-15.76,2.4],[5.585,9.93,3.4],[7.402,-29.3,2.5],[7.453,8.29,2.9],[4.478,15.87,3.4],[4.33,15.63,3.7],[4.477,19.18,3.5],[4.382,17.54,3.8],[14.66,-60.83,-0.3],[5.59,-5.91,2.8],[5.545,-5.39,4]];
+// ---------- Observatorio Astronómico Nacional ----------
+// Coordenadas tomadas de una foto de la sede histórica: 869 de ancho, suelo en y = 1330
+function torre(c,x,y,h,o={}){const {giro=0,det=true,luz=1}=o;c.save();c.translate(x,y);c.scale(h/1250,h/1250);c.translate(-443,-1330);c.lineJoin='round';
+ const po=(f,...p)=>{c.beginPath();p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.closePath();c.fillStyle=f;c.fill()},re=(f,a,b,w,q)=>{c.fillStyle=f;c.fillRect(a,b,w,q)},gr=(a,b,p,q)=>{const g=c.createLinearGradient(0,a,0,b);g.addColorStop(0,p);g.addColorStop(1,q);return g};
+ const T='#f4ecd6',M='#ddd2b8',S='#b7ab92',X='#8f8571',V=luz?'#ffd27a':'#3b4246';
+ // Torre de la escalera (planta cuadrada, vista de esquina)
+ po(gr(250,1330,'#b5a98f','#cbbd9f'),[108,262],[275,262],[275,1330],[108,1330]);po(gr(250,1330,M,T),[275,262],[400,262],[400,1330],[275,1330]);
+ [[340,14,90,278,418],[250,16,94,276,408],[478,9,98,276,402],[700,7,104,275,275]].forEach(([Y,a,l,m,r])=>{re(X,l,Y+a*.7,m-l,a*.7);re('#cfc3a8',l,Y,m-l,a*.8);if(r>m){re(S,m,Y+a*.7,r-m,a*.7);re('#fff8e6',m,Y,r-m,a*.8)}});
+ [[722,72],[858,72]].forEach(([Y,a])=>{re('#83785f',174,Y-6,40,a+12);re(V,181,Y,26,a)});
+ // Cúpula giratoria: los gajos y la rendija se desplazan con el ángulo
+ const cx=258,by=250,R=113,A=141;c.save();c.beginPath();c.moveTo(cx-R,by);c.lineTo(cx-R,by-30);c.ellipse(cx,by-30,R,A,0,Math.PI,0);c.lineTo(cx+R,by);c.closePath();
+ let g=c.createRadialGradient(cx+42,by-100,10,cx,by-60,175);g.addColorStop(0,'#fffdf4');g.addColorStop(.55,'#ded5c1');g.addColorStop(1,'#8d8674');c.fillStyle=g;c.fill();c.clip();
+ const gajo=a=>{const s=Math.sin(a);c.moveTo(cx+R*s,by);c.lineTo(cx+R*s,by-30);c.ellipse(cx,by-30,Math.abs(R*s),A,0,s>=0?0:Math.PI,-Math.PI/2,s>=0)};
+ c.strokeStyle='rgba(105,96,76,.42)';c.lineWidth=det?2.5:4;for(let i=0;i<20;i++){const a=giro+(i+.5)*Math.PI/10;if(Math.cos(a)>.02){c.beginPath();gajo(a);c.stroke()}}
+ const b1=Math.max(-1.5,Math.min(1.5,giro-.2)),b2=Math.max(-1.5,Math.min(1.5,giro+.2)),x1=R*Math.sin(b1),x2=R*Math.sin(b2),arco=()=>{c.beginPath();for(let i=0;i<=20;i++){const e=i/20*1.42;c.lineTo(cx+x1*Math.cos(e),by-34-(A-9)*Math.sin(e))}for(let i=20;i>=0;i--){const e=i/20*1.42;c.lineTo(cx+x2*Math.cos(e),by-34-(A-9)*Math.sin(e))}c.closePath()};
+ arco();c.fillStyle=gr(by-A,by,'#1a2426',luz?'#a5532f':'#263033');c.fill();c.save();arco();c.clip();const tx=cx+R*Math.sin(giro)*.8;c.strokeStyle='#dfe5e6';c.lineWidth=17;c.beginPath();c.moveTo(tx-Math.sin(giro)*20,by);c.lineTo(tx+Math.sin(giro)*4,by-104);c.stroke();c.strokeStyle='#6f7a7e';c.lineWidth=21;c.beginPath();c.moveTo(tx+Math.sin(giro)*3,by-94);c.lineTo(tx+Math.sin(giro)*5,by-110);c.stroke();c.restore();
+ arco();c.strokeStyle='#7d745f';c.lineWidth=4;c.stroke();c.restore();re('#8d836c',cx-R-5,by-7,2*R+10,8);
+ // Cuerpo octogonal: tres caras visibles
+ const L=262,a1=448,a2=640,D=780,f=[[L,a1,S,'#c9bda2'],[a1,a2,M,T],[a2,D,'#c8bca1','#ded3b9']];
+ const ys={[L]:528,[a1]:502,[a2]:502,[D]:522},ym={[L]:752,[a1]:738,[a2]:738,[D]:748};
+ f.forEach(([p,q,u,v])=>{po(gr(500,1330,u,v),[p,ys[p]],[q,ys[q]],[q,1330],[p,1330])});
+ // Ático con tableros
+ [[L,a1,'#a99d84'],[a1,a2,'#c7bb9f'],[a2,D,'#b3a78c']].forEach(([p,q,k])=>{const w=q-p,m=w*.24,t=r=>ys[p]+(ys[q]-ys[p])*r+52;c.strokeStyle=k;c.lineWidth=5;c.beginPath();c.moveTo(p+m,t(.24));c.lineTo(q-m,t(.76));c.lineTo(q-m,t(.76)+112);c.lineTo(p+m,t(.24)+112);c.closePath();c.stroke()});
+ // Planta principal: ventanas en arco, dinteles y pilastras
+ const ven=(m,w)=>{const t=952,b=1112;re('#a0947b',m-w*.75,892,w*1.5,9);re('#fbf3df',m-w*.82,880,w*1.64,13);c.beginPath();c.moveTo(m-w/2,b);c.lineTo(m-w/2,t);c.ellipse(m,t,w/2,w*.5+4,0,Math.PI,0);c.lineTo(m+w/2,b);c.closePath();c.fillStyle=V;c.fill();c.strokeStyle='#8b7f66';c.lineWidth=6;c.stroke();c.lineWidth=3;c.beginPath();c.moveTo(m,t-w*.45);c.lineTo(m,b);[1000,1052].forEach(v=>{c.moveTo(m-w/2,v);c.lineTo(m+w/2,v)});c.stroke()};
+ ven(362,46);ven(546,72);ven(714,40);
+ [[L+4,17,S],[a1-24,20,'#d3c8ad'],[a1+4,24,'#fdf6e4'],[a2-28,24,'#fdf6e4'],[a2+4,17,'#d8cdb3'],[D-20,17,'#cbbfa4']].forEach(([p,w,k])=>{re(k,p,800,w,330);re('#fff9ea',p-4,790,w+8,12);re('#f1e7cf',p-3,1118,w+6,14);re(k,p,556,w,172)});
+ // Planta baja
+ [[L,a1,'#a5997f'],[a1,a2,'#c2b699'],[a2,D,'#b0a488']].forEach(([p,q,k],i)=>{re(k,p,1132,q-p,10);const m=(p+q)/2,w=(q-p)*.3;c.beginPath();c.moveTo(m-w/2,1330);c.lineTo(m-w/2,1230);c.arc(m,1230,w/2,Math.PI,0);c.lineTo(m+w/2,1330);c.fillStyle=i===1?'#4b3222':'#6b6350';c.fill()});
+ // Cornisas y baranda de la terraza
+ const cor=(o,e,a,k,s)=>{const p=[[L-e,o[L]+3],[a1,o[a1]],[a2,o[a2]],[D+e,o[D]+3]];c.lineWidth=a;c.strokeStyle=s;c.beginPath();p.forEach(([u,v],i)=>i?c.lineTo(u,v+a*.8):c.moveTo(u,v+a*.8));c.stroke();c.strokeStyle=k;c.beginPath();p.forEach(([u,v],i)=>i?c.lineTo(u,v):c.moveTo(u,v));c.stroke()};
+ cor(ym,30,13,'#fff8e6','#7f7560');cor(ys,16,12,'#fff8e6','#8f846c');
+ if(det){c.strokeStyle='#39413f';c.lineWidth=3.5;const at=u=>u<a1?ys[L]+(ys[a1]-ys[L])*(u-L)/(a1-L):u<a2?502:502+(ys[D]-502)*(u-a2)/(D-a2);c.beginPath();for(let u=L+4;u<=D;u+=15){c.moveTo(u,at(u)-6);c.lineTo(u,at(u)-40)}c.moveTo(L,at(L)-40);c.lineTo(a1,462);c.lineTo(a2,462);c.lineTo(D,at(D)-40);c.stroke()}
+ c.restore()}
+// Jardín y reja delante del edificio
+function jardin(c,x,y,h,W){const k=h/1250;[[-455,205,'#1d3b2c'],[-610,170,'#17301f'],[440,270,'#1d3b2c'],[590,200,'#17301f'],[-250,105,'#264a35'],[250,130,'#264a35']].forEach(([a,r,f],n)=>{c.fillStyle='#2a2118';c.fillRect(x+(a-9)*k,y-r*1.1*k,18*k,r*1.1*k);for(let i=0;i<9;i++){const q=i*2.4+n;circ(c,x+(a+Math.cos(q)*r*.5)*k,y-(r*1.15+Math.sin(q*1.7)*r*.42)*k,r*.42*k,f)}});
+ c.strokeStyle='#0a1210';c.lineWidth=Math.max(1,5*k);c.beginPath();const p=34*k,t=y-96*k;for(let u=x%p-p;u<W+p;u+=p){c.moveTo(u,y+4);c.lineTo(u,t-12*k)}c.moveTo(0,t);c.lineTo(W,t);c.moveTo(0,y-18*k);c.lineTo(W,y-18*k);c.stroke()}
+
+// ---------- Cielo de Bogotá hacia el oriente, girando con la rotación terrestre ----------
+const LAT=4.6*Math.PI/180,NARANJA=[4.6,5.92,14.26,16.49],CIE=[];
+{let s=2026;const z=()=>(s=s*16807%2147483647)/2147483647,mete=(ra,d,m,f)=>CIE.push([ra,Math.sin(d),Math.cos(d),m,f]);
+ EST.forEach(([r,d,m])=>mete(r*Math.PI/12,d*Math.PI/180,m,NARANJA.some(n=>Math.abs(n-r)<.04)?'#ffc48f':'#f3f6ff'));
+ for(let i=0;i<520;i++)mete(z()*6.2832,Math.asin(2*z()-1),4.2+z()*1.6,'#dfe8f2');
+ // Vía Láctea: estrellas débiles junto al plano galáctico (polo norte: AR 192,86°, dec 27,13°)
+ for(let i=0;i<620;i++){const l=z()*6.2832,b=(z()+z()+z()-1.5)*.2,dp=27.13*Math.PI/180,q=2.1456-l,sd=Math.sin(b)*Math.sin(dp)+Math.cos(b)*Math.cos(dp)*Math.cos(q),d=Math.asin(sd),ra=Math.atan2(Math.cos(b)*Math.sin(q),Math.sin(b)*Math.cos(dp)-Math.cos(b)*Math.sin(dp)*Math.cos(q))+3.3660;mete(ra,d,5.3+z()*.8,'#cfe0e6')}}
+function estrellas(c,W,H,lst,t){const f=Math.max(W,H)*.52,a0=.61,ca=Math.cos(a0),sa=Math.sin(a0),cy=H*.82-2*Math.tan(a0/2)*f,sl=Math.sin(LAT),cl=Math.cos(LAT);
+ CIE.forEach(([ra,sd,cd,m,col],i)=>{const h=lst-ra,E=-cd*Math.sin(h),N=sd*cl-cd*Math.cos(h)*sl,U=sd*sl+cd*Math.cos(h)*cl;if(U<0)return;const F=E*ca+U*sa;if(F<-.2)return;const k=2*f/(1+F),x=W/2-N*k,y=cy-(U*ca-E*sa)*k;if(x<-5||x>W+5||y<-5)return;
+  const br=m<4?1:m<5.2?.62:.36;c.globalAlpha=br*Math.min(1,.25+U*2.4)*(m<4?1:.85+.15*Math.sin(t*2+i));if(m<1.2){c.save();c.globalAlpha*=.2;circ(c,x,y,7-m,col);c.restore()}circ(c,x,y,m<4?Math.max(1.15,2.75-m*.45):m<5.2?.95:.75,col)});c.globalAlpha=1}
+function escena(v,t=0,lst0=2.26){const r=Math.min(devicePixelRatio||1,2),W=v.clientWidth,H=v.clientHeight;if(!W)return;if(v.width!==Math.round(W*r)||v.height!==Math.round(H*r)){v.width=Math.round(W*r);v.height=Math.round(H*r)}const c=v.getContext('2d');c.setTransform(r,0,0,r,0,0);
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081214');g.addColorStop(.6,'#153a3d');g.addColorStop(.86,'#4f5a50');g.addColorStop(1,'#a86a4c');c.fillStyle=g;c.fillRect(0,0,W,H);
+ estrellas(c,W,H,lst0*Math.PI/12+t*.0044,t); // 0,25° por segundo: una hora de cielo en un minuto
+ const cer=(b,a,f,p)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+8;x+=8){const u=x/Math.max(W,700)*7+p;c.lineTo(x,H*b-H*a*(.5+.3*Math.sin(u)+.22*Math.sin(u*2.3+1)+.08*Math.sin(u*6)))}c.lineTo(W+8,H);c.fill()};
+ cer(.86,.24,'#1a3a38',.6);cer(.9,.13,'#122b2b',3);
+ let s=77;for(let i=0;i<120;i++){s=s*16807%2147483647;const x=s%1000/1000*W;s=s*16807%2147483647;circ(c,x,H*(.87+s%1000/1000*.07),1.1,i%5?'#ffd27a':'#fff8ec')}
+ const an=W>800,y=an?H*.95:H*.975,h=an?Math.min(H*.74,W*.5):Math.min(H*.25,W*.62,230),x=an?W*.76:W*.66;c.fillStyle='#0c1b1b';c.fillRect(0,H*.94,W,H);
+ g=c.createRadialGradient(x,y-h*.3,h*.1,x,y-h*.35,h*.75);g.addColorStop(0,'rgba(255,214,140,.2)');g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+ torre(c,x,y,h,{giro:.85*Math.sin(t*.14+.5)});jardin(c,x,y,h,W)}
 const $=i=>document.getElementById(i),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const DM=[31,28,31,30,31,30,31,31,30,31,30,31],dia=(m,d)=>DM.slice(0,m-1).reduce((a,b)=>a+b,0)+d,fecha=n=>{let m=0;while(n>DM[m])n-=DM[m++];return[m+1,n]},fTxt=n=>{const[m,d]=fecha(n);return d+' de '+MES[m-1]};
 EV.forEach(e=>e.n=dia(e[0],e[1]));EF.forEach(e=>e.n=dia(e[0],e[1]));
@@ -207,25 +266,6 @@ const nota=(f,t=0,d=.18)=>{if(!son||!au)return;const o=au.createOscillator(),g=a
 const guarda=()=>{try{G?localStorage.setItem('oan2026',JSON.stringify(G)):localStorage.removeItem('oan2026')}catch{}};
 const activos=()=>EV.filter(e=>!G||!G.corta||e[2]);
 
-// ---------- Torre del Observatorio ----------
-function torre(c,x,y,h,luz=1){ // x,y: centro de la base; h: altura
- const w=h*.36,b=y-h*.74;
- c.fillStyle='#cfc6b4';c.fillRect(x+w*.46,y-h*.86,w*.36,h*.86);c.fillStyle='#8d8676';c.fillRect(x+w*.43,y-h*.89,w*.42,h*.035);
- if(luz){const g=c.createLinearGradient(x,b-h*.12,x-h*.75,b-h*1.1);g.addColorStop(0,'rgba(255,236,170,.6)');g.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=g;c.beginPath();c.moveTo(x-w*.05,b-h*.16);c.lineTo(x-h*1,b-h*1.05);c.lineTo(x-h*.5,b-h*1.25);c.lineTo(x+w*.08,b-h*.18);c.fill()}
- [[-.5,.24,'#fffaf0'],[-.26,.52,'#efe6d5'],[.26,.24,'#d3c9b6']].forEach(([a,q,f])=>{c.fillStyle=f;c.fillRect(x+a*w,b,q*w+.6,y-b)});
- c.fillStyle='#b8ad98';[.0,.33,.66].forEach(k=>c.fillRect(x-w*.53,b+k*(y-b),w*1.06,h*.018));
- c.fillStyle=luz?'#ffd873':'#59655f';[.1,.43].forEach(k=>[[-.43,.1],[-.09,.18],[.33,.1]].forEach(([a,q])=>{const X=x+a*w,Y=b+k*(y-b),W=q*w,A=h*.15;c.beginPath();c.moveTo(X,Y+A);c.lineTo(X,Y+W/2);c.arc(X+W/2,Y+W/2,W/2,Math.PI,0);c.lineTo(X+W,Y+A);c.fill()}));
- c.fillStyle='#5b3a28';c.beginPath();c.moveTo(x-w*.1,y);c.lineTo(x-w*.1,y-h*.13);c.arc(x,y-h*.13,w*.1,Math.PI,0);c.lineTo(x+w*.1,y);c.fill();
- c.fillStyle='#8f9aa0';c.fillRect(x-w*.36,b-h*.05,w*.72,h*.055);c.beginPath();c.arc(x,b-h*.05,w*.34,Math.PI,0);c.fillStyle='#aab4b8';c.fill();c.beginPath();c.arc(x,b-h*.05,w*.34,-1.2,0);c.lineTo(x,b-h*.05);c.fillStyle='#7f8a90';c.fill();
- c.fillStyle=luz?'#ffe9ab':'#3a4448';c.beginPath();c.moveTo(x-w*.12,b-h*.055);c.lineTo(x-w*.16,b-h*.155);c.lineTo(x-w*.03,b-h*.17);c.lineTo(x,b-h*.055);c.fill()}
-function escena(v,t=0){const r=Math.min(devicePixelRatio||1,2),W=v.clientWidth,H=v.clientHeight;if(!W)return;if(v.width!==Math.round(W*r)||v.height!==Math.round(H*r)){v.width=Math.round(W*r);v.height=Math.round(H*r)}const c=v.getContext('2d');c.setTransform(r,0,0,r,0,0);
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1719');g.addColorStop(.62,'#1c4a4b');g.addColorStop(1,'#d9805a');c.fillStyle=g;c.fillRect(0,0,W,H);
- let s=9;for(let i=0;i<170;i++){s=s*16807%2147483647;const x=s%1000/1000*W;s=s*16807%2147483647;c.globalAlpha=.4+.5*Math.abs(Math.sin(t*.9+i));circ(c,x,s%1000/1000*H*.66,.5+i%4*.4,'#fff8ec')}c.globalAlpha=1;
- const cer=(b,a,f,p)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8){const u=x/Math.max(W,700)*7+p;c.lineTo(x,H*b-H*a*(.5+.3*Math.sin(u)+.22*Math.sin(u*2.3+1)+.08*Math.sin(u*6)))}c.lineTo(W,H);c.fill()};
- cer(.86,.24,'#1d3f3d',.6);cer(.9,.13,'#142f2f',3);
- for(let i=0;i<120;i++){s=s*16807%2147483647;const x=s%1000/1000*W;s=s*16807%2147483647;circ(c,x,H*(.87+s%1000/1000*.07),1.1,i%5?'#ffd27a':'#fff8ec')}
- c.fillStyle='#0c1b1b';c.fillRect(0,H*.94,W,H);const h=Math.min(H*.62,W>800?W*.42:W*.62);if(W>800)torre(c,W*.77,H*.95,h);else torre(c,W*.72,H*.97,Math.min(h,H*.2,190))}
-
 // ---------- Tablero ----------
 const tb=$('tab'),tc=tb.getContext('2d'),P=[];
 {const V=4.35,A=334,B=108,L=[];let s=0,px,py;for(let i=0;i<=6000;i++){const k=i/6000,a=-Math.PI/2+k*V*2*Math.PI,r=A+(B-A)*k,x=360+r*Math.cos(a),y=360+r*Math.sin(a);if(i)s+=Math.hypot(x-px,y-py);L.push([s,x,y]);px=x;py=y}let j=0;for(let n=1;n<=365;n++){const q=(n-1)/364*s;while(j<L.length-1&&L[j][0]<q)j++;P[n]=[L[j][1],L[j][2]]}}
@@ -234,7 +274,7 @@ function tablero(){const c=tc;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,720,72
  EF.forEach(e=>circ(c,...P[e.n],8,'#c58bff'));
  activos().forEach(e=>{const ok=G&&G.hechos[e.n]!=null,[x,y]=P[e.n];circ(c,x,y,14,'#101a1c');circ(c,x,y,12,ok?'#ffcf4d':'#fff8ec');c.save();c.translate(x,y);if(e[8]){c.fillStyle=ok?'#2a1c00':'#17302f';c.fillRect(-5,-2,10,8);c.beginPath();c.arc(0,-2,5,Math.PI,0);c.fill()}else{c.fillStyle=ok?'#2a1c00':'#17302f';c.beginPath();for(let i=0;i<10;i++){const r=i%2?3.2:7.5;c.lineTo(r*Math.sin(i*.6283),-r*Math.cos(i*.6283))}c.fill()}c.restore()});
  let q=1;DM.forEach((d,m)=>{const n=q;q+=d;const[x,y]=P[n],a=Math.atan2(y-360,x-360),r=Math.hypot(x-360,y-360);c.font='700 13px Figtree,sans-serif';c.textAlign='center';c.textBaseline='middle';const X=360+(r-19)*Math.cos(a+13/r),Y=360+(r-19)*Math.sin(a+13/r);c.lineWidth=4;c.strokeStyle='#17282a';const t=MES[m].slice(0,3);c.strokeText(t,X,Y);c.fillStyle=TON[m];c.fillText(t,X,Y)});c.textBaseline='alphabetic';
- torre(c,360,428,118);
+ torre(c,360,430,132,{det:false,giro:G?1.1-G.j[G.t].p/365*2.2:0});
  if(G)G.j.map((j,i)=>[j,i]).sort((a,b)=>(a[1]===G.t)-(b[1]===G.t)).forEach(([j,i])=>{const[x,y]=P[Math.max(1,Math.min(365,Math.round(j.v??j.p)))],n=G.j.length,ox=n>1?(i%2*2-1)*8:0,oy=n>2?(i>1?8:-8):0,X=x+ox,Y=y+oy-9;if(i===G.t){c.beginPath();c.arc(x,y,21,0,7);c.strokeStyle='#fff';c.lineWidth=3;c.stroke()}
   c.beginPath();c.moveTo(X,Y-17);c.quadraticCurveTo(X+10,Y-4,X+7,Y+9);c.lineTo(X-7,Y+9);c.quadraticCurveTo(X-10,Y-4,X,Y-17);c.fillStyle=COL[i];c.fill();c.lineWidth=2;c.strokeStyle='#101a1c';c.stroke();circ(c,X,Y-2,3.4,'#fff8ec')})}
 tb.onclick=e=>{const b=tb.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*720,y=(e.clientY-b.top)/b.height*720;const q=activos().find(q=>Math.hypot(P[q.n][0]-x,P[q.n][1]-y)<20);if(!q||mueve)return;if(G.hechos[q.n]!=null)ficha(q);else $('men').textContent=`${fTxt(q.n)}: aquí espera un hito por captar.`};
@@ -276,7 +316,7 @@ function cobra(e,f,ok,t){const j=G.j[G.t];j.f+=f;j.h++;guarda();if(ok){nota(660)
 
 // ---------- Fin de año ----------
 async function final(){const g=G;$('fin').hidden=false;document.body.style.overflow='hidden';$('fre').innerHTML='';$('cta').style.fontSize='';const v=$('fue');let ch=[],t=0,u=0,on=false;
- const cu=m=>{if($('fin').hidden)return;const d=Math.min(.05,(m-u)/1000||0);u=m;t+=d;escena(v,t);const c=v.getContext('2d'),W=v.clientWidth,H=v.clientHeight;
+ const cu=m=>{if($('fin').hidden)return;const d=Math.min(.05,(m-u)/1000||0);u=m;t+=d;escena(v,t,6.77);const c=v.getContext('2d'),W=v.clientWidth,H=v.clientHeight;
   if(on&&Math.random()<d*2.2){const x=azar(.1,.95)*W,y=azar(.1,.5)*H,f=TON[Math.floor(azar(0,12))];for(let i=0;i<70;i++){const a=azar(0,6.28),r=azar(.3,1)*Math.min(W,700)*.26;ch.push([x,y,Math.cos(a)*r,Math.sin(a)*r,1,f])}}
   ch=ch.filter(p=>p[4]>0);ch.forEach(p=>{p[0]+=p[2]*d;p[1]+=p[3]*d;p[3]+=60*d;p[2]*=.985;p[3]*=.985;p[4]-=d*.55;c.globalAlpha=Math.max(0,p[4]);circ(c,p[0],p[1],2.4,p[5])});c.globalAlpha=1;if(!calma)requestAnimationFrame(cu)};requestAnimationFrame(cu);
  if(!calma)for(let i=10;i;i--){$('cta').textContent=i;nota(i>3?440:660,0,.12);await espera(650)}
@@ -302,6 +342,6 @@ if(vieja?.j?.length&&vieja.hechos){// un hito a medias se vuelve a jugar: la fic
  vieja.j.forEach(j=>{delete j.v;const e=EV.find(e=>e.n===j.p&&(!vieja.corta||e[2])&&vieja.hechos[e.n]==null);if(e)j.p--;if(j.p>=365&&!j.fin)j.p=364});
  while(vieja.j[vieja.t]?.fin&&!vieja.j.every(q=>q.fin))vieja.t=(vieja.t+1)%vieja.j.length;$('con').hidden=false;$('con').onclick=()=>{G=vieja;entra()}}
 const reloj=()=>{const f=new Date(2027,0,1)-Date.now(),s=Math.floor(f/1000);$('cr').textContent=f>0?`Faltan ${Math.floor(s/86400)} días, ${Math.floor(s/3600)%24} h, ${Math.floor(s/60)%60} min y ${s%60} s para 2027.`:'2026 ya terminó. ¡Revívelo!'};reloj();setInterval(()=>{if(!$('ini').hidden)reloj()},1000);
-let andando=false;function ciclo(){if(andando)return;andando=true;let l=0;const f=m=>{if($('ini').hidden){andando=false;return}if(m-l>50||!l){l=m;escena($('esc'),m/1000)}if(calma){andando=false;return}requestAnimationFrame(f)};requestAnimationFrame(f)}
+let andando=false;function ciclo(){if(andando)return;andando=true;let l=0;const f=m=>{if($('ini').hidden){andando=false;return}if(m-l>30||!l){l=m;escena($('esc'),m/1000)}if(calma){andando=false;return}requestAnimationFrame(f)};requestAnimationFrame(f)}
 addEventListener('resize',()=>{if(!$('ini').hidden)escena($('esc'))});cara(6);ciclo();document.fonts?.ready.then(()=>{if(G)tablero()});
 }</script></body></html>
