@@ -23,14 +23,21 @@ button[aria-pressed=true]{background:var(--claro);color:#17302f}
 #ini{position:relative;min-height:min(100vh,860px);display:grid;align-items:start;isolation:isolate}
 #esc{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 #ini .in{width:100%;padding-block:22px 40px}
-@media(max-width:800px){#ini .in{padding-bottom:max(250px,32vh)}}
-#ini header{max-width:560px;display:grid;gap:14px}#ini header>p{text-shadow:0 1px 8px #0b1416}
+@media(max-width:1150px){#ini .in{padding-bottom:max(330px,39vh)}}
+#ini header{max-width:450px;display:grid;gap:14px}#ini header>p{text-shadow:0 1px 8px #0b1416}
 .vol{color:var(--suave);font-size:15px}
 .op{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.op span{flex-basis:100%;font-weight:700}
 #emp{font-size:19px;min-height:56px;justify-self:start;padding-inline:30px}
 #cr{font-weight:700;color:var(--oro)}
+.mu{display:flex;align-items:flex-end;gap:14px}.mu button{flex:none;width:104px;min-height:0;padding:0;background:none!important;border-radius:14px;line-height:0}.mu svg{width:100%;overflow:visible}
+.mu .di{position:relative;flex:1;margin-bottom:34px;padding:12px 16px;border-radius:16px;background:var(--claro);color:#1b2a2c;font-weight:600;line-height:1.4;min-height:0}
+.mu .di::before{content:"";position:absolute;left:-13px;bottom:16px;border:8px solid transparent;border-right-color:var(--claro);border-bottom-color:var(--claro);border-left-width:6px}
+.mu .bo{visibility:hidden}.mu.h .so{visibility:hidden}.mu.h .bo{visibility:visible;transform-box:fill-box;transform-origin:center;animation:hab .26s infinite alternate}
+.mu .bz{transform-origin:52px 92px;animation:sal 3.4s ease-in-out infinite}.mu .ca{transform-origin:75px 84px;animation:cab 5s ease-in-out infinite}.mu .oj{transform-box:fill-box;transform-origin:center;animation:par 4.6s infinite}
+@keyframes hab{from{transform:scaleY(.35)}}@keyframes sal{50%{transform:rotate(-13deg)}}@keyframes cab{50%{transform:rotate(3deg)}}@keyframes par{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@media(min-width:1151px){#mui{position:absolute;left:46%;bottom:6.500%;width:min(400px,31vw)}#mui button{width:clamp(104px,16vh,140px)}#mui .di{font-size:15px;padding:10px 14px;margin-bottom:52px}}
 </style>
-<section id="ini"><canvas id="esc" role="img" aria-label="El Observatorio Astronómico Nacional de noche: cuerpo octogonal blanco y, a un lado, la torre de la escalera con la cúpula, que gira mientras las estrellas salen sobre los cerros de Bogotá"></canvas><div class="in"><header>
+<section id="ini"><canvas id="esc" role="img" aria-label="El Observatorio Astronómico Nacional de noche: cuerpo octogonal blanco y, a un lado, la torre de la escalera con la cúpula, que gira mientras las estrellas salen detrás de los cerros de Monserrate y Guadalupe"></canvas><div class="in"><header>
 <a class="vol" href="index.html">← Volver al inicio</a>
 <h1>2026 desde el Observatorio</h1>
 <p>Comienza tu jornada de observación en el Observatorio Astronómico Nacional de Colombia. Lanza el dado, recorre los 365 días del año y capta desde su cúpula cada descubrimiento antes de la medianoche del 31.</p>
@@ -38,7 +45,8 @@ button[aria-pressed=true]{background:var(--claro);color:#17302f}
 <div class="op" id="oj" role="group" aria-label="Jugadores"><span>Jugadores</span></div>
 <div class="op" id="om" role="group" aria-label="Duración"><span>Duración</span><button data-c="1" aria-pressed="true">Corta: 14 hitos</button><button data-c="0" aria-pressed="false">Completa: 32 hitos</button></div>
 <button class="oro" id="emp">Empezar la jornada de observación</button><button id="con" hidden>Continuar la partida guardada</button>
-<p class="vol">Los hechos y las fechas son reales. El Observatorio es tu base en el juego; cada ficha dice quién hizo de verdad el descubrimiento. Las estrellas son las que se ven desde Bogotá hacia el oriente en la noche del 31 de diciembre, con el giro de la Tierra acelerado.</p>
+<div class="mu" id="mui"><button type="button" aria-label="José Celestino Mutis: escuchar otro mensaje"></button><p class="di" id="mud"></p></div>
+<p class="vol">Los hechos y las fechas son reales. El Observatorio es tu base en el juego; cada ficha dice quién hizo de verdad el descubrimiento. Mutis es un personaje del juego y sus frases son inventadas. Al fondo, Monserrate y Guadalupe, y las estrellas de la noche del 31 de diciembre, con el giro de la Tierra acelerado.</p>
 </header></div></section>
 
 <style>
@@ -46,7 +54,7 @@ button[aria-pressed=true]{background:var(--claro);color:#17302f}
 #jue .in{display:grid;gap:18px 34px;grid-template-columns:minmax(0,1fr)}
 #tab{display:block;width:100%;aspect-ratio:1;max-width:720px;margin:auto;cursor:pointer}
 #lat{display:grid;gap:14px;align-content:start}
-#fec{font-size:clamp(26px,4vw,40px)}#men{min-height:3em;color:var(--suave)}
+#fec{font-size:clamp(26px,4vw,40px)}#muj .di{min-height:4.600em;margin-bottom:12px}#muj button{width:88px}
 #dado{display:flex;gap:14px;align-items:center}#tir{font-size:19px;min-height:60px;flex:1}
 #cara{width:60px;height:60px;border-radius:12px;background:var(--claro);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;flex:none}
 #cara i{border-radius:50%;margin:2px}#cara i.x{background:#17302f}
@@ -61,7 +69,7 @@ button[aria-pressed=true]{background:var(--claro);color:#17302f}
 </style>
 <main id="jue" hidden><div class="in">
 <canvas id="tab" width="1440" height="1440" role="img" aria-label="Tablero en espiral con los 365 días de 2026, que termina en el Observatorio"></canvas>
-<div id="lat"><div class="num" id="fec">1 de enero</div><p id="men" role="status"></p>
+<div id="lat"><div class="num" id="fec">1 de enero</div><div class="mu" id="muj"><button type="button" aria-label="Preguntar a Mutis cuánto falta"></button><p class="di" id="men" role="status"></p></div>
 <div id="dado"><div id="cara" aria-hidden="true"></div><button class="oro" id="tir">Lanzar dado</button></div>
 <ul id="jug"></ul>
 <div class="ley"><span><i style="background:#fff8ec"></i>Hito</span><span><i style="background:#ffcf4d"></i>Captado</span><span><i style="background:#7de0c8"></i>Asistencia: avanzas 9 días</span><span><i style="background:#e2603f"></i>Tormenta solar: retrocedes 6</span><span><i style="background:#c58bff"></i>Efeméride: 1 fotón</span></div>
@@ -243,16 +251,43 @@ const LAT=4.6*Math.PI/180,NARANJA=[4.6,5.92,14.26,16.49],CIE=[];
  for(let i=0;i<520;i++)mete(z()*6.2832,Math.asin(2*z()-1),4.2+z()*1.6,'#dfe8f2');
  // Vía Láctea: estrellas débiles junto al plano galáctico (polo norte: AR 192,86°, dec 27,13°)
  for(let i=0;i<620;i++){const l=z()*6.2832,b=(z()+z()+z()-1.5)*.2,dp=27.13*Math.PI/180,q=2.1456-l,sd=Math.sin(b)*Math.sin(dp)+Math.cos(b)*Math.cos(dp)*Math.cos(q),d=Math.asin(sd),ra=Math.atan2(Math.cos(b)*Math.sin(q),Math.sin(b)*Math.cos(dp)-Math.cos(b)*Math.sin(dp)*Math.cos(q))+3.3660;mete(ra,d,5.3+z()*.8,'#cfe0e6')}}
-function estrellas(c,W,H,lst,t){const f=Math.max(W,H)*.52,a0=.61,ca=Math.cos(a0),sa=Math.sin(a0),cy=H*.82-2*Math.tan(a0/2)*f,sl=Math.sin(LAT),cl=Math.cos(LAT);
- CIE.forEach(([ra,sd,cd,m,col],i)=>{const h=lst-ra,E=-cd*Math.sin(h),N=sd*cl-cd*Math.cos(h)*sl,U=sd*sl+cd*Math.cos(h)*cl;if(U<0)return;const F=E*ca+U*sa;if(F<-.2)return;const k=2*f/(1+F),x=W/2-N*k,y=cy-(U*ca-E*sa)*k;if(x<-5||x>W+5||y<-5)return;
+// Misma proyección (estereográfica) para estrellas y cerros. az: rumbo del centro de la vista
+function vista(W,H,az){const f=Math.max(W,H)*.52,a0=.61,ca=Math.cos(a0),sa=Math.sin(a0),cy=H*(W>1150?.84:.945)-2*Math.tan(a0/2)*f,A=az*Math.PI/180,s=Math.sin(A),k=Math.cos(A);
+ const p=(E,N,U)=>{const h=E*s+N*k,F=h*ca+U*sa;if(F<-.2)return null;const q=2*f/(1+F);return[W/2+(E*k-N*s)*q,cy-(U*ca-h*sa)*q]};
+ return{p}}
+function estrellas(c,W,H,lst,t,v){const sl=Math.sin(LAT),cl=Math.cos(LAT);
+ CIE.forEach(([ra,sd,cd,m,col],i)=>{const h=lst-ra,U=sd*sl+cd*Math.cos(h)*cl;if(U<0)return;const q=v.p(-cd*Math.sin(h),sd*cl-cd*Math.cos(h)*sl,U);if(!q)return;const[x,y]=q;if(x<-5||x>W+5||y<-5)return;
   const br=m<4?1:m<5.2?.62:.36;c.globalAlpha=br*Math.min(1,.25+U*2.4)*(m<4?1:.85+.15*Math.sin(t*2+i));if(m<1.2){c.save();c.globalAlpha*=.2;circ(c,x,y,7-m,col);c.restore()}circ(c,x,y,m<4?Math.max(1.15,2.75-m*.45):m<5.2?.95:.75,col)});c.globalAlpha=1}
+
+// ---------- Monserrate y Guadalupe ----------
+// Perfil trazado sobre una fotografía de los cerros (1200 px de ancho; pie de monte en y = 470)
+const MONSE=[[-900,240],[-820,222],[-740,226],[-650,205],[-590,208],[-510,186],[-450,190],[-390,172],[-330,176],[-270,157],[-215,159],[-160,143],[-110,146],[-60,133],[-25,131],[0,125],[5,125],[10,128],[15,125],[20,124],[25,121],[30,121],[35,123],[40,122],[45,120],[50,119],[55,118],[60,121],[65,118],[70,116],[75,116],[80,113],[85,115],[90,116],[95,116],[100,111],[105,112],[110,120],[115,117],[120,111],[125,109],[130,108],[135,99],[140,95],[145,102],[150,103],[155,100],[160,104],[165,99],[170,99],[175,97],[180,97],[185,100],[190,96],[195,98],[200,98],[205,95],[210,95],[215,93],[220,90],[225,87],[230,83],[235,82],[240,77],[245,79],[250,74],[255,77],[260,58],[265,67],[270,51],[275,54],[280,67],[285,64],[290,60],[295,63],[300,61],[305,48],[310,54],[315,60],[320,64],[325,64],[330,65],[335,64],[340,66],[345,67],[350,40],[355,49],[360,52],[365,69],[370,65],[375,77],[380,78],[385,80],[390,81],[395,83],[400,81],[405,81],[410,84],[415,88],[420,72],[425,93],[430,84],[435,83],[440,96],[445,89],[450,90],[455,91],[458,96],[528,99],[530,102],[535,108],[540,111],[545,112],[550,110],[555,113],[560,116],[565,118],[570,118],[575,124],[580,127],[585,125],[590,131],[595,132],[600,133],[605,137],[610,140],[615,140],[620,141],[625,138],[630,141],[635,146],[640,139],[645,139],[650,139],[655,138],[660,151],[665,165],[670,160],[675,170],[680,166],[685,172],[690,172],[695,172],[700,175],[705,183],[710,187],[716,190],[734,234],[760,262],[795,290],[830,318],[870,356],[920,400],[980,440]],
+ GUADA=[[740,400],[770,340],[800,296],[850,281],[890,257],[920,239],[950,221],[985,204],[1000,198],[1006,195],[1012,190],[1018,189],[1024,186],[1030,184],[1036,180],[1042,179],[1048,176],[1054,174],[1060,171],[1066,166],[1072,165],[1078,164],[1084,161],[1090,158],[1096,152],[1102,148],[1108,144],[1114,143],[1120,142],[1126,139],[1132,137],[1138,140],[1144,141],[1150,138],[1174,138],[1176,137],[1182,139],[1188,145],[1194,142],[1235,153],[1290,172],[1360,186],[1450,212],[1600,238],[1900,268],[2400,300]],
+ CRUZ=[[690,196],[715,189],[738,186],[774,180],[812,179],[834,174],[858,163],[880,156],[905,153],[930,159],[954,171],[975,184],[1000,198],[1040,225]];
+function cerros(c,W,H,an){const s=an?Math.min(W*.28/675,H*.56/410):W*.72/675,X=an?W*.47:W*.15,Y=H*(an?.86:.905),k=1.12,px=x=>X+(x-492)*s,py=y=>Y-(470-y)*s*k,e=s*3;
+ const q=(l,f)=>{c.beginPath();c.moveTo(px(l[0][0]),H);l.forEach(([x,y])=>c.lineTo(px(x),py(y)));c.lineTo(px(l.at(-1)[0]),H);c.closePath();c.fillStyle=f;c.fill()},po=(f,...l)=>{c.beginPath();l.forEach(([x,y])=>c.lineTo(px(x),py(y)));c.closePath();c.fillStyle=f;c.fill()},gr=(a,b)=>{const g=c.createLinearGradient(0,py(60),0,py(470));g.addColorStop(0,a);g.addColorStop(1,b);return g},S='rgba(4,18,21,.3)',R='rgba(140,185,165,.09)';
+ q(CRUZ,'#355e59');po('rgba(4,18,21,.16)',[905,153],[954,171],[1000,198],[960,250],[905,285],[890,215]);
+ q(GUADA,gr('#17393a','#1d4541'));
+ po(S,[1000,199],[985,204],[920,239],[850,281],[800,296],[770,340],[850,400],[925,372],[985,300],[960,255]);po(R,[1160,139],[1090,160],[1010,215],[1040,262],[1110,232],[1185,200]);po(S,[1200,145],[1290,172],[1330,260],[1290,380],[1240,330],[1255,240]);
+ q(MONSE,gr('#12302f','#1c423d'));
+ po(R,[320,66],[230,95],[150,150],[210,205],[310,180],[380,120]);po(R,[495,100],[455,150],[425,215],[500,238],[545,190],[540,120]);
+ po(S,[600,134],[655,142],[716,190],[734,234],[795,290],[870,356],[920,400],[800,410],[735,350],[690,270],[640,205]);po(S,[60,122],[120,115],[160,200],[250,290],[300,390],[190,380],[90,260]);po(S,[395,120],[420,180],[405,250],[470,310],[520,400],[420,400],[350,300],[365,200]);
+ // Antenas del alto de Monserrate
+ c.strokeStyle='#5d7674';c.lineWidth=Math.max(.7,1.3*s);c.beginPath();[[292,28],[305,30],[333,14]].forEach(([x,y])=>{c.moveTo(px(x),py(64));c.lineTo(px(x),py(y))});c.stroke();[[292,28],[333,14]].forEach(([x,y])=>circ(c,px(x),py(y),1.3,'#ff6a55'));
+ // Luces de los barrios al pie y sendero al santuario
+ let z=77;const al=()=>(z=z*16807%2147483647)/2147483647;for(let i=0;i<330;i++){const x=al()*W,u=al(),y=Y+(20-u*u*95)*s*k;c.globalAlpha=.4+al()*.6;circ(c,x,y,.7+al()*.6,i%4?'#ffd27a':'#fff3dc')}c.globalAlpha=1;
+ const V=[[512,106],[540,160],[486,205],[512,262],[540,312],[578,342],[560,395],[590,440]];for(let i=0;i<V.length-1;i++)for(let n=0;n<5;n++){const u=n/5;circ(c,px(V[i][0]+(V[i+1][0]-V[i][0])*u),py(V[i][1]+(V[i+1][1]-V[i][1])*u),.8,'#ffdf9c')}
+ const halo=(x,y,r)=>{const h=c.createRadialGradient(x,y,0,x,y,r);h.addColorStop(0,'rgba(255,232,180,.55)');h.addColorStop(1,'rgba(255,232,180,0)');c.fillStyle=h;c.fillRect(x-r,y-r,2*r,2*r)},b=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},t=(f,...l)=>{c.fillStyle=f;c.beginPath();l.forEach(([x,y])=>c.lineTo(x,y));c.fill()};
+ // Santuario de Monserrate: cuerpo alargado y torre hacia el sur
+ c.save();c.translate(px(492),py(99));c.scale(e,e);halo(2,-6,24);b('#e8dfca',-12,-3.5,26,4.5);b('#fffaf0',-6,-6.5,18,7);t('#c9b79a',[-7,-6.5],[-4,-9],[4,-9],[5,-6.5]);b('#fffaf0',4,-12,4.4,13);t('#e6dcc6',[3.6,-12],[6.2,-18],[8.8,-12]);b('#fffaf0',5.85,-20.5,.7,3);[-10,-4,-1,10].forEach(x=>b('#ffd27a',x,-3,1.3,2));b('#ffd27a',5.4,-10,1.6,2.4);c.restore();
+ // Ermita y Virgen de Guadalupe
+ c.save();c.translate(px(1160),py(139));c.scale(e*.95,e*.95);halo(0,-7,22);b('#fffaf0',-9,-2.5,18,3.5);b('#e9dfca',-4,-5,8,6);b('#ffd27a',-1,-3.4,2,3.4);t('#fffdf6',[-2.4,-5],[-1.8,-11],[-.8,-13],[.8,-13],[1.8,-11],[2.4,-5]);t('#fffdf6',[-1.4,-12],[-4.4,-8.6],[-3.8,-8],[-.8,-10]);t('#fffdf6',[1.4,-12],[4.4,-8.6],[3.8,-8],[.8,-10]);circ(c,0,-14.2,1.35,'#fffdf6');c.restore();
+ if(an){txt(c,'Monserrate',px(500),py(99)-23*e,'#dfe8df',14,'center');txt(c,'Guadalupe',px(1160),py(139)-19*e,'#dfe8df',14,'center')}}
 function escena(v,t=0,lst0=2.26){const r=Math.min(devicePixelRatio||1,2),W=v.clientWidth,H=v.clientHeight;if(!W)return;if(v.width!==Math.round(W*r)||v.height!==Math.round(H*r)){v.width=Math.round(W*r);v.height=Math.round(H*r)}const c=v.getContext('2d');c.setTransform(r,0,0,r,0,0);
- let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081214');g.addColorStop(.6,'#153a3d');g.addColorStop(.86,'#4f5a50');g.addColorStop(1,'#a86a4c');c.fillStyle=g;c.fillRect(0,0,W,H);
- estrellas(c,W,H,lst0*Math.PI/12+t*.0044,t); // 0,25° por segundo: una hora de cielo en un minuto
- const cer=(b,a,f,p)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+8;x+=8){const u=x/Math.max(W,700)*7+p;c.lineTo(x,H*b-H*a*(.5+.3*Math.sin(u)+.22*Math.sin(u*2.3+1)+.08*Math.sin(u*6)))}c.lineTo(W+8,H);c.fill()};
- cer(.86,.24,'#1a3a38',.6);cer(.9,.13,'#122b2b',3);
- let s=77;for(let i=0;i<120;i++){s=s*16807%2147483647;const x=s%1000/1000*W;s=s*16807%2147483647;circ(c,x,H*(.87+s%1000/1000*.07),1.1,i%5?'#ffd27a':'#fff8ec')}
- const an=W>800,y=an?H*.95:H*.975,h=an?Math.min(H*.74,W*.5):Math.min(H*.25,W*.62,230),x=an?W*.76:W*.66;c.fillStyle='#0c1b1b';c.fillRect(0,H*.94,W,H);
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081214');g.addColorStop(.48,'#174246');g.addColorStop(.72,'#3d6864');g.addColorStop(.88,'#6d6f5c');g.addColorStop(1,'#a86a4c');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const an=W>1150,vi=vista(W,H,85);estrellas(c,W,H,lst0*Math.PI/12+t*.0044,t,vi); // 0,25° por segundo: una hora de cielo en un minuto
+ cerros(c,W,H,an);
+ const y=an?H*.95:H*.975,h=an?Math.min(H*.58,W*.38):Math.min(H*.23,W*.62,230),x=an?W*.885:W*.58;c.fillStyle='#0c1b1b';c.fillRect(0,H*.94,W,H);
  g=c.createRadialGradient(x,y-h*.3,h*.1,x,y-h*.35,h*.75);g.addColorStop(0,'rgba(255,214,140,.2)');g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
  torre(c,x,y,h,{giro:.85*Math.sin(t*.14+.5)});jardin(c,x,y,h,W)}
 const $=i=>document.getElementById(i),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -287,7 +322,7 @@ function panel(){const j=G.j[G.t];$('fec').textContent=fTxt(j.p);const u=G.j.len
 $('cro').onclick=e=>{const b=e.target.closest('button');if(b)ficha(EV.find(q=>q.n==b.dataset.n))};
 const espera=ms=>new Promise(r=>setTimeout(r,calma?0:ms));
 async function anda(j,a){const s=Math.sign(a-j.p);while(j.p!==a){j.p+=s;j.v=j.p;$('fec').textContent=fTxt(j.p);tablero();await espera(Math.max(16,55-Math.abs(a-j.p)*2))}}
-async function lanza(){if(mueve||!G)return;mueve=true;$('tir').disabled=true;const g=G,j=G.j[G.t];let n;for(let i=0;i<(calma?1:9);i++){n=1+Math.floor(Math.random()*6);cara(n);nota(300+i*40,0,.05);await espera(65)}
+async function lanza(){if(mueve||!G)return;mueve=true;ult=Date.now();$('tir').disabled=true;const g=G,j=G.j[G.t];let n;for(let i=0;i<(calma?1:9);i++){n=1+Math.floor(Math.random()*6);cara(n);nota(300+i*40,0,.05);await espera(65)}
  const pasos=n*(G.corta?5:3);let a=Math.min(365,j.p+pasos);const ev=activos().find(e=>G.hechos[e.n]==null&&e.n>j.p&&e.n<=a);if(ev)a=ev.n;
  $('men').textContent=`Sacaste ${n}: hasta ${pasos} días.`+(ev?' ¡Hay una señal en la cúpula!':'');
  const de=j.p;await anda(j,a);if(G!==g)return;const ef=EF.filter(e=>e.n>de&&e.n<=a&&!(G.ef||=[]).includes(e.n));
@@ -297,7 +332,7 @@ async function lanza(){if(mueve||!G)return;mueve=true;$('tir').disabled=true;con
  else if(TO.has(a)){$('men').textContent='Tormenta solar: el Observatorio pasa a modo seguro y retrocedes 6 días.';nota(200,0,.4);await espera(900);await anda(j,Math.max(1,a-6));if(G!==g)return}
  turno()}
 function turno(){const j=G.j[G.t];if(j.p>=365&&!j.fin){j.fin=1;if(!G.j.some(q=>q!==j&&q.fin)&&G.j.length>1){j.f+=3;$('men').textContent=`¡${NOM[G.t]} llega primero al 31 de diciembre! +3 fotones.`}}
- mueve=false;$('tir').disabled=false;if(G.j.every(q=>q.fin)){final();return}do G.t=(G.t+1)%G.j.length;while(G.j[G.t].fin);guarda();panel()}
+ mueve=false;ult=Date.now();$('tir').disabled=false;if(G.j.every(q=>q.fin)){final();return}do G.t=(G.t+1)%G.j.length;while(G.j[G.t].fin);guarda();panel()}
 $('tir').onclick=lanza;
 
 // ---------- Fichas y retos ----------
@@ -312,7 +347,7 @@ function reto(e){libre=false;nota(520);nota(780,.12);const q=e[7];
 function juega(e,fin){libre=false;const m=MINI[e[7]];car.innerHTML=`<div class="fe">Desde el Observatorio</div><h2>${m.t}</h2><p>${m.i}</p><div id="zo"></div><div id="sal" role="status"></div>`;abre();let ya=false;
  m.f($('zo'),(ok,t)=>{if(ya)return;ya=true;$('zo').querySelectorAll('button,input').forEach(b=>b.disabled=true);const rep=G.hechos[e.n]!=null;if(rep){$('sal').innerHTML=`<div class="res"><b>${ok?'¡Bien hecho!':'Esta vez no.'}</b> ${t}</div><button class="oro" id="sg" style="margin-top:12px">Volver a la ficha</button>`;$('sg').onclick=()=>fin();$('sg').focus()}else fin(ok,t)})}
 function cobra(e,f,ok,t){const j=G.j[G.t];j.f+=f;j.h++;guarda();if(ok){nota(660);nota(830,.1);nota(990,.2)}else nota(240,0,.3);
- $('sal').innerHTML=`<div class="res"><b>${ok?'¡Señal captada!':f?'Señal captada a medias.':'Esa no era.'} ${f?`+${f} ${f>1?'fotones':'fotón'}.`:''}</b> ${t||G.hechos[e.n]}</div>${fte(e)}<button class="oro" id="sg">Seguir la jornada de observación</button>`;$('sg').onclick=()=>{dlg.close();libre=true;$('men').textContent=`${e[3]}: en la bitácora.`;turno()};$('sg').focus({preventScroll:true});$('sal').scrollIntoView({block:'nearest'})}
+ $('sal').innerHTML=`<div class="res"><b>${ok?'¡Señal captada!':f?'Señal captada a medias.':'Esa no era.'} ${f?`+${f} ${f>1?'fotones':'fotón'}.`:''}</b> ${t||G.hechos[e.n]}</div>${fte(e)}<button class="oro" id="sg">Seguir la jornada de observación</button>`;$('sg').onclick=()=>{dlg.close();libre=true;$('men').textContent=ANIMO[Math.floor(Math.random()*ANIMO.length)];ult=Date.now();turno()};$('sg').focus({preventScroll:true});$('sal').scrollIntoView({block:'nearest'})}
 
 // ---------- Fin de año ----------
 async function final(){const g=G;$('fin').hidden=false;document.body.style.overflow='hidden';$('fre').innerHTML='';$('cta').style.fontSize='';const v=$('fue');let ch=[],t=0,u=0,on=false;
@@ -323,14 +358,32 @@ async function final(){const g=G;$('fin').hidden=false;document.body.style.overf
  on=true;[523,659,784,1047].forEach((f,i)=>nota(f,i*.14,.5));$('cta').style.fontSize='clamp(36px,8vw,84px)';$('cta').textContent='¡Feliz 2027!';
  const r=g.j.map((q,i)=>[q,i]).sort((a,b)=>b[0].f-a[0].f),mx=activos().reduce((s,e)=>s+(Array.isArray(e[7])?2:3),0)+EF.length,k=r[0][0].f/mx,to=activos().length;
  const emp=r.length>1&&r[0][0].f===r[1][0].f,ti=g.j.length>1?(emp?'¡Empate en la cúpula!':`Gana ${NOM[r[0][1]]}`):k>.85?'Dirección honoraria del Observatorio':k>.6?'Investigación de planta':k>.35?'Astronomía en formación':'Visitante con futuro';
- $('fre').innerHTML=`<div style="display:grid;gap:14px;max-width:560px;background:#101a1cd9;padding:20px;border-radius:16px"><h2>${ti}</h2><p>${r.map(([q,i])=>`${g.j.length>1?NOM[i]+': ':''}${q.f} ${q.f===1?'fotón':'fotones'}${g.j.length>1?'':` de ${mx} posibles`} y ${q.h} ${q.h===1?'hito':'hitos'}`).join('. ')}. La bitácora de 2026 queda completa con ${to} hitos.</p><p>Gracias por tu jornada de observación en el Observatorio Astronómico Nacional. ¿Qué descubriremos en 2027?</p><div class="op"><button class="oro" id="vb">Ver la bitácora</button><button id="on">Otra partida</button><button id="cp">Copiar resultado</button></div></div>`;
+ $('fre').innerHTML=`<div style="display:grid;gap:14px;max-width:560px;background:#101a1cd9;padding:20px;border-radius:16px"><h2>${ti}</h2><p>${r.map(([q,i])=>`${g.j.length>1?NOM[i]+': ':''}${q.f} ${q.f===1?'fotón':'fotones'}${g.j.length>1?'':` de ${mx} posibles`} y ${q.h} ${q.h===1?'hito':'hitos'}`).join('. ')}. La bitácora de 2026 queda completa con ${to} hitos.</p><div class="mu h"><button type="button" tabindex="-1" aria-hidden="true">${MUTIS}</button><p class="di">¡Jornada de observación cumplida! Mis felicitaciones. ¿Qué descubriremos en 2027?</p></div><div class="op"><button class="oro" id="vb">Ver la bitácora</button><button id="on">Otra partida</button><button id="cp">Copiar resultado</button></div></div>`;
  const cierra=()=>{$('fin').hidden=true;document.body.style.overflow=''};G.acab=1;guarda();panel();$('tir').disabled=true;
  $('vb').onclick=()=>{cierra();$('men').textContent='Año completo. ¡Feliz 2027!';$('alb').scrollIntoView()};$('on').onclick=()=>{cierra();portada()};
  $('cp').onclick=async()=>{const m=`Completé mi jornada de observación en el Observatorio Astronómico Nacional: ${r[0][0].f} fotones y ${to} hitos de 2026. ¡Feliz 2027! ${location.href.split('#')[0]}`;try{await navigator.clipboard.writeText(m);$('cp').textContent='Copiado'}catch{$('cp').textContent='No se pudo copiar'}}}
 
+// ---------- José Celestino Mutis, personaje del juego ----------
+const MUTIS=`<svg viewBox="0 0 150 214" aria-hidden="true"><ellipse cx="74" cy="207" rx="46" ry="6" fill="#0006"/>
+<path d="M50 88C30 100 24 150 21 204h106c-3-54-9-104-29-116z" fill="#16181d"/><path d="M52 90c-6 30-9 80-10 114h64c-1-34-4-84-10-114z" fill="#2a2d35"/><path d="M74 96v108M58 120c-3 30-5 60-5 84M91 120c3 30 5 60 5 84" stroke="#16181d" stroke-width="2" fill="none"/>${[108,124,140,156,172,188].map(y=>`<circle cx="74" cy="${y}" r="1.7" fill="#6d717c"/>`).join('')}
+<path d="M62 86h25l-4 10H66z" fill="#fff8ec"/><path d="M50 200h22v7H46zM78 200h22l4 7H78z" fill="#0c0d10"/>
+<g><path d="M96 98c14 8 18 24 9 38l-22 5-3-10 16-8c2-6 0-12-6-16z" fill="#20232a"/><circle cx="80" cy="136" r="7" fill="#efc39c"/><path d="M79 134C76 120 74 114 72 108" stroke="#3f7a45" stroke-width="2.6" fill="none"/><path d="M75 122c-7-1-9-5-9-8 5 0 8 3 9 8z" fill="#4f9455"/>${[-70,-42,-14,14,42,70].map(a=>`<path d="M71 108c-4-6-4-11 0-16 4 5 4 10 0 16z" fill="#d8283a" transform="rotate(${a} 71 108)"/>`).join('')}<circle cx="71" cy="106" r="3.4" fill="#f2b33d"/></g>
+<g class="bz"><path d="M54 96c-16 4-28-4-34-18l9-5c6 9 14 13 24 11z" fill="#20232a"/><circle cx="23" cy="72" r="7" fill="#efc39c"/><path d="M23 70L17 52" stroke="#c98f3c" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="42" r="11" fill="#bfe2e6aa" stroke="#d9a04a" stroke-width="3.6"/><path d="M8 39c1-3 4-5 7-5" stroke="#fff" stroke-width="2" fill="none"/></g>
+<g class="ca"><path d="M44 46C38 20 54 4 76 5c24 0 36 18 30 44 5 12-2 24-9 25H53C44 72 40 58 44 46z" fill="#e9e6dd"/><path d="M49 44c0-18 10-27 26-27s25 10 25 27c0 26-10 42-25 42S49 70 49 44z" fill="#f3cba6"/><path d="M49 40c4-15 12-21 24-22-9-5-20-3-25 5-3 6-2 12 1 17zM100 40c-3-13-9-20-19-22 10-5 19-1 22 7 1 5 0 10-3 15z" fill="#f7f5ee"/><path d="M48 14c9-9 24-12 37-7-8 1-14 3-19 7z" fill="#fff"/>
+<path d="M56 43c4-3 8-3 12-1M82 42c4-2 8-2 12 1" stroke="#6d5a48" stroke-width="2.8" stroke-linecap="round" fill="none"/><g class="oj" fill="#33231a"><ellipse cx="63" cy="50" rx="2.7" ry="3.4"/><ellipse cx="87" cy="50" rx="2.7" ry="3.4"/></g><path d="M75 50c-1 6-4 9-3 11 1 2 5 2 7 0" stroke="#c98d68" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="57" cy="62" r="4.5" fill="#ea9d80" opacity=".5"/><circle cx="93" cy="62" r="4.5" fill="#ea9d80" opacity=".5"/><path class="so" d="M66 70c5 5 13 5 18 0" stroke="#9a4a3a" stroke-width="2.6" stroke-linecap="round" fill="none"/><ellipse class="bo" cx="75" cy="71.500" rx="6" ry="4" fill="#7d2f28"/></g></svg>`;
+const DICE=['Le doy la bienvenida. Soy José Celestino Mutis, y su jornada de observación está por comenzar.','Impulsé la construcción de este Observatorio. Ahora le toca a usted aprovecharlo.','La cúpula ya gira y el cielo está despejado. ¿Comenzamos la jornada de observación?','Monserrate y Guadalupe nos acompañan esta noche. Solo falta usted.','Lance el dado y recorra 2026 día por día: hay grandes descubrimientos por captar.','Una buena observación pide curiosidad y paciencia. ¡Cumpla su jornada hasta la medianoche del 31!'];
+const ANIMO=['¡Buena anotación! Sigamos con la jornada de observación.','Ya está en la bitácora. El cielo aún guarda sorpresas.','¡Así se cumple una jornada de observación!','Excelente. La cúpula ya apunta al siguiente hito.'];
+const APURA=['El cielo no se detiene: lance el dado y siga con su jornada de observación.','¿Sigue ahí? La cúpula está abierta y lo mejor del año nos espera.','No deje la jornada de observación a medias. ¡Vamos por el siguiente hito!'];
+document.querySelectorAll('.mu button').forEach(b=>b.innerHTML=MUTIS);
+// Mueve la boca un momento cada vez que cambia el mensaje
+document.querySelectorAll('.mu .di').forEach(d=>{let r;new MutationObserver(()=>{const m=d.closest('.mu');m.classList.add('h');clearTimeout(r);r=setTimeout(()=>m.classList.remove('h'),2200)}).observe(d,{childList:true,characterData:true,subtree:true})});
+let nd=0;const habla=()=>{$('mud').textContent=DICE[nd++%DICE.length]};habla();$('mui').querySelector('button').onclick=()=>{habla();ult=Date.now()};let ult=Date.now();
+setInterval(()=>{if(document.hidden)return;if(!$('ini').hidden){if(Date.now()-ult>7500){habla();ult=Date.now()}}else if(G&&!G.acab&&!mueve&&!dlg.open&&Date.now()-ult>14000){$('men').textContent=APURA[nd++%APURA.length];ult=Date.now()}},500);
+$('muj').querySelector('button').onclick=()=>{if(G&&!mueve){const q=activos().filter(e=>G.hechos[e.n]==null).length;$('men').textContent=q?`${q===1?'Falta 1 hito':`Faltan ${q} hitos`} para completar la jornada de observación. ¡Ánimo!`:'¡Jornada de observación cumplida! Mis felicitaciones.';ult=Date.now()}};
+
 // ---------- Portada ----------
 function portada(){G=null;guarda();mueve=false;$('ini').hidden=false;$('jue').hidden=$('alb').hidden=true;$('con').hidden=true;scrollTo(0,0);ciclo()}
-function entra(){$('ini').hidden=true;$('jue').hidden=$('alb').hidden=false;$('tir').disabled=!!G.acab;mueve=false;$('men').textContent=G.acab?'Año completo. Reinicia para jugar de nuevo.':'Es 1 de enero y la cúpula está abierta. Lanza el dado.';if(!G.acab&&G.j[0].p>1)$('men').textContent='Retomas la jornada de observación donde la dejaste.';panel();scrollTo(0,0)}
+function entra(){$('ini').hidden=true;$('jue').hidden=$('alb').hidden=false;$('tir').disabled=!!G.acab;mueve=false;$('men').textContent=G.acab?'Año completo. Reinicia para jugar de nuevo.':'Es 1 de enero y la cúpula está abierta. ¡Lance el dado y comencemos la jornada de observación!';if(!G.acab&&G.j[0].p>1)$('men').textContent='Retomas la jornada de observación donde la dejaste.';panel();scrollTo(0,0)}
 $('oj').insertAdjacentHTML('beforeend',[1,2,3,4].map(n=>`<button data-j="${n}" aria-pressed="${n===1}">${n}</button>`).join(''));
 $('oj').onclick=e=>{const b=e.target.closest('button');if(b){nj=+b.dataset.j;$('oj').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
 $('om').onclick=e=>{const b=e.target.closest('button');if(b){corta=+b.dataset.c;$('om').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
