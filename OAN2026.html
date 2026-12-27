@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>2026 desde el Observatorio</title>
+<meta name="description" content="Juego de tablero de fin de año: recorre los 365 días de 2026 desde el Observatorio Astronómico Nacional de Colombia y revive los descubrimientos y misiones del año.">
+<meta property="og:title" content="2026 desde el Observatorio"><meta property="og:description" content="Un tablero con los 365 días del año, los hitos reales de la astronomía y siete minijuegos.">
+<meta name="theme-color" content="#101a1c"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--fondo:#101a1c;--panel:#1b2a2c;--claro:#fff8ec;--suave:#bccac6;--oro:#ffcf4d;--teja:#e2603f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--claro);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Unbounded,Figtree,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,48px)}h2{font-size:clamp(21px,3vw,30px)}p{margin:0;max-width:66ch}a{color:var(--oro)}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:9px 18px;border:0;border-radius:10px;background:#2c4042;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:hover{background:#38504f}button.oro{background:var(--oro);color:#2a1c00}button.oro:hover{background:#ffdd80}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--claro);color:#17302f}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#ini{position:relative;min-height:min(100vh,860px);display:grid;align-items:start;isolation:isolate}
+#esc{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#ini .in{width:100%;padding-block:22px 40px}
+@media(max-width:800px){#ini .in{padding-bottom:max(210px,27vh)}}
+#ini header{max-width:560px;display:grid;gap:14px}#ini header>p{text-shadow:0 1px 8px #0b1416}
+.vol{color:var(--suave);font-size:15px}
+.op{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.op span{flex-basis:100%;font-weight:700}
+#emp{font-size:19px;min-height:56px;justify-self:start;padding-inline:30px}
+#cr{font-weight:700;color:var(--oro)}
+</style>
+<section id="ini"><canvas id="esc" role="img" aria-label="La torre blanca del Observatorio Astronómico Nacional bajo el cielo nocturno de Bogotá, con los cerros al fondo"></canvas><div class="in"><header>
+<a class="vol" href="index.html">← Volver al inicio</a>
+<h1>2026 desde el Observatorio</h1>
+<p>Comienza tu jornada de observación en el Observatorio Astronómico Nacional de Colombia. Lanza el dado, recorre los 365 días del año y capta desde su cúpula cada descubrimiento antes de la medianoche del 31.</p>
+<p id="cr"></p>
+<div class="op" id="oj" role="group" aria-label="Jugadores"><span>Jugadores</span></div>
+<div class="op" id="om" role="group" aria-label="Duración"><span>Duración</span><button data-c="1" aria-pressed="true">Corta: 14 hitos</button><button data-c="0" aria-pressed="false">Completa: 32 hitos</button></div>
+<button class="oro" id="emp">Empezar la jornada de observación</button><button id="con" hidden>Continuar la partida guardada</button>
+<p class="vol">Los hechos y las fechas son reales. El Observatorio es tu base en el juego; cada ficha dice quién hizo de verdad el descubrimiento.</p>
+</header></div></section>
+
+<style>
+#jue{padding-block:16px 40px}
+#jue .in{display:grid;gap:18px 34px;grid-template-columns:minmax(0,1fr)}
+#tab{display:block;width:100%;aspect-ratio:1;max-width:720px;margin:auto;cursor:pointer}
+#lat{display:grid;gap:14px;align-content:start}
+#fec{font-size:clamp(26px,4vw,40px)}#men{min-height:3em;color:var(--suave)}
+#dado{display:flex;gap:14px;align-items:center}#tir{font-size:19px;min-height:60px;flex:1}
+#cara{width:60px;height:60px;border-radius:12px;background:var(--claro);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;flex:none}
+#cara i{border-radius:50%;margin:2px}#cara i.x{background:#17302f}
+#jug{display:grid;gap:6px;padding:0;margin:0;list-style:none}
+#jug li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px}#jug li.t{background:var(--panel)}#jug i{width:16px;height:16px;border-radius:50%;flex:none}#jug b{margin-left:auto}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--suave)}.ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+@media(min-width:900px){#jue .in{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);align-items:center}#tab{max-height:86vh;width:min(100%,86vh)}}
+@media(max-width:899px){#dado{position:sticky;bottom:10px}}
+#alb{background:#0b1416;padding-block:34px 50px}
+#cro{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:18px}
+#cro button{text-align:left;min-height:64px;background:var(--panel);font-weight:600;line-height:1.3}#cro button small{display:block;color:var(--oro);font-weight:700;font-size:14px}#cro button:disabled{opacity:.55}
+</style>
+<main id="jue" hidden><div class="in">
+<canvas id="tab" width="1440" height="1440" role="img" aria-label="Tablero en espiral con los 365 días de 2026, que termina en el Observatorio"></canvas>
+<div id="lat"><div class="num" id="fec">1 de enero</div><p id="men" role="status"></p>
+<div id="dado"><div id="cara" aria-hidden="true"></div><button class="oro" id="tir">Lanzar dado</button></div>
+<ul id="jug"></ul>
+<div class="ley"><span><i style="background:#fff8ec"></i>Hito</span><span><i style="background:#ffcf4d"></i>Captado</span><span><i style="background:#7de0c8"></i>Asistencia: avanzas 9 días</span><span><i style="background:#e2603f"></i>Tormenta solar: retrocedes 6</span><span><i style="background:#c58bff"></i>Efeméride: 1 fotón</span></div>
+<div class="op"><button id="son" aria-pressed="false">Sonido</button><button id="rei">Reiniciar</button></div></div></div></main>
+<section id="alb" hidden><div class="in"><h2>Bitácora del Observatorio</h2><p style="margin-top:8px;color:var(--suave)">Cada hito captado queda aquí con su fuente. Tócalo para releerlo.</p><div id="cro"></div></div></section>
+
+<style>
+dialog{border:0;padding:0;border-radius:18px;background:var(--panel);color:inherit;width:min(700px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}
+dialog::backdrop{background:#070d0ee0}
+#car{padding:clamp(16px,3.4vw,28px);display:grid;gap:12px}
+#car .fe{color:var(--oro);font-weight:700}#car .qu{font-size:15px;color:var(--suave)}
+.lz{width:100%;display:block;border-radius:12px;background:#07090f;touch-action:manipulation}
+.ctl{display:grid;gap:6px;margin-top:12px}.ctl label{font-weight:600}.ctl output{color:var(--oro)}.ctl input{width:100%;height:36px;accent-color:var(--oro)}.ctl button{user-select:none;-webkit-user-select:none;touch-action:none;min-height:52px}
+.ops{display:grid;gap:8px}.ops button{text-align:left}.ops .si{background:#2f9468!important;opacity:1}.ops .no{background:#a83c26!important;opacity:1}
+.res{padding:12px 14px;border-radius:10px;background:#263a3c}.res b{color:var(--oro)}
+#fin{position:fixed;inset:0;background:var(--fondo);overflow:auto;z-index:5}#fin canvas{position:fixed;inset:0;width:100%;height:100%}
+#fin .in{position:relative;padding-block:8vh 40px;display:grid;gap:14px;justify-items:start}#cta{font-size:clamp(56px,14vw,130px);line-height:1}
+</style>
+<dialog id="dlg"><div id="car"></div></dialog>
+<div id="fin" hidden><canvas id="fue" aria-hidden="true"></canvas><div class="in"><div class="num" id="cta" role="status"></div><div id="fre"></div></div></div>
+<script>{
+// Fecha [mes, día], corto (modo rápido), título, quién lo hizo, texto, fuente, reto
+const EV=[
+[1,5,0,'94 días sin perder de vista una región solar','ETH Zúrich, con Solar Orbiter (ESA/NASA) y SDO (NASA)','Combinando dos sondas a distintos lados del Sol, un equipo siguió la región activa NOAA 13664 casi sin interrupción durante 94 días de 2024. Es la que causó las auroras de mayo de ese año. El anuncio se hizo el 5 de enero de 2026.','https://www.eurekalert.org/news-releases/1110346',['¿Por qué no bastaba con mirarla desde la Tierra?',['El Sol rota y la región se esconde unas dos semanas','La Luna tapa el Sol cada mes','Las manchas solo brillan de noche'],0,'El Sol da una vuelta en unos 28 días: desde la Tierra, una región se ve como máximo unas dos semanas seguidas.']],
+[1,11,0,'Despega Pandora','NASA','El pequeño telescopio espacial Pandora partió a estudiar planetas que orbitan otras estrellas.','https://time.com/article/2026/12/17/top-space-news-of-the-year/',['¿Qué busca estudiar Pandora?',['Volcanes en Marte','Atmósferas de exoplanetas','El núcleo de la Luna'],1,'Observa planetas cuando pasan delante de su estrella para separar la señal de su atmósfera de la que produce la propia estrella.']],
+[1,28,1,'MoM-z14, una galaxia de la infancia del universo','Telescopio James Webb (NASA/ESA/CSA)','Webb confirmó una galaxia brillante que ya existía 280 millones de años después del Big Bang. Su luz ultravioleta llega estirada hasta el infrarrojo.','https://www.stsci.edu/contents/news-releases/2026/news-2026-107','tele'],
+[2,17,0,'Anillo de fuego en la Antártida','Un eclipse, cortesía de la Luna','El eclipse solar anular solo se vio como anillo desde la Antártida. En su máximo duró 2 minutos y 20 segundos.','https://eclipse.gsfc.nasa.gov/OH/OH2026.html',['¿Por qué quedó un anillo de Sol sin cubrir?',['El Sol creció ese día','La Tierra se interpuso','La Luna estaba lejos y se veía más pequeña que el Sol'],2,'Con la Luna lejos de la Tierra, su disco aparente no alcanza a tapar todo el Sol.']],
+[2,24,1,'800.000 avisos en una noche','Observatorio Vera C. Rubin (NSF–DOE), Chile','Rubin envió sus primeras alertas científicas: unas 800.000 en una sola noche. Compara cada imagen nueva con una anterior y avisa si algo cambió.','https://news.stanford.edu/stories/2026/02/rubin-observatory-real-time-alerts-astronomical-events','aler'],
+[3,3,0,'Eclipse total de Luna','La sombra de la Tierra','La Luna atravesó la sombra terrestre y se tiñó de rojo. La totalidad se vio desde el Pacífico, Asia oriental, Australia y el oeste de América.','https://eclipse.gsfc.nasa.gov/OH/OH2026.html',['¿Por qué se pone roja la Luna?',['Se calienta','La atmósfera terrestre desvía luz rojiza hacia ella','Refleja la luz de Marte'],1,'Es la luz de todos los amaneceres y atardeceres de la Tierra, proyectada sobre la Luna.']],
+[3,5,0,'La Luna se salva del asteroide 2024 YR4','NASA y ESA, con el telescopio Webb','Quedaba cerca de un 4 % de probabilidad de que este asteroide de unos 60 metros chocara con la Luna en 2032. Las observaciones de febrero la descartaron.','https://science.nasa.gov/blogs/planetary-defense/2026/03/05/new-nasa-asteroid-observations-eliminate-chance-of-2032-lunar-impact',['¿A qué distancia de la superficie lunar pasará?',['A unos 21.200 km','A 200 metros','A 5 millones de km'],0,'Pasará a unos 21.200 km el 22 de diciembre de 2032.']],
+[3,6,1,'El telescopio Rodolfo Llinás llega al OAN','Observatorio Astronómico Nacional, Universidad Nacional de Colombia','Quedó instalado el telescopio que donó el neurocientífico Rodolfo Llinás: un reflector newtoniano con un espejo de 1,06 metros, el más grande instalado en Colombia.','https://agenciadenoticias.unal.edu.co/detalle/instalado-el-telescopio-que-rodolfo-llinas-dono-al-observatorio-astronomico-nacional',['¿Cuánta más luz recoge que un telescopio de 10,6 cm de diámetro?',['10 veces más','20 veces más','100 veces más'],2,'La luz recogida depende del área: un espejo 10 veces más ancho recoge 10 × 10 = 100 veces más luz.'],1],
+[4,1,1,'¡Despega Artemis II!','NASA y Agencia Espacial Canadiense','Reid Wiseman, Victor Glover, Christina Koch y Jeremy Hansen partieron hacia la Luna. Nadie había viajado hasta allá desde 1972.','https://www.nasa.gov/centers-and-facilities/johnson/artemis-ii-mission-milestones-an-image-and-video-recap/','arte'],
+[4,6,1,'Los humanos más lejanos de la historia','Tripulación de Artemis II','Al pasar por la cara oculta de la Luna, los cuatro astronautas llegaron a 406.771 km de la Tierra. Además vieron desde allí un eclipse total de Sol.','https://www.nasa.gov/centers-and-facilities/johnson/artemis-ii-mission-milestones-an-image-and-video-recap/',['¿Qué misión tenía el récord anterior?',['Apolo 11','Apolo 13','Apolo 17'],1,'Apolo 13, en 1970. Su trayectoria de emergencia la llevó a 400.171 km de la Tierra.']],
+[4,10,0,'Artemis II vuelve a casa','NASA','La cápsula Orion amerizó en el Pacífico, frente a San Diego, tras casi 10 días de viaje.','https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/',['¿Qué le quita casi toda la velocidad a la cápsula?',['El rozamiento con la atmósfera','Los paracaídas','El agua del mar'],0,'El aire frena la nave y el escudo térmico soporta el calor. Los paracaídas solo hacen el tramo final.']],
+[4,16,0,'El regreso a la Luna, contado en Bogotá','Observatorio Astronómico Nacional','Seis días después del amerizaje, el OAN dedicó su charla "Jueves bajo las estrellas" a Artemis II, con el profesor Gregorio Portilla y entrada libre.','https://x.com/astrosvd/status/2043664857157759378',['¿Artemis II se posó en la Luna?',['Sí, en el polo sur','Sí, pero solo una hora','No: la rodeó y regresó'],2,'Fue un sobrevuelo de prueba, sin alunizaje ni entrada en órbita lunar.'],1],
+[5,19,0,'Smile sale a mirar el escudo de la Tierra','ESA y Academia China de Ciencias','La misión Smile despegó en un cohete Vega-C desde la Guayana Francesa para estudiar cómo responde la Tierra al viento solar.','https://www.esa.int/articles/about-us/directorates/science/smile/smile-prepares-for-launch-on-vega-c-follow-along',['¿Qué escudo nos protege del viento solar?',['La capa de ozono','Las nubes','El campo magnético terrestre'],2,'El campo magnético desvía la mayor parte de esas partículas. Smile observa ese choque en rayos X y las auroras en ultravioleta.']],
+[6,29,1,'Empieza la gran película del cielo','Observatorio Vera C. Rubin, Chile','Rubin inició su gran sondeo del cielo austral, el LSST. En sus pruebas previas ya había encontrado más de 11.000 asteroides nuevos.','https://www.eurekalert.org/news-releases/1134221',['¿Cuánto durará el sondeo?',['Un mes','10 años','100 años'],1,'Serán 10 años, y volverá unas 800 veces a cada zona del cielo.']],
+[7,2,0,'Tianwen-2 llega a una casi-luna','Administración Espacial Nacional China','La sonda Tianwen-2 fotografió de cerca, a unos 20 km, el pequeño asteroide Kamoʻoalewa.','https://www.planetary.org/the-downlink/say-hello-to-our-little-friends',['¿Por qué lo llaman "casi-luna"?',['Orbita el Sol, pero acompaña de cerca a la Tierra','Es de queso','Orbita alrededor de la Luna'],0,'Es un cuasisatélite: gira alrededor del Sol a un ritmo casi igual al nuestro, y parece dar vueltas en torno a la Tierra.']],
+[7,5,1,'Un cacahuate a 5 km por segundo','JAXA, sonda Hayabusa2','Hayabusa2 pasó a menos de 1 km del centro del asteroide Torifune y descubrió que son dos rocas pegadas: un binario de contacto.','https://global.jaxa.jp/press/2026/07/20260706-3_e.html','foto'],
+[7,16,1,'Aire en una supertierra','Universidad de Harvard y colegas, con telescopios en Chile','LHS 1140 b está a unos 48 años luz, en la zona habitable de su estrella. Es el primer planeta rocoso en una zona así donde se detecta una atmósfera.','https://current.fas.harvard.edu/stories/harvard-scientists-detect-atmosphere-distant-earth-planet',['¿Qué gas delató la atmósfera?',['Oxígeno','Helio que escapa al espacio','Dióxido de carbono'],1,'Detectaron helio escapando de sus capas altas. Todavía no se sabe de qué más está hecha.']],
+[8,12,1,'El OAN persigue la sombra en España','Observatorio Astronómico Nacional','Un equipo del Observatorio viajó a Castellón para seguir y transmitir el eclipse total de Sol. La sombra cruzó Groenlandia, Islandia y España.','https://agenciadenoticias.unal.edu.co/detalle/acompane-a-la-unal-en-la-transmision-en-vivo-del-eclipse-total-que-oscurecera-espana-y-otros-paises',['El equipo llevó un sensor especial. ¿Para qué servía?',['Medir el olor del eclipse','Bajar la temperatura','Convertir la luz en sonido para personas ciegas'],2,'Así las personas ciegas también pueden seguir un eclipse: el sonido cambia al apagarse el Sol. El próximo total en Colombia será en 2059.'],1],
+[8,20,1,'El OAN cumple 223 años','Observatorio Astronómico Nacional','El primer observatorio construido en América se inauguró el 20 de agosto de 1803. Lo impulsó José Celestino Mutis, lo diseñó fray Domingo de Petrés y lo dirigió Francisco José de Caldas.','https://raccefyn.co/index.php/raccefyn/article/download/3583/5354/40237','meri',1],
+[8,27,0,'Un mordisco a la Luna sobre Bogotá','Visto desde el Observatorio Astronómico Nacional','En la noche del 27 al 28 de agosto, la sombra de la Tierra cubrió cerca del 93 % de la Luna. El eclipse se siguió también desde el Observatorio.','https://www.elheraldo.co/ciencia/2026/08/28/eclipse-lunar-asi-se-observo-el-fenomeno-astronomico-desde-colombia/',['¿En qué fase está siempre la Luna durante un eclipse lunar?',['Luna nueva','Luna llena','Cuarto creciente'],1,'La Tierra debe quedar entre el Sol y la Luna, y eso solo ocurre en luna llena.'],1],
+[8,30,1,'Despega el telescopio Roman','NASA','El telescopio espacial Nancy Grace Roman partió en un Falcon Heavy hacia el punto L2, a 1,5 millones de km de la Tierra.','https://science.nasa.gov/mission/roman-space-telescope/roman-launch/',['¿En qué supera ampliamente al Hubble?',['Abarca al menos 100 veces más cielo en cada imagen','Tiene un espejo 100 veces mayor','Lleva astronautas'],0,'Su espejo mide lo mismo que el del Hubble, 2,4 metros. La diferencia está en su enorme campo de visión.']],
+[9,3,0,'BepiColombo suelta equipaje','ESA y JAXA','A punto de llegar a Mercurio, la nave se separó del módulo de transferencia que la impulsó durante ocho años.','https://www.esa.int/media/about-us/directorates/science/bepicolombo/media-briefing-bepicolombo-s-separation-into-two-orbiters-at-mercury-v2',['¿Por qué cuesta tanto ponerse en órbita de Mercurio?',['Está más lejos que Plutón','La gravedad del Sol acelera la nave y hay que frenar mucho','No tiene gravedad'],1,'Al caer hacia el Sol la nave gana velocidad. Necesitó nueve sobrevuelos de planetas para irla perdiendo.']],
+[10,11,0,'Récord de kilometraje en Marte','NASA/JPL, rover Perseverance','Perseverance llegó a 45,22 km recorridos y superó al Opportunity. Ningún vehículo había rodado tanto en otro mundo.','https://www.jpl.nasa.gov/news/nasas-mars-rovers-close-out-year-of-records-new-science/',['¿Es más o menos que una maratón?',['Más','Menos','Exactamente igual'],0,'Una maratón mide 42,195 km. ¡Perseverance ya la terminó, y sin zapatillas!']],
+[10,19,0,'MMX parte hacia las lunas de Marte','JAXA','La sonda japonesa MMX despegó en un cohete H3. Estudiará las dos lunas de Marte y espera volver en 2031.','https://en.wikipedia.org/wiki/Martian_Moons_eXploration',['¿De dónde quiere traer muestras?',['De Titán','De Ceres','De Fobos'],2,'De Fobos, la luna mayor. Ayudarán a saber si es un asteroide capturado o el resto de un gran choque.']],
+[11,18,1,'Voyager 1, a un día luz de casa','NASA/JPL','Lanzada en 1977, Voyager 1 se convirtió en la primera nave a un día luz de la Tierra: unos 25.900 millones de km.','https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/','voya'],
+[11,21,1,'BepiColombo entra en órbita de Mercurio','ESA y JAXA','Tras ocho años de viaje, es apenas la segunda misión que logra orbitar el planeta más cercano al Sol.','https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury','fren'],
+[11,25,0,'Hera muestra la cicatriz de DART','ESA','Las primeras imágenes cercanas de Hera revelaron en el asteroide Dimorphos un cráter del tamaño de un estadio. Lo dejó el choque intencional de la nave DART en 2022.','https://www.cnn.com/2026/11/25/science/hera-mission-dimorphos-asteroid-arrival-images',['¿Qué logró aquel choque?',['Destruir el asteroide','Nada medible','Acortar en 33 minutos la órbita de Dimorphos'],2,'Y no solo eso: un estudio de marzo de 2026 midió que también cambió, muy poquito, la órbita de la pareja alrededor del Sol.']],
+[12,2,1,'Gaia destapa 23 agujeros negros dormidos','ESA, misión Gaia','El cuarto catálogo de Gaia reúne unos 2.800 millones de objetos y suma 23 nuevos agujeros negros inactivos en nuestra galaxia.','https://www.latintimes.com/esa-gaia-dr4-archive-black-holes-stars-602118',['Si no brillan, ¿cómo los encontró?',['Por el bamboleo de su estrella compañera','Por su sonido','Por su color'],0,'La gravedad del agujero negro hace oscilar a la estrella que lo acompaña, y Gaia mide ese vaivén con enorme precisión.']],
+[12,7,0,'Primeras imágenes de Roman','NASA','Roman estrenó siete imágenes. La del centro de la Vía Láctea tiene unos 10.000 millones de píxeles.','https://science.nasa.gov/mission/roman-space-telescope/',['¿Cuántas estrellas aparecen en esa imagen?',['Unas 3.000','Unos 3 millones','Unos 300 millones'],2,'Unos 300 millones, en una franja pequeña del cielo.']],
+[12,9,0,'Mercurio estrena dos satélites','ESA y JAXA','Las dos naves de BepiColombo, la europea MPO y la japonesa Mio, se separaron para seguir cada una su órbita.','https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury',['¿Cuándo empezarán la fase científica?',['En abril de 2027','En 2050','Ya terminó'],0,'Está prevista para abril de 2027.']],
+[12,18,0,'¿Las primeras estrellas del universo?','Telescopio Webb (NASA/ESA/CSA)','La pequeña galaxia Hebe, vista 440 millones de años después del Big Bang, muestra la mejor evidencia hasta ahora de estrellas de primera generación. Aún no es una prueba definitiva.','https://www.mpg.de/27062329/261030-hebe-a-glimpse-of-the-universe-s-first-stars',['¿De qué estarían hechas esas primeras estrellas?',['De hierro y oro','De hidrógeno y helio','De agua'],1,'Casi solo hidrógeno y helio, lo que dejó el Big Bang. Los demás elementos se forjaron después, dentro de las estrellas.']],
+[12,22,0,'Un cohete gigante, recuperado entero','SpaceX','En su vuelo 16, la torre de lanzamiento de Starship atrapó primero el propulsor y, unas 22 horas después, la nave que volvía de la órbita.','https://www.rmg.co.uk/stories/space-astronomy/year-review-2026-space-astronomy',['¿Por qué interesa recuperar los cohetes?',['Para venderlos como chatarra','Para volver a usarlos y abaratar los lanzamientos','Porque lo exige la Luna'],1,'Reutilizar el cohete completo puede reducir mucho el costo de llegar al espacio.']]
+];
+// Efemérides (hora de Colombia): premio pequeño al caer justo o pasar por ellas
+const EF=[[1,3,'Perihelio','La Tierra está en su punto más cercano al Sol: 147,1 millones de km.'],[3,20,'Equinoccio de marzo','El día y la noche duran casi lo mismo en todo el planeta.'],[6,21,'Solsticio de junio','El Sol alcanza su punto más al norte.'],[7,6,'Afelio','La Tierra está en su punto más lejano del Sol: 152,1 millones de km.'],[9,22,'Equinoccio de septiembre','El Sol cruza el ecuador celeste hacia el sur.'],[12,14,'Gemínidas','Noche del máximo de esta lluvia de meteoros, hija del asteroide Faetón.'],[12,21,'Solsticio de diciembre','El Sol alcanza su punto más al sur.']];
+// Tierra-Luna 2D en marco inercial; unidades km, s
+const GM=398600.4,GL=4902.8,D=384400,RT=6371,RL=1737.4,w=2*Math.PI/(27.3217*86400);
+function artemis(v,fase,max=13){ // v km/s a 185 km de altura; fase: ángulo inicial de la Luna (grados) respecto a la salida
+ let r0=RT+185,s=[r0,0,0,v],t=0;const L=t=>[D*Math.cos(fase*Math.PI/180+w*t),D*Math.sin(fase*Math.PI/180+w*t)],tr=[];let ml=1e9,tl=0,mt=1e9,fin='',rmax=0,lado=0;
+ const f=(s,t)=>{const[x,y,a,b]=s,[lx,ly]=L(t),r=Math.hypot(x,y),dx=x-lx,dy=y-ly,d=Math.hypot(dx,dy),A=-GM/r**3,B=-GL/d**3;return[a,b,A*x+B*dx,A*y+B*dy]};
+ let n=0;while(t<max*86400){const[lx,ly]=L(t),r=Math.hypot(s[0],s[1]),d=Math.hypot(s[0]-lx,s[1]-ly);
+  if(d<ml){ml=d;tl=t;lado=(s[0]*lx+s[1]*ly)/D-D}rmax=Math.max(rmax,r);if(d<RL){fin='luna';break}
+  if(t>tl+86400&&t>2.5*86400){mt=Math.min(mt,r);if(r<RT+100){fin='tierra';break}}
+  if(n++%6===0||d<3e4)tr.push([s[0],s[1],lx,ly,t]);
+  const h=Math.max(2,Math.min(300,.004*Math.sqrt(r**3/GM),.01*Math.sqrt(d**3/GL)));
+  const k1=f(s,t),k2=f(s.map((q,i)=>q+h/2*k1[i]),t+h/2),k3=f(s.map((q,i)=>q+h/2*k2[i]),t+h/2),k4=f(s.map((q,i)=>q+h*k3[i]),t+h);s=s.map((q,i)=>q+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));t+=h}
+ return{tr,ml:ml-RL,tl,mt:mt-RT,fin,rmax,lado,t}}
+// ---------- Minijuegos: cada uno recibe el área (div) y una función fin(ganó, mensaje) ----------
+function lienzo(z,alto=360){const v=document.createElement('canvas');v.width=1280;v.height=alto*2;v.style.aspectRatio='640/'+alto;v.className='lz';z.append(v);const c=v.getContext('2d');c.scale(2,2);v.pt=e=>{const b=v.getBoundingClientRect();return[(e.clientX-b.left)/b.width*640,(e.clientY-b.top)/b.height*alto]};return[v,c]}
+function bucle(v,f){let u=0;const g=m=>{if(!v.isConnected)return;const d=Math.min(.05,(m-u)/1000||0);u=m;if(f(d)!==false)requestAnimationFrame(g)};requestAnimationFrame(g)}
+const mk=(z,h)=>{const d=document.createElement('div');d.className='ctl';d.innerHTML=h;z.append(d);return d};
+const azar=(a,b)=>a+Math.random()*(b-a),circ=(c,x,y,r,f)=>{c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fillStyle=f;c.fill()};
+const cielo=(c,h=360,s=7,n=90)=>{c.fillStyle='#07090f';c.fillRect(0,0,640,h);for(let i=0;i<n;i++){s=s*16807%2147483647;const x=s%640;s=s*16807%2147483647;circ(c,x,s%h,.5+s%10/9,'#c9d4e6')}};
+const txt=(c,t,x,y,f='#fff8ec',p=20,al='left')=>{c.font=`600 ${p}px Figtree,sans-serif`;c.textAlign=al;c.fillStyle=f;c.fillText(t,x,y)};
+const MINI={
+tele:{t:'Sintoniza la galaxia',i:'La luz de MoM-z14 salió en ultravioleta (121,6 nm), pero la expansión del universo la estiró. Por debajo de cierta longitud de onda, la galaxia desaparece. Ajusta el filtro justo donde empieza a verse, enfoca y toma la imagen.',f(z,fin){
+ const[v,c]=lienzo(z),L=1.877,fo=azar(25,80);let n=3;
+ const d=mk(z,'<label for="m1">Filtro <output></output></label><input type="range" id="m1" min="0.6" max="5" step="0.02" value="4"><label for="m2">Enfoque</label><input type="range" id="m2" min="0" max="100" value="5"><button class="oro">Tomar imagen</button><p role="status">Tienes 3 imágenes.</p>'),[a,b]=d.querySelectorAll('input');
+ const p=()=>{const l=+a.value,bl=Math.abs(b.value-fo);d.querySelector('output').textContent=l.toFixed(2).replace('.',',')+' µm';cielo(c,360,11,50);
+  for(const[x,y,r,q]of[[120,90,16,'#7fb4ff'],[520,250,20,'#ffd9a0'],[470,70,9,'#fff'],[190,280,11,'#ffb38a']]){const g=c.createRadialGradient(x,y,0,x,y,r+bl*.9);g.addColorStop(0,q);g.addColorStop(1,'transparent');c.globalAlpha=1/(1+bl*.03);circ(c,x,y,r+bl*.9,g)}
+  c.globalAlpha=Math.min(1,Math.max(0,(l-L+.03)*30));const g=c.createRadialGradient(320,180,0,320,180,13+bl*.8);g.addColorStop(0,'#ff6a4d');g.addColorStop(1,'transparent');circ(c,320,180,13+bl*.8,g);c.globalAlpha=1;
+  c.strokeStyle='#fff8ec66';c.lineWidth=1.5;c.strokeRect(280,140,80,80);txt(c,l>=L-.02?'Hay señal':'Sin señal',320,250,'#fff8ec',20,'center')};
+ a.oninput=b.oninput=p;p();
+ d.querySelector('button').onclick=()=>{const l=+a.value,bl=Math.abs(b.value-fo),s=d.querySelector('p');if(l>=L-.02&&l<L+.16&&bl<7)return fin(true,'¡La tienes! 121,6 nm se volvieron unos 1,88 µm: la luz se estiró 15,4 veces (corrimiento al rojo 14,44).');
+  if(!--n)return fin(false,'El borde estaba en unos 1,88 µm: la luz se estiró 15,4 veces durante su viaje.');s.textContent=(l<L-.02?'A esa longitud de onda no llega nada: súbela.':l>=L+.16?'Se ve, pero el borde está más abajo: bájala.':'Buen filtro, pero está desenfocada.')+` Quedan ${n}.`}}},
+aler:{t:'¿Qué cambió en el cielo?',i:'Haz como Rubin: la imagen alterna entre anoche y esta noche. Toca los 3 cambios antes de 40 segundos: una supernova, una estrella que se apagó y un asteroide que se movió.',f(z,fin){
+ const[v,c]=lienzo(z),st=[];while(st.length<46){const p=[azar(20,620),azar(50,340),azar(1.6,4)];if(st.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>42))st.push(p);else if(Math.random()<.002)break}
+ const nova=st[0],off=st[1],as=st[2];off[2]=4;as[2]=3.4;const da=[as[0]+(as[0]>320?-26:26),as[1]+12],me=[[nova[0],nova[1],'Supernova'],[off[0],off[1],'Se apagó'],[(as[0]+da[0])/2,(as[1]+da[1])/2,'Asteroide']],ok=new Set;let t=0,mal=0,ya=false;
+ const s=mk(z,'<p role="status">Encontrados: 0 de 3</p>').firstChild;
+ v.onpointerdown=e=>{if(ya)return;const[x,y]=v.pt(e),i=me.findIndex((m,k)=>!ok.has(k)&&Math.hypot(m[0]-x,m[1]-y)<30);if(i>=0)ok.add(i);else{mal++;t+=3}s.textContent=`Encontrados: ${ok.size} de 3`+(mal?`. Fallos: ${mal} (−3 s cada uno)`:'')};
+ bucle(v,d=>{t+=d;const hoy=Math.floor(t0+=d*.9)%2===1;cielo(c,360,5,0);
+  st.forEach((q,i)=>{if(i===0&&!hoy||i===1&&hoy)return;let[x,y,r]=q;if(i===2&&hoy)[x,y]=da;circ(c,x,y,i===0?6:r,i===0?'#bfe6ff':i===2?'#ffcf8f':'#e8edf7')});
+  ok.forEach(i=>{c.strokeStyle='#ffcf4d';c.lineWidth=3;c.beginPath();c.arc(me[i][0],me[i][1],22,0,7);c.stroke();txt(c,me[i][2],me[i][0],me[i][1]-28,'#ffcf4d',18,'center')});
+  txt(c,hoy?'Esta noche':'Anoche',18,32,hoy?'#7de0c8':'#fff8ec',22);txt(c,Math.max(0,Math.ceil(40-t))+' s',622,32,'#fff8ec',22,'right');
+  if(ok.size===3){ya=true;setTimeout(()=>fin(true,'¡Tres alertas correctas! Rubin envió unas 800.000 en su primera noche, y espera llegar a 7 millones por noche.'),900);return false}
+  if(t>40){ya=true;fin(false,`Encontraste ${ok.size}. Rubin compara imágenes por computador y avisa al mundo en unos dos minutos.`);return false}});let t0=0}},
+arte:{t:'Rodea la Luna y vuelve',i:'Elige la velocidad de salida y cuánto se adelanta la Luna. Busca pasar por detrás de ella y dejar que su gravedad te devuelva a la Tierra, sin gastar más combustible.',f(z,fin){
+ const[v,c]=lienzo(z);let n=5,q=null,k=0,viejas=[];
+ const d=mk(z,'<label for="m1">Velocidad de salida <output></output></label><input type="range" id="m1" min="10.94" max="11.00" step="0.01" value="10.99"><label for="m2">Adelanto de la Luna <output></output></label><input type="range" id="m2" min="105" max="150" step="1" value="143"><button class="oro">Encender motores</button><p role="status">Tienes 5 intentos.</p>'),[a,b]=d.querySelectorAll('input'),[oa,ob]=d.querySelectorAll('output'),bt=d.querySelector('button'),s=d.querySelector('p');
+ const X=km=>90+km/D*430,Y=km=>180-km/D*430,rot=p=>{const g=Math.atan2(p[3],p[2]),C=Math.cos(-g),S=Math.sin(-g);return[X(p[0]*C-p[1]*S),Y(p[0]*S+p[1]*C)]};
+ const linea=(tr,m,col,w)=>{c.beginPath();for(let i=0;i<m;i++){const[x,y]=rot(tr[i]);i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+ const p=()=>{cielo(c);viejas.forEach(o=>linea(o,o.length,'#ffffff33',1.5));circ(c,X(0),Y(0),11,'#3f8fd6');circ(c,X(-1500),Y(2500),5,'#58b56b');circ(c,X(D),Y(0),7,'#d9d5cb');txt(c,'Tierra',X(0),Y(0)+34,'#fff8ec',18,'center');txt(c,'Luna',X(D),Y(0)+32,'#fff8ec',18,'center');
+  if(q){const m=Math.min(q.tr.length,Math.floor(k));linea(q.tr,m,'#ffcf4d',3);if(m){const[x,y]=rot(q.tr[m-1]);circ(c,x,y,5,'#fff');txt(c,'Día '+(q.tr[m-1][4]/86400).toFixed(1).replace('.',','),18,32,'#fff8ec',22)}}};
+ const lee=()=>{oa.textContent=(+a.value).toFixed(2).replace('.',',')+' km/s';ob.textContent=b.value+'°'};a.oninput=b.oninput=lee;lee();p();
+ bt.onclick=()=>{if(q)viejas.push(q.tr);q=artemis(+a.value,+b.value);k=0;bt.disabled=a.disabled=b.disabled=true;n--;const paso=q.tr.length/260;
+  bucle(v,dt=>{k+=paso*dt*60;p();if(k<q.tr.length)return;bt.disabled=a.disabled=b.disabled=false;
+   const bien=q.lado>0&&q.fin!=='luna'&&q.ml<40000&&q.mt<40000;
+   if(bien)fin(true,`¡Trayectoria de retorno! Pasaste a ${Math.round(q.ml).toLocaleString('es-CO')} km de la superficie lunar y la gravedad te trajo de vuelta. Artemis II usó este mismo principio.`);
+   else{const m=q.fin==='luna'?'Chocaste con la Luna. Cambia un poco el adelanto.':q.lado<=0&&q.ml<60000?'Pasaste por delante de la Luna, no por detrás: reduce el adelanto.':q.ml<60000?'La rodeaste, pero la vuelta no llega a la Tierra. Prueba con menos velocidad.':b.value>130?'Pasaste lejos: la Luna iba muy adelantada. Reduce el adelanto.':'Pasaste lejos: aumenta el adelanto.';
+    if(!n)fin(false,m+' Una solución era 10,95 km/s con un adelanto de 124°.');else s.textContent=m+` Quedan ${n}.`}return false})}}},
+foto:tiro('Foto a 5 km por segundo','Hayabusa2 no puede frenar: Torifune crece y cruza la imagen en un instante. Dispara cuando esté en el recuadro central. Tienes 3 pasadas.','Disparar',.11,'¡En el centro! Hayabusa2 pasó a 5,3 km/s: en un segundo recorría más de diez veces el largo del asteroide.','Se escapó. La sonda real pasó a 5,3 km/s y aun así logró fotos de Torifune.',(c,u)=>{cielo(c);const q=1/Math.sqrt(1+(u*5)**2),x=320+Math.atan(u*5)/1.571*400,y=180-Math.atan(u*5)*30;c.save();c.translate(x,y);c.rotate(.5);const r=6+44*q;circ(c,-r*.55,0,r*.75,'#9b8f80');circ(c,r*.6,r*.05,r*.55,'#877b6d');circ(c,-r*.8,-r*.2,r*.16,'#756a5e');circ(c,r*.5,-r*.1,r*.12,'#6b6056');c.restore();c.strokeStyle='#ffcf4d';c.lineWidth=2.5;c.strokeRect(245,110,150,140)}),
+meri:tiro('El mediodía en la meridiana','En el salón principal del Observatorio, la imagen del Sol cruza el piso y marca el mediodía solar al tocar la línea meridiana. Márcalo en el momento exacto. Tienes 3 intentos.','¡Mediodía!',.1,'¡Mediodía solar exacto! La meridiana original que trazó Caldas era de plomo y la arrancaron para fundir balas. La actual es de 1866.','Casi. La meridiana original que trazó Caldas era de plomo y la arrancaron para fundir balas. La actual es de 1866.',(c,u)=>{c.fillStyle='#6b4a33';c.fillRect(0,0,640,360);for(let i=0;i<9;i++){c.fillStyle=i%2?'#7a563c':'#70503a';c.fillRect(0,i*40,640,39)}c.fillStyle='#e8d9b8';c.fillRect(317,0,6,360);const x=320+u*250;for(let i=4;i;i--)circ(c,x,180,20+i*5,'rgba(255,226,150,.16)');circ(c,x,180,22,'#fff3c9');circ(c,x-6,176,2,'#d9b25f');circ(c,x+7,185,1.5,'#d9b25f');txt(c,'Meridiana',330,30,'#fff8ec',18)}),
+voya:{t:'Un saludo a un día luz',i:'Envías "¡Feliz año!" a Voyager 1 desde la Tierra, a la velocidad de la luz. Si la nave contesta al instante, ¿cuántas horas pasan hasta que recibes la respuesta?',f(z,fin){
+ const[v,c]=lienzo(z,220);const d=mk(z,'<label for="m1">Respuesta en <output></output></label><input type="range" id="m1" min="0" max="96" step="1" value="8"><button class="oro">Enviar saludo</button>'),a=d.querySelector('input'),o=d.querySelector('output');let h=0;
+ const p=()=>{cielo(c,220);circ(c,60,120,16,'#3f8fd6');circ(c,54,114,7,'#58b56b');txt(c,'Tierra',60,162,'#fff8ec',18,'center');c.strokeStyle='#d9d5cb';c.lineWidth=3;c.beginPath();c.arc(580,120,15,2.2,4.1);c.moveTo(580,120);c.lineTo(608,104);c.moveTo(580,120);c.lineTo(604,142);c.stroke();txt(c,'Voyager 1',580,172,'#fff8ec',18,'center');txt(c,'25.900 millones de km',320,205,'#cfd8e6',18,'center');
+  if(h){const x=h<=24?80+h/24*480:560-(h-24)/24*480;circ(c,x,120,7,h<=24?'#ffcf4d':'#7de0c8');circ(c,x,120,14,h<=24?'#ffcf4d44':'#7de0c844');txt(c,Math.round(h)+' h',320,40,'#fff8ec',26,'center')}};
+ a.oninput=()=>{o.textContent=a.value+' h'};a.oninput();p();
+ d.querySelector('button').onclick=e=>{e.target.disabled=a.disabled=true;bucle(v,dt=>{h=Math.min(48,h+dt*13);p();if(h<48)return;const r=+a.value;fin(Math.abs(r-48)<=1,(Math.abs(r-48)<=1?'¡Exacto! ':`Dijiste ${r} horas. `)+'Son 48: un día de ida y otro de vuelta.');return false})}}},
+fren:{t:'Frena sin pasarte',i:'La gravedad acelera la nave al acercarse a Mercurio. Mantén pulsado Frenar para que la velocidad quede en la zona verde cuando llegues. Si vas muy rápido, sigues de largo; si vas muy lento, caes.',f(z,fin){
+ const[v,c]=lienzo(z,280),d=mk(z,'<button class="oro">Frenar (mantén pulsado)</button>'),b=d.querySelector('button');let on=false,x=.75,t=0,cb=1;
+ b.onpointerdown=e=>{on=true;b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>on=false;b.oncontextmenu=e=>e.preventDefault();b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();on=true}};b.onkeyup=()=>on=false;b.onblur=()=>on=false;
+ bucle(v,dt=>{t+=dt;x+=(.03+.05*(t/12))*dt;if(on&&cb>0){x-=.17*dt;cb-=dt/7}cielo(c,280);const g=c.createRadialGradient(560,120,10,570,130,75);g.addColorStop(0,'#c9b9a4');g.addColorStop(1,'#6f6357');circ(c,570,130,70,g);circ(c,548,110,9,'#8a7d6e');circ(c,590,150,12,'#8a7d6e');
+  const px=50+t/12*430,py=60+Math.sin(t/12*1.6)*20;if(on&&cb>0){c.fillStyle='#ffb14d';c.beginPath();c.moveTo(px+16,py-6);c.lineTo(px+40+Math.random()*14,py);c.lineTo(px+16,py+6);c.fill()}c.fillStyle='#e8edf7';c.fillRect(px-14,py-8,30,16);c.fillStyle='#4d78c9';c.fillRect(px-6,py-28,12,18);c.fillRect(px-6,py+10,12,18);
+  c.fillStyle='#ffffff22';c.fillRect(40,220,560,20);c.fillStyle='#3fae7a';c.fillRect(40+.42*560/1.3,220,.13*560/1.3,20);circ(c,40+Math.max(0,Math.min(1.3,x))*560/1.3,230,13,'#ffcf4d');txt(c,'Velocidad',40,212,'#fff8ec',18);txt(c,'Combustible '+Math.max(0,Math.round(cb*100))+' %',600,268,'#fff8ec',18,'right');txt(c,'Llegas en '+Math.max(0,Math.ceil(12-t))+' s',40,268,'#fff8ec',18);
+  if(t<12)return;const ok=x>=.42&&x<=.55;fin(ok,ok?'¡En órbita! Mercurio ya tiene visita. La nave real tardó ocho años en llegar.':x>.55?'Demasiado rápido: seguiste de largo alrededor del Sol.':'Demasiado lento: caíste hacia Mercurio.');return false})}}
+};
+// Juego de puntería: u va de −1 a 1 y vale 0 en el centro
+function tiro(t,i,bot,tol,si,no,pinta){return{t,i,f(z,fin){const[v,c]=lienzo(z),d=mk(z,`<button class="oro">${bot}</button><p role="status">Prepárate…</p>`),b=d.querySelector('button'),s=d.querySelector('p');let u=-1.25-azar(0,.5),n=3,par=0,ve=azar(.75,.95),ya=false;
+ const falla=m=>{n--;if(!n){ya=true;s.textContent=m;setTimeout(()=>fin(false,no),900)}else{s.textContent=m+` Quedan ${n}.`;par=1.1}};
+ b.onclick=()=>{if(ya||par>0)return;if(Math.abs(u)<=tol){ya=true;s.textContent='¡Perfecto!';setTimeout(()=>fin(true,si),900)}else falla(u<0?'Muy pronto.':'Muy tarde.')};
+ bucle(v,dt=>{if(ya){pinta(c,u);return}if(par>0){par-=dt;if(par<=0){u=-1.25-azar(0,.6);ve=azar(.75,1)}}else{u+=ve*dt;if(u>1.2)falla('Pasó de largo.')}pinta(c,u)})}}}
+const $=i=>document.getElementById(i),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DM=[31,28,31,30,31,30,31,31,30,31,30,31],dia=(m,d)=>DM.slice(0,m-1).reduce((a,b)=>a+b,0)+d,fecha=n=>{let m=0;while(n>DM[m])n-=DM[m++];return[m+1,n]},fTxt=n=>{const[m,d]=fecha(n);return d+' de '+MES[m-1]};
+EV.forEach(e=>e.n=dia(e[0],e[1]));EF.forEach(e=>e.n=dia(e[0],e[1]));
+const COL=['#e2603f','#7de0c8','#ff9ec4','#8db7ff'],NOM=['Rojo','Verde','Rosa','Azul'],TON=['#f0785a','#f29a4e','#e8b84a','#b5c455','#74c274','#4fbd9b','#4bb3c4','#5e9ae0','#8587ea','#b178e0','#dc72c0','#ec6f8d'];
+const ASI=[20,38,58,85,113,127,150,168,192,212,238,264,290,304,332,349],TOR=[24,44,73,104,122,146,158,175,205,230,257,272,298,312,340,353];
+const ocup=new Set([...EV,...EF].map(e=>e.n)),AS=new Set(ASI.filter(n=>!ocup.has(n))),TO=new Set(TOR.filter(n=>!ocup.has(n)&&!AS.has(n)));
+let G=null,nj=1,corta=1,mueve=false,son=false,au;
+const nota=(f,t=0,d=.18)=>{if(!son||!au)return;const o=au.createOscillator(),g=au.createGain(),n=au.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(au.destination);o.start(n);o.stop(n+d+.02)};
+const guarda=()=>{try{G?localStorage.setItem('oan2026',JSON.stringify(G)):localStorage.removeItem('oan2026')}catch{}};
+const activos=()=>EV.filter(e=>!G||!G.corta||e[2]);
+
+// ---------- Torre del Observatorio ----------
+function torre(c,x,y,h,luz=1){ // x,y: centro de la base; h: altura
+ const w=h*.36,b=y-h*.74;
+ c.fillStyle='#cfc6b4';c.fillRect(x+w*.46,y-h*.86,w*.36,h*.86);c.fillStyle='#8d8676';c.fillRect(x+w*.43,y-h*.89,w*.42,h*.035);
+ if(luz){const g=c.createLinearGradient(x,b-h*.12,x-h*.75,b-h*1.1);g.addColorStop(0,'rgba(255,236,170,.6)');g.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=g;c.beginPath();c.moveTo(x-w*.05,b-h*.16);c.lineTo(x-h*1,b-h*1.05);c.lineTo(x-h*.5,b-h*1.25);c.lineTo(x+w*.08,b-h*.18);c.fill()}
+ [[-.5,.24,'#fffaf0'],[-.26,.52,'#efe6d5'],[.26,.24,'#d3c9b6']].forEach(([a,q,f])=>{c.fillStyle=f;c.fillRect(x+a*w,b,q*w+.6,y-b)});
+ c.fillStyle='#b8ad98';[.0,.33,.66].forEach(k=>c.fillRect(x-w*.53,b+k*(y-b),w*1.06,h*.018));
+ c.fillStyle=luz?'#ffd873':'#59655f';[.1,.43].forEach(k=>[[-.43,.1],[-.09,.18],[.33,.1]].forEach(([a,q])=>{const X=x+a*w,Y=b+k*(y-b),W=q*w,A=h*.15;c.beginPath();c.moveTo(X,Y+A);c.lineTo(X,Y+W/2);c.arc(X+W/2,Y+W/2,W/2,Math.PI,0);c.lineTo(X+W,Y+A);c.fill()}));
+ c.fillStyle='#5b3a28';c.beginPath();c.moveTo(x-w*.1,y);c.lineTo(x-w*.1,y-h*.13);c.arc(x,y-h*.13,w*.1,Math.PI,0);c.lineTo(x+w*.1,y);c.fill();
+ c.fillStyle='#8f9aa0';c.fillRect(x-w*.36,b-h*.05,w*.72,h*.055);c.beginPath();c.arc(x,b-h*.05,w*.34,Math.PI,0);c.fillStyle='#aab4b8';c.fill();c.beginPath();c.arc(x,b-h*.05,w*.34,-1.2,0);c.lineTo(x,b-h*.05);c.fillStyle='#7f8a90';c.fill();
+ c.fillStyle=luz?'#ffe9ab':'#3a4448';c.beginPath();c.moveTo(x-w*.12,b-h*.055);c.lineTo(x-w*.16,b-h*.155);c.lineTo(x-w*.03,b-h*.17);c.lineTo(x,b-h*.055);c.fill()}
+function escena(v,t=0){const r=Math.min(devicePixelRatio||1,2),W=v.clientWidth,H=v.clientHeight;if(!W)return;if(v.width!==Math.round(W*r)||v.height!==Math.round(H*r)){v.width=Math.round(W*r);v.height=Math.round(H*r)}const c=v.getContext('2d');c.setTransform(r,0,0,r,0,0);
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1719');g.addColorStop(.62,'#1c4a4b');g.addColorStop(1,'#d9805a');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let s=9;for(let i=0;i<170;i++){s=s*16807%2147483647;const x=s%1000/1000*W;s=s*16807%2147483647;c.globalAlpha=.4+.5*Math.abs(Math.sin(t*.9+i));circ(c,x,s%1000/1000*H*.66,.5+i%4*.4,'#fff8ec')}c.globalAlpha=1;
+ const cer=(b,a,f,p)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8){const u=x/Math.max(W,700)*7+p;c.lineTo(x,H*b-H*a*(.5+.3*Math.sin(u)+.22*Math.sin(u*2.3+1)+.08*Math.sin(u*6)))}c.lineTo(W,H);c.fill()};
+ cer(.86,.24,'#1d3f3d',.6);cer(.9,.13,'#142f2f',3);
+ for(let i=0;i<120;i++){s=s*16807%2147483647;const x=s%1000/1000*W;s=s*16807%2147483647;circ(c,x,H*(.87+s%1000/1000*.07),1.1,i%5?'#ffd27a':'#fff8ec')}
+ c.fillStyle='#0c1b1b';c.fillRect(0,H*.94,W,H);const h=Math.min(H*.62,W>800?W*.42:W*.62);if(W>800)torre(c,W*.77,H*.95,h);else torre(c,W*.72,H*.97,Math.min(h,H*.2,190))}
+
+// ---------- Tablero ----------
+const tb=$('tab'),tc=tb.getContext('2d'),P=[];
+{const V=4.35,A=334,B=108,L=[];let s=0,px,py;for(let i=0;i<=6000;i++){const k=i/6000,a=-Math.PI/2+k*V*2*Math.PI,r=A+(B-A)*k,x=360+r*Math.cos(a),y=360+r*Math.sin(a);if(i)s+=Math.hypot(x-px,y-py);L.push([s,x,y]);px=x;py=y}let j=0;for(let n=1;n<=365;n++){const q=(n-1)/364*s;while(j<L.length-1&&L[j][0]<q)j++;P[n]=[L[j][1],L[j][2]]}}
+function tablero(){const c=tc;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,720,720);circ(c,360,360,356,'#17282a');circ(c,360,360,92,'#0b1719');
+ for(let n=1;n<=365;n++){const m=fecha(n)[0]-1;circ(c,...P[n],5.6,TON[m]);if(AS.has(n))circ(c,...P[n],8,'#7de0c8');if(TO.has(n)){c.save();c.translate(...P[n]);c.fillStyle='#e2603f';c.beginPath();for(let i=0;i<16;i++){const r=i%2?6:11;c.lineTo(r*Math.cos(i*.3927),r*Math.sin(i*.3927))}c.fill();circ(c,0,0,4,'#ffcf4d');c.restore()}}
+ EF.forEach(e=>circ(c,...P[e.n],8,'#c58bff'));
+ activos().forEach(e=>{const ok=G&&G.hechos[e.n]!=null,[x,y]=P[e.n];circ(c,x,y,14,'#101a1c');circ(c,x,y,12,ok?'#ffcf4d':'#fff8ec');c.save();c.translate(x,y);if(e[8]){c.fillStyle=ok?'#2a1c00':'#17302f';c.fillRect(-5,-2,10,8);c.beginPath();c.arc(0,-2,5,Math.PI,0);c.fill()}else{c.fillStyle=ok?'#2a1c00':'#17302f';c.beginPath();for(let i=0;i<10;i++){const r=i%2?3.2:7.5;c.lineTo(r*Math.sin(i*.6283),-r*Math.cos(i*.6283))}c.fill()}c.restore()});
+ let q=1;DM.forEach((d,m)=>{const n=q;q+=d;const[x,y]=P[n],a=Math.atan2(y-360,x-360),r=Math.hypot(x-360,y-360);c.font='700 13px Figtree,sans-serif';c.textAlign='center';c.textBaseline='middle';const X=360+(r-19)*Math.cos(a+13/r),Y=360+(r-19)*Math.sin(a+13/r);c.lineWidth=4;c.strokeStyle='#17282a';const t=MES[m].slice(0,3);c.strokeText(t,X,Y);c.fillStyle=TON[m];c.fillText(t,X,Y)});c.textBaseline='alphabetic';
+ torre(c,360,428,118);
+ if(G)G.j.map((j,i)=>[j,i]).sort((a,b)=>(a[1]===G.t)-(b[1]===G.t)).forEach(([j,i])=>{const[x,y]=P[Math.max(1,Math.min(365,Math.round(j.v??j.p)))],n=G.j.length,ox=n>1?(i%2*2-1)*8:0,oy=n>2?(i>1?8:-8):0,X=x+ox,Y=y+oy-9;if(i===G.t){c.beginPath();c.arc(x,y,21,0,7);c.strokeStyle='#fff';c.lineWidth=3;c.stroke()}
+  c.beginPath();c.moveTo(X,Y-17);c.quadraticCurveTo(X+10,Y-4,X+7,Y+9);c.lineTo(X-7,Y+9);c.quadraticCurveTo(X-10,Y-4,X,Y-17);c.fillStyle=COL[i];c.fill();c.lineWidth=2;c.strokeStyle='#101a1c';c.stroke();circ(c,X,Y-2,3.4,'#fff8ec')})}
+tb.onclick=e=>{const b=tb.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*720,y=(e.clientY-b.top)/b.height*720;const q=activos().find(q=>Math.hypot(P[q.n][0]-x,P[q.n][1]-y)<20);if(!q||mueve)return;if(G.hechos[q.n]!=null)ficha(q);else $('men').textContent=`${fTxt(q.n)}: aquí espera un hito por captar.`};
+
+// ---------- Partida ----------
+function cara(n){const on={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];$('cara').innerHTML=Array.from({length:9},(_,i)=>`<i class="${on.includes(i)?'x':''}"></i>`).join('')}
+function panel(){const j=G.j[G.t];$('fec').textContent=fTxt(j.p);const u=G.j.length>1;$('tir').textContent=u?`Lanza ${NOM[G.t]}`:'Lanzar dado';
+ $('jug').innerHTML=G.j.map((q,i)=>`<li class="${i===G.t?'t':''}"><i style="background:${COL[i]}"></i>${u?NOM[i]:'Tu jornada de observación'}<span style="color:var(--suave)">${q.h} ${q.h===1?'hito':'hitos'}</span><b>${q.f} ${q.f===1?'fotón':'fotones'}</b></li>`).join('');
+ $('cro').innerHTML=activos().map(e=>{const k=G.hechos[e.n]!=null;return`<button data-n="${e.n}" ${k?'':'disabled'}><small>${fTxt(e.n)}</small>${k?e[3]:'Por captar'}</button>`}).join('');tablero()}
+$('cro').onclick=e=>{const b=e.target.closest('button');if(b)ficha(EV.find(q=>q.n==b.dataset.n))};
+const espera=ms=>new Promise(r=>setTimeout(r,calma?0:ms));
+async function anda(j,a){const s=Math.sign(a-j.p);while(j.p!==a){j.p+=s;j.v=j.p;$('fec').textContent=fTxt(j.p);tablero();await espera(Math.max(16,55-Math.abs(a-j.p)*2))}}
+async function lanza(){if(mueve||!G)return;mueve=true;$('tir').disabled=true;const g=G,j=G.j[G.t];let n;for(let i=0;i<(calma?1:9);i++){n=1+Math.floor(Math.random()*6);cara(n);nota(300+i*40,0,.05);await espera(65)}
+ const pasos=n*(G.corta?5:3);let a=Math.min(365,j.p+pasos);const ev=activos().find(e=>G.hechos[e.n]==null&&e.n>j.p&&e.n<=a);if(ev)a=ev.n;
+ $('men').textContent=`Sacaste ${n}: hasta ${pasos} días.`+(ev?' ¡Hay una señal en la cúpula!':'');
+ const de=j.p;await anda(j,a);if(G!==g)return;const ef=EF.filter(e=>e.n>de&&e.n<=a&&!(G.ef||=[]).includes(e.n));
+ if(ef.length){ef.forEach(e=>G.ef.push(e.n));j.f+=ef.length;nota(780);$('men').textContent=ef.map(e=>`${e[2]} (${fTxt(e.n)}): ${e[3]} +1 fotón.`).join(' ')}
+ if(ev){await espera(ef.length?1600:350);if(G===g)reto(ev);return}
+ if(AS.has(a)){$('men').textContent='¡Asistencia gravitacional! Un planeta te presta impulso.';nota(660);nota(880,.12);await espera(800);let b=Math.min(365,a+9);const x=activos().find(e=>G.hechos[e.n]==null&&e.n>a&&e.n<=b);if(x)b=x.n;await anda(j,b);if(G!==g)return;if(x){await espera(300);reto(x);return}}
+ else if(TO.has(a)){$('men').textContent='Tormenta solar: el Observatorio pasa a modo seguro y retrocedes 6 días.';nota(200,0,.4);await espera(900);await anda(j,Math.max(1,a-6));if(G!==g)return}
+ turno()}
+function turno(){const j=G.j[G.t];if(j.p>=365&&!j.fin){j.fin=1;if(!G.j.some(q=>q!==j&&q.fin)&&G.j.length>1){j.f+=3;$('men').textContent=`¡${NOM[G.t]} llega primero al 31 de diciembre! +3 fotones.`}}
+ mueve=false;$('tir').disabled=false;if(G.j.every(q=>q.fin)){final();return}do G.t=(G.t+1)%G.j.length;while(G.j[G.t].fin);guarda();panel()}
+$('tir').onclick=lanza;
+
+// ---------- Fichas y retos ----------
+const dlg=$('dlg'),car=$('car');let libre=true;dlg.addEventListener('cancel',e=>{if(!libre)e.preventDefault()});
+const cab=e=>`<div class="fe">${fTxt(e.n)} de 2026</div><h2>${e[3]}</h2><p class="qu">${e[8]?'Protagonista':'Quién lo hizo'}: ${e[4]}</p><p>${e[5]}</p>`,fte=e=>`<p class="qu"><a href="${e[6]}" target="_blank" rel="noopener">Ver la fuente</a></p>`;
+function abre(){if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function ficha(e){libre=true;const q=e[7];car.innerHTML=cab(e)+(Array.isArray(q)?`<div class="res"><b>${q[0]}</b><br>${q[1][q[2]]}. ${q[3]}</div>`:`<div class="res">${G.hechos[e.n]}</div>`)+fte(e)+`<div class="op"><button class="oro" id="cie">Cerrar</button>${Array.isArray(q)?'':'<button id="otr">Jugar otra vez</button>'}</div>`;abre();$('cie').onclick=()=>dlg.close();if($('otr'))$('otr').onclick=()=>juega(e,()=>ficha(e))}
+function reto(e){libre=false;nota(520);nota(780,.12);const q=e[7];
+ if(!Array.isArray(q)){car.innerHTML=cab(e)+`<div class="res"><b>${MINI[q].t}</b><br>${MINI[q].i}</div><button class="oro" id="ya">Jugar: 3 fotones</button>`;abre();$('ya').onclick=()=>juega(e,(ok,m)=>{G.hechos[e.n]=m;cobra(e,ok?3:1,ok)});return}
+ car.innerHTML=cab(e)+`<h3 style="font-size:18px">${q[0]}</h3><div class="ops">${q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div id="sal" role="status"></div>`;abre();
+ car.querySelector('.ops').onclick=x=>{const b=x.target.closest('button');if(!b||b.disabled)return;const ok=b.dataset.i==q[2];car.querySelectorAll('.ops button').forEach((y,i)=>{y.disabled=true;if(i===q[2])y.className='si';else if(y===b)y.className='no'});G.hechos[e.n]=1;cobra(e,ok?2:0,ok,q[3])}}
+function juega(e,fin){libre=false;const m=MINI[e[7]];car.innerHTML=`<div class="fe">Desde el Observatorio</div><h2>${m.t}</h2><p>${m.i}</p><div id="zo"></div><div id="sal" role="status"></div>`;abre();let ya=false;
+ m.f($('zo'),(ok,t)=>{if(ya)return;ya=true;$('zo').querySelectorAll('button,input').forEach(b=>b.disabled=true);const rep=G.hechos[e.n]!=null;if(rep){$('sal').innerHTML=`<div class="res"><b>${ok?'¡Bien hecho!':'Esta vez no.'}</b> ${t}</div><button class="oro" id="sg" style="margin-top:12px">Volver a la ficha</button>`;$('sg').onclick=()=>fin();$('sg').focus()}else fin(ok,t)})}
+function cobra(e,f,ok,t){const j=G.j[G.t];j.f+=f;j.h++;guarda();if(ok){nota(660);nota(830,.1);nota(990,.2)}else nota(240,0,.3);
+ $('sal').innerHTML=`<div class="res"><b>${ok?'¡Señal captada!':f?'Señal captada a medias.':'Esa no era.'} ${f?`+${f} ${f>1?'fotones':'fotón'}.`:''}</b> ${t||G.hechos[e.n]}</div>${fte(e)}<button class="oro" id="sg">Seguir la jornada de observación</button>`;$('sg').onclick=()=>{dlg.close();libre=true;$('men').textContent=`${e[3]}: en la bitácora.`;turno()};$('sg').focus({preventScroll:true});$('sal').scrollIntoView({block:'nearest'})}
+
+// ---------- Fin de año ----------
+async function final(){const g=G;$('fin').hidden=false;document.body.style.overflow='hidden';$('fre').innerHTML='';$('cta').style.fontSize='';const v=$('fue');let ch=[],t=0,u=0,on=false;
+ const cu=m=>{if($('fin').hidden)return;const d=Math.min(.05,(m-u)/1000||0);u=m;t+=d;escena(v,t);const c=v.getContext('2d'),W=v.clientWidth,H=v.clientHeight;
+  if(on&&Math.random()<d*2.2){const x=azar(.1,.95)*W,y=azar(.1,.5)*H,f=TON[Math.floor(azar(0,12))];for(let i=0;i<70;i++){const a=azar(0,6.28),r=azar(.3,1)*Math.min(W,700)*.26;ch.push([x,y,Math.cos(a)*r,Math.sin(a)*r,1,f])}}
+  ch=ch.filter(p=>p[4]>0);ch.forEach(p=>{p[0]+=p[2]*d;p[1]+=p[3]*d;p[3]+=60*d;p[2]*=.985;p[3]*=.985;p[4]-=d*.55;c.globalAlpha=Math.max(0,p[4]);circ(c,p[0],p[1],2.4,p[5])});c.globalAlpha=1;if(!calma)requestAnimationFrame(cu)};requestAnimationFrame(cu);
+ if(!calma)for(let i=10;i;i--){$('cta').textContent=i;nota(i>3?440:660,0,.12);await espera(650)}
+ on=true;[523,659,784,1047].forEach((f,i)=>nota(f,i*.14,.5));$('cta').style.fontSize='clamp(36px,8vw,84px)';$('cta').textContent='¡Feliz 2027!';
+ const r=g.j.map((q,i)=>[q,i]).sort((a,b)=>b[0].f-a[0].f),mx=activos().reduce((s,e)=>s+(Array.isArray(e[7])?2:3),0)+EF.length,k=r[0][0].f/mx,to=activos().length;
+ const emp=r.length>1&&r[0][0].f===r[1][0].f,ti=g.j.length>1?(emp?'¡Empate en la cúpula!':`Gana ${NOM[r[0][1]]}`):k>.85?'Dirección honoraria del Observatorio':k>.6?'Investigación de planta':k>.35?'Astronomía en formación':'Visitante con futuro';
+ $('fre').innerHTML=`<div style="display:grid;gap:14px;max-width:560px;background:#101a1cd9;padding:20px;border-radius:16px"><h2>${ti}</h2><p>${r.map(([q,i])=>`${g.j.length>1?NOM[i]+': ':''}${q.f} ${q.f===1?'fotón':'fotones'}${g.j.length>1?'':` de ${mx} posibles`} y ${q.h} ${q.h===1?'hito':'hitos'}`).join('. ')}. La bitácora de 2026 queda completa con ${to} hitos.</p><p>Gracias por tu jornada de observación en el Observatorio Astronómico Nacional. ¿Qué descubriremos en 2027?</p><div class="op"><button class="oro" id="vb">Ver la bitácora</button><button id="on">Otra partida</button><button id="cp">Copiar resultado</button></div></div>`;
+ const cierra=()=>{$('fin').hidden=true;document.body.style.overflow=''};G.acab=1;guarda();panel();$('tir').disabled=true;
+ $('vb').onclick=()=>{cierra();$('men').textContent='Año completo. ¡Feliz 2027!';$('alb').scrollIntoView()};$('on').onclick=()=>{cierra();portada()};
+ $('cp').onclick=async()=>{const m=`Completé mi jornada de observación en el Observatorio Astronómico Nacional: ${r[0][0].f} fotones y ${to} hitos de 2026. ¡Feliz 2027! ${location.href.split('#')[0]}`;try{await navigator.clipboard.writeText(m);$('cp').textContent='Copiado'}catch{$('cp').textContent='No se pudo copiar'}}}
+
+// ---------- Portada ----------
+function portada(){G=null;guarda();mueve=false;$('ini').hidden=false;$('jue').hidden=$('alb').hidden=true;$('con').hidden=true;scrollTo(0,0);ciclo()}
+function entra(){$('ini').hidden=true;$('jue').hidden=$('alb').hidden=false;$('tir').disabled=!!G.acab;mueve=false;$('men').textContent=G.acab?'Año completo. Reinicia para jugar de nuevo.':'Es 1 de enero y la cúpula está abierta. Lanza el dado.';if(!G.acab&&G.j[0].p>1)$('men').textContent='Retomas la jornada de observación donde la dejaste.';panel();scrollTo(0,0)}
+$('oj').insertAdjacentHTML('beforeend',[1,2,3,4].map(n=>`<button data-j="${n}" aria-pressed="${n===1}">${n}</button>`).join(''));
+$('oj').onclick=e=>{const b=e.target.closest('button');if(b){nj=+b.dataset.j;$('oj').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('om').onclick=e=>{const b=e.target.closest('button');if(b){corta=+b.dataset.c;$('om').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('emp').onclick=()=>{G={corta,t:0,hechos:{},ef:[],j:Array.from({length:nj},()=>({p:1,f:0,h:0}))};guarda();entra()};
+$('rei').onclick=()=>{const b=$('rei');if(b.dataset.s||G.acab){delete b.dataset.s;b.textContent='Reiniciar';portada()}else{b.dataset.s=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete b.dataset.s;b.textContent='Reiniciar'},3000)}};
+$('son').onclick=()=>{son=!son;if(son){au??=new(window.AudioContext||webkitAudioContext)();au.resume();nota(784)}$('son').setAttribute('aria-pressed',son)};
+let vieja=null;try{vieja=JSON.parse(localStorage.getItem('oan2026'))}catch{}
+if(vieja?.j?.length&&vieja.hechos){// un hito a medias se vuelve a jugar: la ficha retrocede un día
+ vieja.j.forEach(j=>{delete j.v;const e=EV.find(e=>e.n===j.p&&(!vieja.corta||e[2])&&vieja.hechos[e.n]==null);if(e)j.p--;if(j.p>=365&&!j.fin)j.p=364});
+ while(vieja.j[vieja.t]?.fin&&!vieja.j.every(q=>q.fin))vieja.t=(vieja.t+1)%vieja.j.length;$('con').hidden=false;$('con').onclick=()=>{G=vieja;entra()}}
+const reloj=()=>{const f=new Date(2027,0,1)-Date.now(),s=Math.floor(f/1000);$('cr').textContent=f>0?`Faltan ${Math.floor(s/86400)} días, ${Math.floor(s/3600)%24} h, ${Math.floor(s/60)%60} min y ${s%60} s para 2027.`:'2026 ya terminó. ¡Revívelo!'};reloj();setInterval(()=>{if(!$('ini').hidden)reloj()},1000);
+let andando=false;function ciclo(){if(andando)return;andando=true;let l=0;const f=m=>{if($('ini').hidden){andando=false;return}if(m-l>50||!l){l=m;escena($('esc'),m/1000)}if(calma){andando=false;return}requestAnimationFrame(f)};requestAnimationFrame(f)}
+addEventListener('resize',()=>{if(!$('ini').hidden)escena($('esc'))});cara(6);ciclo();document.fonts?.ready.then(()=>{if(G)tablero()});
+}</script></body></html>
