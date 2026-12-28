@@ -99,7 +99,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 .nota .b{background:none;color:var(--tinta);box-shadow:inset 0 0 0 3px var(--tinta)}
 </style>
 <section id="menu" class="capa"><h1 class="oculto">Ari y Max entre las estrellas</h1><p id="toca">Reuniendo polvo de estrellas…</p>
- <div id="mBot" class="no"><button id="jugar" disabled>Cargando…</button><div><button id="mHis" class="sec">La historia</button><button id="mInf" class="sec">Cómo se juega</button><button id="aCred" class="sec">Créditos</button></div></div></section>
+ <div id="mBot" class="no"><button id="jugar" disabled>Cargando…</button><div><button id="mHis" class="sec">La historia</button><button id="mInf" class="sec">Cómo se juega</button><button id="aCred" class="sec">Créditos</button><button class="sec" data-comp>Compartir</button></div></div></section>
 <section id="aviso" class="capa velo" hidden><div class="nota"><h2 id="avT"></h2><p id="avP"></p><button id="avB"></button><br><button id="avM" class="b">Ir al mapa</button></div></section>
 
 <style>
@@ -119,7 +119,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
  <h2 id="fiT"></h2><p id="resumen"></p>
  <div id="preg"><b>Pregunta de Max</b><h3 id="prQ"></h3><div id="prO"></div><p id="prE" aria-live="polite"></p></div>
  <h3 id="alT"></h3><ul id="album"></ul>
- <div class="fila"><button id="alMapa">Seguir el viaje</button><button id="otra" class="b2">Jugar otra vez</button></div>
+ <div class="fila"><button id="alMapa">Seguir el viaje</button><button id="otra" class="b2">Jugar otra vez</button><button class="b2" data-comp>Recomendar el juego</button></div>
  <small id="fiN"></small>
 </div></section>
 
@@ -174,6 +174,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 #chH{position:absolute;left:50%;top:3vh;height:min(47vh,400px);transform:translateX(-50%)}#chH svg,#chH img{animation:flota 3s infinite alternate ease-in-out}#chH img{height:100%;display:block}#chH:not(.nube) svg{max-width:94vw}#chH.habla svg{animation-duration:.7s}
 #chH.nube{left:auto;right:0;top:-36vh;height:122vh;transform:none}#chH.nube svg{animation:none;transition:filter .1s}
 #chH.busto,#charla.solo #chH.busto{top:auto;bottom:calc(5vh + 118px);height:min(76vh,660px);width:auto}#chH.busto svg{animation:respira 2.8s infinite alternate ease-in-out;transform-origin:50% 100%}#charla.solo .yo,#charla.cine .yo{opacity:0}#charla.solo #chH{height:min(56vh,480px);top:6vh}#charla.cine #chH{display:none}
+#chH.marco svg{box-sizing:border-box;border:7px solid var(--crema);border-radius:36px;box-shadow:0 14px 36px #0009;background:#9fb1b8;animation-duration:4.5s!important}@media(max-aspect-ratio:1/1){#charla:not(.solo) #chH.marco{height:min(27vh,60vw)}}
 #chTi{position:absolute;inset:0}#charla.solo #chTi,#charla.lluvia #chTi,#charla.cine #chTi{display:none}
 #chE,#chK{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}#charla.cine #chE,#charla.cine #chK{visibility:visible}
 #charla.solo{background-image:none!important;background-color:#5b3558}#charla.lluvia{background-image:none!important;background-color:#26304f}
@@ -202,6 +203,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 .nodo:not(:disabled) img{transition:transform .25s}.nodo.cerrado img{filter:grayscale(.8) brightness(.5);border-color:#7f88a8}.nodo.cerrado{color:#c3cbe3}
 #bFin{position:absolute;right:14px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;font-size:18px;padding:6px 20px 4px 10px;min-height:60px;background:#0b1430d9;box-shadow:inset 0 0 0 3px var(--sol)}#bFin img{height:52px}
 .nodo:hover img{transform:scale(1.1) rotate(-4deg)}
+#comp{z-index:9}#comp .nota{max-width:460px}#coL{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}#coL a,#coL button{display:grid;place-items:center;min-height:54px;padding:6px 10px 2px;margin:0;border-radius:99px;box-shadow:none;color:#fff;font:800 19px/1.1 Grandstander,cursive;text-decoration:none}#coL a:focus-visible{outline:4px solid var(--sol);outline-offset:2px}#coO{min-height:1.4em;margin:8px 0}.fila.cen{justify-content:center}
 #cred{z-index:7;background:#121b3a center/cover;text-align:center}#cred .cont{max-width:640px}#cred h2{font-size:40px;line-height:1.05;margin:0 0 18px}#cred p{font-size:20px;margin:0 0 18px}#cred p b{display:block;font:800 25px/1.2 Grandstander,cursive;color:var(--sol)}#cred .par{display:flex;justify-content:center;gap:24px;margin-bottom:18px}#cred .par img{height:150px}
 #fin.pyros{background:#e79a72;color:#3a1a24}#fin.helena{background:#cfe3e4;color:#17303a}#fin.lumex{background:#fff;color:#1c2747}#fin.voidan{background:#2a2148;color:#f4ecff}
 </style>
@@ -216,10 +218,13 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
  <div id="in_quien" hidden><ul id="inQ"></ul><div class="fila"><button id="inH">Ver la historia desde el comienzo</button><button id="inF" class="b2">Ver el final otra vez</button></div></div>
  <div id="in_opc" hidden><label for="oMus">Música</label><input type="range" id="oMus" min="0" max="100"><label for="oFx">Efectos y voces</label><input type="range" id="oFx" min="0" max="100"><label for="oTx">Velocidad del texto</label><select id="oTx"><option value="1">Normal</option><option value="2">Rápida</option><option value="99">Todo de una vez</option></select><button id="oBo" class="b2">Borrar mi avance</button><p id="oBt" aria-live="polite"></p></div>
 </div></section>
+<section id="comp" class="capa velo" hidden role="dialog" aria-modal="true" aria-labelledby="coT"><div class="nota"><h2 id="coT">¡Invita a alguien al viaje!</h2><p>Comparte el juego con quien quiera descubrir el universo.</p>
+ <div id="coL"><a id="coW" style="background:#1c7d45">WhatsApp</a><a id="coF" style="background:#2b5fb8">Facebook</a><a id="coE" style="background:#1d2140">X</a><a id="coG" style="background:#1f7aa8">Telegram</a><a id="coM" style="background:#7a4a9c">Correo</a><button id="coC">Copiar enlace</button></div>
+ <button id="coS" class="b" hidden>Más opciones</button><p id="coO" aria-live="polite"></p><button id="coX">Cerrar</button></div></section>
 <section id="cred" class="capa" hidden><div class="cont"><div class="par"><img id="deA" alt="Ari"><img id="deM" alt="Max"></div><h2>Créditos</h2>
- <p>Basado en el libro<b>Ari y Max entre las estrellas</b></p><p>de<b>Eva Méndez Robayo y Santiago Vargas Domínguez</b></p><p>Ilustraciones de<b>Jan C. Fuentes</b></p><button id="crX">Volver</button></div></section>
+ <p>Basado en el libro<b>Ari y Max entre las estrellas</b></p><p>de<b>Eva Méndez Robayo y Santiago Vargas Domínguez</b></p><p>Ilustraciones de<b>Jan C. Fuentes</b></p><div class="fila cen"><button id="crX">Volver</button><button class="b2" data-comp>Recomendar el juego</button></div></div></section>
 
-<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280706"></script><script src="ariymax/figuras.js?v=202612280706"></script><script src="ariymax/sonido.js?v=202612280706"></script><script src="ariymax/capitulos.js?v=202612280706"></script><script src="ariymax/capitulos2.js?v=202612280706"></script><script src="ariymax/capitulos3.js?v=202612280706"></script>
+<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280717"></script><script src="ariymax/figuras.js?v=202612280717"></script><script src="ariymax/sonido.js?v=202612280717"></script><script src="ariymax/capitulos.js?v=202612280717"></script><script src="ariymax/capitulos2.js?v=202612280717"></script><script src="ariymax/capitulos3.js?v=202612280717"></script>
 <script type="module">
 const $=i=>document.getElementById(i), ART=window.ART;
 $('deA').src=ART.ariatras;$('deM').src=ART.maxatras;$('fiR').src=ART.roble;$('fiA').src=ART.arifly;$('fiM').src=ART.maxfly;$('loma').style.backgroundImage=`url("${ART.jardin}")`;const figM=figura('maxcara'),figA=figura('aricara');$('chM').append(figM);$('chA').append(figA);$('cred').style.backgroundImage=$('mapa').style.backgroundImage=$('charla').style.backgroundImage=`url("${ART.fondo}")`;
@@ -456,7 +461,7 @@ function final(){modo='menu';const tot=Object.values(G.cuenta).reduce((a,b)=>a+b
 
 /* ---------- Progreso, bitácora, mapa y conversaciones ---------- */
 function guarda(){try{localStorage.setItem('ari-max-v1',JSON.stringify(mem))}catch(e){}}
-function ocultar(){calla();for(const i of['menu','mapa','fin','aviso','charla','bita','cred','info','hud'])$(i).hidden=true;$('voz').classList.add('no');$('rotulo').classList.add('no');cVoz=[];tVoz=0;tRot=0}
+function ocultar(){calla();for(const i of['menu','mapa','fin','aviso','comp','charla','bita','cred','info','hud'])$(i).hidden=true;$('voz').classList.add('no');$('rotulo').classList.add('no');cVoz=[];tVoz=0;tRot=0}
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 let tNo,colaN=[];function apunta(k){if(mem.bit.includes(k))return;mem.bit.push(k);guarda();colaN.push(BITACORA[k].t);if(!tNo)sigNota()}
 function sigNota(){const t=colaN.shift();if(!t){tNo=0;return}$('noT').textContent=t;$('nota').style.top=innerWidth<=640?Math.max(120,$('meta').getBoundingClientRect().bottom+8)+'px':'';$('nota').classList.remove('no');nota(880,.3,'sine',.05,1320);tNo=setTimeout(()=>{$('nota').classList.add('no');tNo=setTimeout(sigNota,450)},3200)}
@@ -502,7 +507,7 @@ function escena(e){const E=$('chE');for(const p of E.querySelectorAll('.punto'))
 function charla(id,f){callaNota();const c=CHARLAS[id];chL=c;chI=-1;chF=f;chClave='';activa?.sale?.();ocultar();$('charla').hidden=false;esc={};escV=null;if(c.m)tema(c.m);chL={...c,l:c.l.map(o=>o.op?{op:o.op,us:new Set}:o)};sigueCharla()}
 let espera=false;
 function sigueCharla(fuerza){if(!chL||(espera&&!fuerza))return;espera=false;$('chO').replaceChildren();$('chB').hidden=false;if(H&&chCompleto){calla();chCompleto();return}const x=chL.l[++chI];if(!x)return finCharla();if(x.op)return pregunta(x);if(x.exp)return explora(x);const[q,t,im,e,m,fx]=x;if(m)tema(m);const C=$('charla'),cine=Array.isArray(e),h=cine||im==' '?null:im||chL.h;
- C.className='capa'+(cine?' cine':e?' '+e:'');if(cine)escena(e);else escV=null;const N=$('chH');if(!h){N.replaceChildren();chFig=null;chClave=''}else if(chClave!=h){chClave=h;if(FIG[h]||h=='cindara'){chFig=figura(h);N.replaceChildren(chFig)}else{chFig=null;const i=new Image;i.src=ART[h];i.alt='';N.replaceChildren(i)}N.className=h=='cindara'?'nube':h=='tita'||h=='helena'?'busto':''}
+ C.className='capa'+(cine?' cine':e?' '+e:'');if(cine)escena(e);else escV=null;const N=$('chH');if(!h){N.replaceChildren();chFig=null;chClave=''}else if(chClave!=h){chClave=h;if(FIG[h]||h=='cindara'){chFig=figura(h);N.replaceChildren(chFig)}else{chFig=null;const i=new Image;i.src=ART[h];i.alt='';N.replaceChildren(i)}N.className=h=='cindara'?'nube':h=='tita'?'marco':h=='helena'?'busto':''}
  const f=cine&&esc.b[q]||(q=='Max'?figM:q=='Ari'?figA:VOZ[q]&&chClave==VOZ[q].f?chFig:null);N.classList.toggle('habla',!!f&&f==chFig);$('globo').classList.toggle('narra',!q);$('chQ').textContent=q;$('chM').classList.toggle('habla',q=='Max');$('chA').classList.toggle('habla',q=='Ari');$('chB').textContent=chI==chL.l.length-1?'¡Vamos!':'Sigue';if(fx=='susto')susto();if(fx=='despegue')despegue();
  const T_=$('chT'),A=document.createElement('span'),B=document.createElement('span');B.style.opacity=0;A.textContent='';B.textContent=t;T_.replaceChildren(A,B);chCompleto=()=>{A.textContent=t;B.textContent='';chCompleto=null};habla(q,t,f,i=>{A.textContent=t.slice(0,i);B.textContent=t.slice(i);if(i>=t.length)chCompleto=null})}
 function pregunta(x){if(x.us.size>=x.op.length)return sigueCharla(1);espera=true;const C=$('charla');C.className='capa pregunta';escV=null;$('globo').classList.add('narra');$('chQ').textContent='';$('chT').textContent=x.us.size?'¿Quieres preguntar algo más?':'¿Qué quieres preguntar?';$('chM').classList.remove('habla');$('chA').classList.add('habla');$('chB').textContent='Sigamos';$('chB').hidden=!x.us.size;
@@ -541,6 +546,15 @@ function epilogo(){charla('epilogo',()=>charla('antesadios',()=>{viaja('adios',0
 function creditos(f){if(f){ocultar();tema('final')}$('cred').hidden=false;$('cred').scrollTop=0;$('crX').textContent=f?'Volver al mapa':'Volver';$('crX').onclick=()=>{$('cred').hidden=true;if(f)mapa()};$('crX').focus()}$('aCred').onclick=()=>creditos();$('otra').onclick=()=>arranca(rep);
 $('jugar').onclick=()=>{arrancaAudio();if(mem.ini)mapa();else historia()};
 for(let k=0;k<30;k++){const b=el('i',null,'brillo');b.style.cssText=`left:${rnd(1,99)}%;top:${rnd(1,80)}%;animation-delay:-${rnd(0,5)}s;animation-duration:${rnd(1,3.4)}s`;$('chTi').append(b)}
+/* ---------- Recomendar el juego ---------- */
+const ENLACE='https://astronomiaoan.co/santiagovargas/ariymax.html',INVITA='¡Viaja por el universo con Ari y Max! Un juego gratis para descubrir estrellas, cometas y agujeros negros.';
+{const u=encodeURIComponent(ENLACE),t=encodeURIComponent(INVITA),L={coW:`https://wa.me/?text=${t}%20${u}`,coF:`https://www.facebook.com/sharer/sharer.php?u=${u}`,coE:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,coG:`https://t.me/share/url?url=${u}&text=${t}`,coM:`mailto:?subject=${encodeURIComponent('Ari y Max entre las estrellas')}&body=${t}%0A%0A${u}`};
+ for(const k in L){const a=$(k);a.href=L[k];if(k!='coM'){a.target='_blank';a.rel='noopener noreferrer'}}
+ let vuelta=null;const cierra=()=>{$('comp').hidden=true;vuelta?.focus?.()};
+ for(const b of document.querySelectorAll('[data-comp]'))b.onclick=()=>{vuelta=b;$('coO').textContent='';$('coS').hidden=!navigator.share;$('comp').hidden=false;$('coW').focus({preventScroll:true})};
+ $('coX').onclick=cierra;$('comp').onclick=e=>{if(e.target==$('comp'))cierra()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('comp').hidden)cierra()});
+ $('coS').onclick=()=>navigator.share({title:'Ari y Max entre las estrellas',text:INVITA,url:ENLACE}).catch(()=>{});
+ $('coC').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ENLACE);ok=true}catch(e){const i=el('textarea');i.value=ENLACE;i.style.cssText='position:fixed;opacity:0';$('comp').append(i);i.select();try{ok=document.execCommand('copy')}catch(_){}i.remove()}$('coO').textContent=ok?'¡Enlace copiado! Pégalo donde quieras.':ENLACE;if(ok)nota(988,.3,'sine',.06,1480)}}
 const historia=()=>charla('inicio',()=>{mem.ini=1;guarda();viaja('despegue',0,mapa)});
 $('bFin').onclick=$('inF').onclick=()=>{arrancaAudio();epilogo()};
 $('mHis').onclick=$('inH').onclick=()=>{arrancaAudio();historia()};
@@ -597,4 +611,21 @@ function bucle(a){const dt=Math.min(.05,(a-ult)/1000);ult=a;if(!window.PRUEBA)pa
 window.juego={historia,info,fugaz,tocaInicio,viaja,epilogo,get H(){return H},cuadro,paso1,mapa,entrar,arranca,mem,get activa(){return activa},R,get G(){return G},get modo(){return modo},K,saltar,cosas,rayos};
 requestAnimationFrame(bucle);inicio();
 </script>
+<!-- Default Statcounter code for Ari y Max
+https://astronomiaoan.co/santiagovargas/ariymax.html -->
+<script type="text/javascript">
+var sc_project=13384075; 
+var sc_invisible=1; 
+var sc_security="24c765a3"; 
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics
+Made Easy - Statcounter" href="https://statcounter.com/"
+target="_blank"><img class="statcounter"
+src="https://c.statcounter.com/13384075/0/24c765a3/1/"
+alt="Web Analytics Made Easy - Statcounter"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
 </body></html>
