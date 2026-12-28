@@ -5,12 +5,13 @@
 <meta property="og:title" content="Ari y Max entre las estrellas"><meta property="og:description" content="Un juego para descubrir de qué estamos hechos.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://astronomiaoan.co/santiagovargas/ariymax.html"><meta property="og:image" content="https://astronomiaoan.co/santiagovargas/ariymax/portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="ariymax/icono.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--noche:#14213f;--coral:#c8443b;--sol:#f3bd45;--crema:#fdf4e3;--tinta:#1c2747}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--noche);color:var(--crema);font:700 16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--noche);color:var(--crema);font:700 16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+*,*::before,*::after{touch-action:inherit}.capa{touch-action:pan-y;overscroll-behavior:contain}#menu,#mapa,#charla{touch-action:none}input[type=range]{touch-action:pan-x}
 h1,h2,button,.t{font-family:Grandstander,"Comic Sans MS",cursive}
 [hidden]{display:none!important}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -150,8 +151,12 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 @keyframes flota{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(5px) rotate(4deg)}}
 .brillo{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;opacity:.8}
 .capa{animation:entra .45s}@keyframes entra{from{opacity:0}}
-@media(max-aspect-ratio:1/1){.nodo{width:132px;font-size:18px}.nodo img{width:88px;height:88px}.nodo:disabled img{width:62px;height:62px}#loma{height:24vh;bottom:-9vh;background-size:auto 100%;background-position:bottom left}#mapa header{left:12px;right:12px;gap:8px}#mapa h2{font-size:20px}#mapa .fila{flex:none}.ico{width:42px;min-height:44px}#ficha{transform:scale(.72);transform-origin:20% 100%}#bBit{font-size:15px;padding:14px 13px 10px}}
+@media(max-aspect-ratio:1/1){.nodo{width:132px;font-size:18px}.nodo img{width:88px;height:88px}.nodo:disabled img{width:62px;height:62px}#loma{height:24vh;bottom:-9vh;background-size:auto 100%;background-position:bottom left}#mapa header{left:12px;right:12px;gap:8px}#mapa h2{font-size:20px}#mapa .fila{flex:none}.ico{width:42px;min-height:44px}#ficha{transform:scale(.72);transform-origin:20% 100%;margin:-78px 0 0 22px}#bBit{font-size:15px;padding:14px 13px 10px}}
 @media(max-height:460px) and (min-aspect-ratio:1/1){.nodo img{width:70px;height:70px}.nodo:disabled img{width:54px;height:54px}.nodo{font-size:16px}.nodo small{display:none}#cielo{top:52px}}
+@media(max-aspect-ratio:1/1) and (max-width:640px){.nodo{width:47vw;font-size:17px;line-height:1.05}.nodo img{width:min(88px,10.6vh);height:min(88px,10.6vh);border-width:4px;margin-bottom:4px}.nodo:disabled img{width:min(62px,8.6vh);height:min(62px,8.6vh)}.nodo small{font-size:13px;margin-top:0}}
+@media(max-aspect-ratio:1/1) and (max-width:640px){#hud.conlab~#nota{top:12px!important;right:122px;left:12px}.conlab #rotulo{display:none}}
+@media(max-aspect-ratio:1/1) and (max-height:600px){.nodo small{display:none}}
+@media(max-height:460px) and (min-aspect-ratio:1/1){#rotulo,.otro #rotulo{top:44%;font-size:30px}#rotulo small{font-size:16px}.conlab #rotulo{display:none}#meta{padding:7px 14px}#hud.conlab #voz{bottom:auto!important;top:8px;left:12px;right:128px;width:auto;transform:none;z-index:3}#hud.conlab~#nota{top:auto!important;bottom:22px;left:22px;right:auto;max-width:138px;padding:8px 12px;font-size:12px;text-align:left}#hud.conlab~#nota b{font-size:14px}}
 
 #bita{background:#fdf1da;color:var(--tinta);display:block;padding:0;z-index:6}
 #bita .cont{width:min(1080px,100%);margin:0 auto;padding:22px 20px 48px}
@@ -183,7 +188,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 #info{background:#fdf1da;color:var(--tinta);display:block;padding:0;z-index:7}#info .cont{width:min(980px,100%);margin:0 auto;padding:22px 20px 48px}#info header{display:flex;gap:16px;align-items:center;justify-content:space-between}#info h2{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.02}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}.tabs button{font-size:17px;padding:15px 20px 11px;min-height:46px;background:#ecdcbb;color:var(--tinta);box-shadow:none}.tabs button[aria-selected=true]{background:var(--coral);color:#fff}
 #info p{margin:0 0 16px;max-width:66ch}#info ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:18px}#inJ{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}#inJ li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}#inJ img{width:64px;height:64px;border-radius:50%}#info li b{display:block;font:800 20px/1.15 Grandstander,cursive;margin-bottom:3px}
-#inQ{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}#inQ svg{height:210px;display:block;margin:0 auto 10px;cursor:pointer}
+#inQ{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}#inQ svg{height:210px;max-width:100%;display:block;margin:0 auto 10px;cursor:pointer;background:#cfe3ea;border-radius:26px;overflow:hidden}#inQ li{text-align:center}
 #in_opc{display:grid;gap:8px;max-width:440px}#in_opc[hidden]{display:none}#in_opc label{font:800 20px/1.1 Grandstander,cursive;margin-top:12px}#in_opc input{accent-color:var(--coral);height:32px;width:100%}#in_opc select{font:700 17px Nunito,sans-serif;padding:12px;border-radius:14px;border:3px solid #c9b79c;background:#fff;color:var(--tinta)}#oBo{margin-top:22px}
 #chO{display:grid;gap:9px;margin-top:10px}#chO:empty{display:none}#globo #chO button{align-self:stretch;margin:0;text-align:left;font:700 18px/1.25 Nunito,sans-serif;background:#fff;color:var(--tinta);border-radius:16px;padding:12px 16px;box-shadow:inset 0 0 0 3px #e0b34a}#globo #chO button:hover{background:#ffe9a8}
 @media(min-aspect-ratio:1/1){#charla.pregunta #globo{width:min(620px,48vw)}}#charla.explora{cursor:grab}#charla.explora #globo{top:14px;bottom:auto;min-height:0;padding:14px 20px 12px;font-size:18px;width:min(560px,calc(100vw - 150px));left:16px;transform:none}#charla.explora #globo button{padding:11px 20px 7px;margin-top:8px}
@@ -214,7 +219,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 <section id="cred" class="capa" hidden><div class="cont"><div class="par"><img id="deA" alt="Ari"><img id="deM" alt="Max"></div><h2>Créditos</h2>
  <p>Basado en el libro<b>Ari y Max entre las estrellas</b></p><p>de<b>Eva Méndez Robayo y Santiago Vargas Domínguez</b></p><p>Ilustraciones de<b>Jan C. Fuentes</b></p><button id="crX">Volver</button></div></section>
 
-<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280459"></script><script src="ariymax/figuras.js?v=202612280459"></script><script src="ariymax/sonido.js?v=202612280459"></script><script src="ariymax/capitulos.js?v=202612280459"></script><script src="ariymax/capitulos2.js?v=202612280459"></script><script src="ariymax/capitulos3.js?v=202612280459"></script>
+<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280706"></script><script src="ariymax/figuras.js?v=202612280706"></script><script src="ariymax/sonido.js?v=202612280706"></script><script src="ariymax/capitulos.js?v=202612280706"></script><script src="ariymax/capitulos2.js?v=202612280706"></script><script src="ariymax/capitulos3.js?v=202612280706"></script>
 <script type="module">
 const $=i=>document.getElementById(i), ART=window.ART;
 $('deA').src=ART.ariatras;$('deM').src=ART.maxatras;$('fiR').src=ART.roble;$('fiA').src=ART.arifly;$('fiM').src=ART.maxfly;$('loma').style.backgroundImage=`url("${ART.jardin}")`;const figM=figura('maxcara'),figA=figura('aricara');$('chM').append(figM);$('chA').append(figA);$('cred').style.backgroundImage=$('mapa').style.backgroundImage=$('charla').style.backgroundImage=`url("${ART.fondo}")`;
@@ -349,6 +354,10 @@ function medir(){W=innerWidth;HH=innerHeight;R.setPixelRatio(Math.min(devicePixe
  if(vert){cam.fov=58;cam.position.set(-15,3,15);cam.lookAt(3,-.6,0);LY=6;LX0=-2;LX1=2.5}else{cam.fov=45;cam.position.set(-5,2,17);cam.lookAt(3.2,.2,0);LY=4.7;LX0=-5.5;LX1=5}
  cam.updateProjectionMatrix();cam.updateMatrixWorld();yaw=Math.atan2(3-cam.position.x,cam.position.z);const d=600,h=2*d*Math.tan(cam.fov*Math.PI/360)*1.06;fondo.position.z=-d;fondo.scale.set(h*Math.max(a,.65),h,1);tFondo.repeat.set(vert?.32:1,vert?1.05:.9);camBase.copy(cam.position)}
 const camBase=V(); medir(); addEventListener('resize',medir);
+/* Sin zoom accidental en el teléfono: ni con dos dedos ni con doble toque (iPhone ignora el límite de la etiqueta viewport) */
+for(const n of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+{const m=document.querySelector('meta[name=viewport]'),c=m.content,v=window.visualViewport;let e=0;const vuelve=()=>{clearTimeout(e);e=setTimeout(()=>{if(v.scale>1.02){m.content='width=device-width,initial-scale=1';requestAnimationFrame(()=>{m.content=c;scrollTo(0,0);dispatchEvent(new Event('resize'))})}},250)};v?.addEventListener('resize',vuelve);addEventListener('orientationchange',()=>setTimeout(()=>{scrollTo(0,0);dispatchEvent(new Event('resize'));vuelve()},350))}
 const enPantalla=(x,y,d)=>V(x,y,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(d).add(cam.position);
 const plano=new T.Plane(V(0,0,1),0),lanza=new T.Raycaster;
 
