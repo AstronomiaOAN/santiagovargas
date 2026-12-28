@@ -3,7 +3,7 @@
 <title>Ari y Max entre las estrellas</title>
 <meta name="description" content="Viaja con Ari y Max por el universo: un juego para descubrir estrellas, cometas, planetas y agujeros negros.">
 <meta property="og:title" content="Ari y Max entre las estrellas"><meta property="og:description" content="Un juego para descubrir de qué estamos hechos.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://astronomiaoan.co/santiagovargas/ariymax.html"><meta property="og:image" content="https://astronomiaoan.co/santiagovargas/ariymax/portada.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://astronomiaoan.co/santiagovargas/ariymax"><link rel="canonical" href="https://astronomiaoan.co/santiagovargas/ariymax"><script>if(location.hostname=='astronomiaoan.co'&&location.pathname.endsWith('/ariymax.html'))history.replaceState(null,'',location.pathname.slice(0,-5)+location.search+location.hash)</script><meta property="og:image" content="https://astronomiaoan.co/santiagovargas/ariymax/portada.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="ariymax/icono.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
@@ -241,7 +241,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 <section id="cred" class="capa" hidden><div class="cont"><div class="par"><img id="deA" alt="Ari"><img id="deM" alt="Max"></div><h2>Créditos</h2>
  <p>Basado en el libro<b>Ari y Max entre las estrellas</b></p><p>de<b>Eva Méndez Robayo y Santiago Vargas Domínguez</b></p><p>Ilustraciones de<b>Jan C. Fuentes</b></p><div class="fila cen"><button id="crX">Volver</button><button class="b2" data-comp>Recomendar el juego</button></div></div></section>
 
-<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280823"></script><script src="ariymax/figuras.js?v=202612280823"></script><script src="ariymax/sonido.js?v=202612280823"></script><script src="ariymax/capitulos.js?v=202612280823"></script><script src="ariymax/capitulos2.js?v=202612280823"></script><script src="ariymax/capitulos3.js?v=202612280823"></script>
+<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280901"></script><script src="ariymax/figuras.js?v=202612280901"></script><script src="ariymax/sonido.js?v=202612280901"></script><script src="ariymax/capitulos.js?v=202612280901"></script><script src="ariymax/capitulos2.js?v=202612280901"></script><script src="ariymax/capitulos3.js?v=202612280901"></script>
 <script type="module">
 const $=i=>document.getElementById(i), ART=window.ART;
 $('deA').src=ART.ariatras;$('deM').src=ART.maxatras;$('fiR').src=ART.roble;$('fiA').src=ART.arifly;$('fiM').src=ART.maxfly;$('loma').style.backgroundImage=`url("${ART.jardin}")`;const figM=figura('maxcara'),figA=figura('aricara');$('chM').append(figM);$('chA').append(figA);$('carnet').style.backgroundImage=$('cred').style.backgroundImage=$('mapa').style.backgroundImage=$('charla').style.backgroundImage=`url("${ART.fondo}")`;
@@ -573,7 +573,7 @@ function creditos(f){if(f){ocultar();tema('final')}$('cred').hidden=false;$('cre
 $('jugar').onclick=()=>{arrancaAudio();const va=()=>mem.ini?mapa():historia();mem.nom?va():pideNombre(va)};
 for(let k=0;k<30;k++){const b=el('i',null,'brillo');b.style.cssText=`left:${rnd(1,99)}%;top:${rnd(1,80)}%;animation-delay:-${rnd(0,5)}s;animation-duration:${rnd(1,3.4)}s`;$('chTi').append(b)}
 /* ---------- Recomendar el juego ---------- */
-const ENLACE='https://astronomiaoan.co/santiagovargas/ariymax.html',INVITA='¡Viaja por el universo con Ari y Max! Un juego gratis para descubrir estrellas, cometas y agujeros negros.';
+const ENLACE='https://astronomiaoan.co/santiagovargas/ariymax',INVITA='¡Viaja por el universo con Ari y Max! Un juego gratis para descubrir estrellas, cometas y agujeros negros.';
 let abreComp;
 {const u=encodeURIComponent(ENLACE);for(const k of['coW','coF','coE','coG']){$(k).target='_blank';$(k).rel='noopener noreferrer'}
  const enlaces=m=>{const t=encodeURIComponent(m),L={coW:`https://wa.me/?text=${t}%20${u}`,coF:`https://www.facebook.com/sharer/sharer.php?u=${u}`,coE:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,coG:`https://t.me/share/url?url=${u}&text=${t}`,coM:`mailto:?subject=${encodeURIComponent('Ari y Max entre las estrellas')}&body=${t}%0A%0A${u}`};for(const k in L)$(k).href=L[k]};
@@ -599,7 +599,7 @@ async function pintaCarnet(){try{await Promise.all([document.fonts.load('800 60p
  tx('acompañó a Ari y Max en un viaje por el universo.',628,440,`700 36px ${N}`,'#1d2140');
  CAPS.forEach((q,i)=>{const X=680+i*125,Y=560,si=mem.hecho[q.id];x.save();x.beginPath();x.arc(X,Y,50,0,6.3);x.clip();x.globalAlpha=si?1:.25;x.drawImage(me[i],X-50,Y-50,100,100);x.restore();x.beginPath();x.arc(X,Y,51,0,6.3);x.lineWidth=6;x.strokeStyle=si?'#f6c453':'#c9b795';x.stroke();tx(q.n,X,Y+88,`800 24px ${G}`,'#1d2140','center')});
  const da=(t,v,a)=>{tx(t,a,740,`700 26px ${N}`,'#6b6f8c');let q=36;do{q--;x.font=`800 ${q}px ${G}`}while(x.measureText(v).width>355&&q>20);tx(v,a,786,x.font,'#1d2140')},fe=new Date(mem.fec||Date.now());da('Fecha del viaje',fe.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}),628);da('Descubrimientos',`${mem.bit.length} de ${Object.keys(BITACORA).length}`,1016);
- tx('astronomiaoan.co/santiagovargas/ariymax.html',628,872,`700 25px ${N}`,'#6b6f8c');
+ tx('astronomiaoan.co/santiagovargas/ariymax',628,872,`700 25px ${N}`,'#6b6f8c');
  x.save();x.translate(1388,790);x.rotate(-.2);x.globalAlpha=.88;x.strokeStyle=x.fillStyle='#c5423a';x.lineWidth=7;x.beginPath();x.arc(0,0,98,0,6.3);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,84,0,6.3);x.stroke();x.textAlign='center';x.font=`800 30px ${G}`;x.fillText('Polvo de',0,-20);x.fillText('estrellas',0,14);x.save();x.translate(0,50);x.scale(.9,.9);x.fill(ESTR);x.restore();x.restore();
  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('sin imagen')),'image/png'))}
 let caU='',caB=null;
