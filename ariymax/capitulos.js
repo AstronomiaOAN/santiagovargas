@@ -106,7 +106,7 @@ HACER.lucerna=J=>{
    if(sel.length&&ptr){const p=sel[sel.length-1],m=enl[3];m.visible=true;m.position.set((p.x+ptr.x)/2,(p.y+ptr.y)/2,0);m.scale.x=Math.hypot(ptr.x-p.x,ptr.y-p.y);m.rotation.z=Math.atan2(ptr.y-p.y,ptr.x-p.x)}
    for(const o of onda)if(o.visible){o.t+=dt*1.5;o.scale.setScalar(.6+o.t*6);o.material.opacity=Math.max(0,.8-o.t);if(o.t>.8)o.visible=false}
    for(const q of luz)if(q.l>0){q.l-=dt*1.3;q.s.position.x+=q.x*dt;q.s.position.y+=q.y*dt;q.s.material.opacity=q.l;if(q.l<=0)q.s.visible=false}
-   mF.uniforms.t.value=t;mF.uniforms.r.value=Rc;mF.uniforms.b.value=dn>=0?1:b;
+   mF.uniforms.t.value=t;mF.uniforms.r.value=Rc;mF.uniforms.b.value+=((dn>=0?.6:b*.45)-mF.uniforms.b.value)*Math.min(1,dt*3);
    if(dn>=0){dn+=dt;Rc=Math.min(5.3,Rc+dt*.4);if(dn>3){dn=-9e9;if(avis.g!=2)J.apunta('equilibrio');J.charla('lucerna2',()=>{J.apunta('supernova');J.fin({cap:'lucerna',foto:'f_lucerna',pos:'center 12%',t:'¡La fábrica no para!',r:`Uniste núcleos ${tot} veces y convertiste hidrógeno en helio, carbono y oxígeno, los mismos elementos que hay en ti.`})})}}
    R.render(S,cam)}}};
 
