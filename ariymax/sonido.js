@@ -1,11 +1,17 @@
 /* Música grabada (archivos m_*.mp3) con bucles sin corte. Si un archivo no carga, suena la versión sintetizada de abajo. */
 {const L={"casa": 80.0, "final": 96.0, "triste": 43.63636, "espacio": 60.0, "viaje": 27.82609, "lucerna": 34.28571, "cindara": 51.42857, "kai": 30.0, "pyros": 36.92308, "helena": 39.18367, "lumex": 48.0, "voidan": 49.65517, "apertura": 0},B=new Map,pend=new Map;
-window.traeTema=n=>{if(B.has(n))return Promise.resolve(B.get(n));if(!pend.has(n))pend.set(n,fetch((window.BASE||'')+'m_'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100).decodeAudioData(a)).then(b=>{B.set(n,b);if(B.size>6){for(const k of B.keys())if(k!=n&&k!='casa'){B.delete(k);break}}pend.delete(n);return b}).catch(e=>{pend.delete(n);throw e}));return pend.get(n)};
-window.crearAudio=ac=>{const mas=ac.createGain();mas.gain.value=.8;mas.connect(ac.destination);let act=null,cur=null,syn=null,vol=.8;const baja=(c,s)=>{if(!c)return;c.g.gain.cancelScheduledValues(ac.currentTime);c.g.gain.setTargetAtTime(0,ac.currentTime,s);setTimeout(()=>{try{c.s.stop()}catch(e){}c.g.disconnect()},s*6000)};
- const pon=(b,n,una)=>{const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;if(!una){s.loop=true;s.loopStart=.3;s.loopEnd=.3+L[n]}g.gain.setValueAtTime(una?1:.0001,t);if(!una)g.gain.linearRampToValueAtTime(1,t+1.4);s.connect(g).connect(mas);s.start(0,una?0:.3);const v=cur;cur={s,g};baja(v,una?.15:.55)};
- return{get act(){return act},tema(n){if(n==act)return;act=n;traeTema(n).then(b=>{if(act==n){syn?.mudo(true);pon(b,n)}}).catch(()=>{if(act==n){syn??=crearMusica(ac);syn.mudo(vol==0);syn.tema(n);baja(cur,.5);cur=null}})},
-  una(n,luego){act=n;traeTema(n).then(b=>{if(act==n){pon(b,n,1);setTimeout(()=>{if(act==n)this.tema(luego)},14200)}}).catch(()=>{if(act==n)this.tema(luego)})},
-  volumen(v){vol=v;mas.gain.setTargetAtTime(v,ac.currentTime,.06);syn?.mudo(v==0)}}}}
+window.traeTema=n=>{if(B.has(n))return Promise.resolve(B.get(n));if(!pend.has(n))pend.set(n,fetch((window.BASE||'')+'m_'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100).decodeAudioData(a)).then(b=>{B.set(n,b);if(B.size>4){for(const k of B.keys())if(k!=n&&k!='casa'){B.delete(k);break}}pend.delete(n);return b}).catch(e=>{pend.delete(n);throw e}));return pend.get(n)};
+window.crearAudio=ac=>{const mas=ac.createGain();mas.gain.value=.8;mas.connect(ac.destination);let act=null,cur=null,syn=null,vol=.8,carga=0,falla=0,luegoT=0;
+ const baja=(c,s)=>{if(!c)return;c.fin=1;const t=ac.currentTime;c.g.gain.cancelScheduledValues(t);c.g.gain.setTargetAtTime(0,t,s);setTimeout(()=>{try{c.s.stop()}catch(e){}try{c.s.disconnect();c.g.disconnect()}catch(e){}},s*6000)};
+ const pon=(b,n,una)=>{const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,v=cur;s.buffer=b;if(!una){s.loop=true;s.loopStart=.3;s.loopEnd=Math.min(b.duration,.3+L[n])}g.gain.setValueAtTime(una?1:.0001,t);if(!una)g.gain.linearRampToValueAtTime(1,t+1.4);s.connect(g).connect(mas);s.start(0,una?0:.3);cur={s,g,n};const c=cur;s.onended=()=>{if(cur==c)cur=null};baja(v,una?.15:.55)};
+ /* Pide un tema y lo pone en cuanto llega. Si falla, suena la versión sintetizada y se vuelve a intentar más tarde. */
+ const pide=(n,una)=>{const k=++carga;return traeTema(n).then(b=>{if(act!=n||k!=carga)return;carga=0;falla=0;syn?.mudo(true);pon(b,n,una)}).catch(()=>{if(act!=n||k!=carga)return;carga=0;falla=Date.now();if(L[n]){syn??=crearMusica(ac);syn.mudo(vol==0);syn.tema(n);baja(cur,.5);cur=null}})};
+ const A={get act(){return act},get suena(){return!!cur||!!falla},tema(n){if(n==act&&(cur?.n==n||carga||falla))return;clearTimeout(luegoT);act=n;pide(n)},
+  una(n,luego){clearTimeout(luegoT);act=n;pide(n,1);luegoT=setTimeout(()=>{if(act==n)A.tema(luego)},14200)},
+  volumen(v){vol=v;mas.gain.cancelScheduledValues(ac.currentTime);mas.gain.setTargetAtTime(v,ac.currentTime,.06);syn?.mudo(v==0||!falla)},
+  /* Vigila que siempre suene lo que toca */
+  vigila(){if(!act||ac.state!='running'||carga)return;if(!cur&&!falla)L[act]?pide(act):0;else if(falla&&Date.now()-falla>15000)pide(act)}};
+ const reloj=setInterval(()=>ac.state=='closed'?clearInterval(reloj):A.vigila(),2000);return A}}
 /* Versión sintetizada de respaldo */
 window.crearMusica=ac=>{
  const mas=ac.createGain(),com=ac.createDynamicsCompressor();mas.gain.value=1.15;mas.connect(com).connect(ac.destination);
