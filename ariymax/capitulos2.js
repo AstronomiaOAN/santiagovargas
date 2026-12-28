@@ -43,7 +43,7 @@ Object.assign(CHARLAS,{
   ['Max','¡Guau!',0,'lluvia'],
   ['Ari','Ojalá pudieras contestarme… No es justo.',0,'lluvia'],
   ['Max','Guau… uuuh…',0,'lluvia'],
-  ['','Max levantó las orejas y la miró fijamente, como si estuviera decidiendo algo.',0,'lluvia'],
+  ['','Max levantó las orejas y la miró fijamente, como si estuviera decidiendo algo.',0,'lluvia',0,'orejas'],
   ['Max','No, no es justo. Pero las estrellas nunca se apagan del todo, Ari. Solo cambian.',0,'lluvia'],
   ['Ari','¿¡Q-quién dijo eso!? … ¿¡Max!? ¿¡PUEDES HABLAR!?',0,'lluvia','espacio','susto'],
   ['Max','Siempre he podido. Solo esperaba el momento adecuado para decírtelo.'],
