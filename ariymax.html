@@ -204,6 +204,8 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 #bFin{position:absolute;right:14px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;font-size:18px;padding:6px 20px 4px 10px;min-height:60px;background:#0b1430d9;box-shadow:inset 0 0 0 3px var(--sol)}#bFin img{height:52px}
 .nodo:hover img{transform:scale(1.1) rotate(-4deg)}
 #comp{z-index:9}#comp .nota{max-width:460px}#coL{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}#coL a,#coL button{display:grid;place-items:center;min-height:54px;padding:6px 10px 2px;margin:0;border-radius:99px;box-shadow:none;color:#fff;font:800 19px/1.1 Grandstander,cursive;text-decoration:none}#coL a:focus-visible{outline:4px solid var(--sol);outline-offset:2px}#coO{min-height:1.4em;margin:8px 0}.fila.cen{justify-content:center}
+#nom{z-index:9;place-items:start center;padding-top:max(16px,9vh)}#nom label{display:block;font:800 19px/1.2 Grandstander,cursive;margin:0 0 8px}#nom input{box-sizing:border-box;width:100%;font:800 26px/1.2 Grandstander,cursive;text-align:center;color:var(--tinta);background:#fff;border:3px solid #c9b795;border-radius:18px;padding:14px 12px 10px;-webkit-user-select:text;user-select:text;touch-action:manipulation}#nom input:focus{outline:4px solid var(--sol);border-color:var(--tinta)}#nom p{font-size:15px;margin:12px 0 16px}#nom #noX{margin-top:14px}
+#carnet{z-index:7;background:#121b3a center/cover;text-align:center}#carnet .cont{width:min(860px,100%)}#carnet h2{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 14px}#caI{display:block;width:auto;max-width:100%;max-height:66vh;margin:0 auto 18px;border-radius:22px;box-shadow:0 14px 40px #000a;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;aspect-ratio:8/5}#caO{min-height:1.4em;margin:12px 0 0}
 #cred{z-index:7;background:#121b3a center/cover;text-align:center}#cred .cont{max-width:640px}#cred h2{font-size:40px;line-height:1.05;margin:0 0 18px}#cred p{font-size:20px;margin:0 0 18px}#cred p b{display:block;font:800 25px/1.2 Grandstander,cursive;color:var(--sol)}#cred .par{display:flex;justify-content:center;gap:24px;margin-bottom:18px}#cred .par img{height:150px}
 #fin.pyros{background:#e79a72;color:#3a1a24}#fin.helena{background:#cfe3e4;color:#17303a}#fin.lumex{background:#fff;color:#1c2747}#fin.voidan{background:#2a2148;color:#f4ecff}
 </style>
@@ -215,19 +217,21 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 <section id="info" class="capa" hidden><div class="cont"><header><h2>Información</h2><button id="inX">Cerrar</button></header>
  <div class="tabs" role="tablist"><button data-t="juego" role="tab">Cómo se juega</button><button data-t="quien" role="tab">Ari y Max</button><button data-t="opc" role="tab">Opciones</button></div>
  <div id="in_juego"><p>Elige una parada en el mapa y viaja con Ari y Max. En cada una hay una conversación, un juego y una pregunta. Lo que aprendas se guarda en la bitácora, para contárselo a Tita.</p><ul id="inJ"></ul><p><b>Descubre más:</b> toca a los personajes cuando hablan, y atrapa las estrellas fugaces del mapa.</p></div>
- <div id="in_quien" hidden><ul id="inQ"></ul><div class="fila"><button id="inH">Ver la historia desde el comienzo</button><button id="inF" class="b2">Ver el final otra vez</button></div></div>
+ <div id="in_quien" hidden><ul id="inQ"></ul><div class="fila"><button id="inH">Ver la historia desde el comienzo</button><button id="inF" class="b2">Ver el final otra vez</button><button id="inC" class="b2">Ver mi carnet</button></div></div>
  <div id="in_opc" hidden><label for="oMus">Música</label><input type="range" id="oMus" min="0" max="100"><label for="oFx">Efectos y voces</label><input type="range" id="oFx" min="0" max="100"><label for="oTx">Velocidad del texto</label><select id="oTx"><option value="1">Normal</option><option value="2">Rápida</option><option value="99">Todo de una vez</option></select><button id="oBo" class="b2">Borrar mi avance</button><p id="oBt" aria-live="polite"></p></div>
 </div></section>
 <section id="comp" class="capa velo" hidden role="dialog" aria-modal="true" aria-labelledby="coT"><div class="nota"><h2 id="coT">¡Invita a alguien al viaje!</h2><p>Comparte el juego con quien quiera descubrir el universo.</p>
  <div id="coL"><a id="coW" style="background:#1c7d45">WhatsApp</a><a id="coF" style="background:#2b5fb8">Facebook</a><a id="coE" style="background:#1d2140">X</a><a id="coG" style="background:#1f7aa8">Telegram</a><a id="coM" style="background:#7a4a9c">Correo</a><button id="coC">Copiar enlace</button></div>
  <button id="coS" class="b" hidden>Más opciones</button><p id="coO" aria-live="polite"></p><button id="coX">Cerrar</button></div></section>
+<section id="nom" class="capa velo" hidden role="dialog" aria-modal="true" aria-labelledby="noT2"><form class="nota" id="noF" autocomplete="off"><h2 id="noT2">¿Quién viaja con Ari y Max?</h2><label for="noI">Escribe tu nombre</label><input id="noI" type="text" maxlength="28" required autocapitalize="words" spellcheck="false" enterkeyhint="go"><p>Aparecerá en tu carnet al final del viaje. Tu nombre se guarda solo en este dispositivo.</p><button id="noB">¡Listo!</button><br><button id="noX" type="button" class="b">Volver</button></form></section>
+<section id="carnet" class="capa" hidden><div class="cont"><h2>¡Tu carnet de viaje!</h2><img id="caI" alt=""><div class="fila cen"><button id="caD">Descargar</button><button id="caC">Compartir</button><button id="caN" class="b2">Cambiar nombre</button><button id="caX" class="b2">Continuar</button></div><p id="caO" aria-live="polite"></p></div></section>
 <section id="cred" class="capa" hidden><div class="cont"><div class="par"><img id="deA" alt="Ari"><img id="deM" alt="Max"></div><h2>Créditos</h2>
  <p>Basado en el libro<b>Ari y Max entre las estrellas</b></p><p>de<b>Eva Méndez Robayo y Santiago Vargas Domínguez</b></p><p>Ilustraciones de<b>Jan C. Fuentes</b></p><div class="fila cen"><button id="crX">Volver</button><button class="b2" data-comp>Recomendar el juego</button></div></div></section>
 
-<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280717"></script><script src="ariymax/figuras.js?v=202612280717"></script><script src="ariymax/sonido.js?v=202612280717"></script><script src="ariymax/capitulos.js?v=202612280717"></script><script src="ariymax/capitulos2.js?v=202612280717"></script><script src="ariymax/capitulos3.js?v=202612280717"></script>
+<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612280729"></script><script src="ariymax/figuras.js?v=202612280729"></script><script src="ariymax/sonido.js?v=202612280729"></script><script src="ariymax/capitulos.js?v=202612280729"></script><script src="ariymax/capitulos2.js?v=202612280729"></script><script src="ariymax/capitulos3.js?v=202612280729"></script>
 <script type="module">
 const $=i=>document.getElementById(i), ART=window.ART;
-$('deA').src=ART.ariatras;$('deM').src=ART.maxatras;$('fiR').src=ART.roble;$('fiA').src=ART.arifly;$('fiM').src=ART.maxfly;$('loma').style.backgroundImage=`url("${ART.jardin}")`;const figM=figura('maxcara'),figA=figura('aricara');$('chM').append(figM);$('chA').append(figA);$('cred').style.backgroundImage=$('mapa').style.backgroundImage=$('charla').style.backgroundImage=`url("${ART.fondo}")`;
+$('deA').src=ART.ariatras;$('deM').src=ART.maxatras;$('fiR').src=ART.roble;$('fiA').src=ART.arifly;$('fiM').src=ART.maxfly;$('loma').style.backgroundImage=`url("${ART.jardin}")`;const figM=figura('maxcara'),figA=figura('aricara');$('chM').append(figM);$('chA').append(figA);$('carnet').style.backgroundImage=$('cred').style.backgroundImage=$('mapa').style.backgroundImage=$('charla').style.backgroundImage=`url("${ART.fondo}")`;
 const tactil=matchMedia('(pointer:coarse)').matches, calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let T;
@@ -461,7 +465,7 @@ function final(){modo='menu';const tot=Object.values(G.cuenta).reduce((a,b)=>a+b
 
 /* ---------- Progreso, bitácora, mapa y conversaciones ---------- */
 function guarda(){try{localStorage.setItem('ari-max-v1',JSON.stringify(mem))}catch(e){}}
-function ocultar(){calla();for(const i of['menu','mapa','fin','aviso','comp','charla','bita','cred','info','hud'])$(i).hidden=true;$('voz').classList.add('no');$('rotulo').classList.add('no');cVoz=[];tVoz=0;tRot=0}
+function ocultar(){calla();for(const i of['menu','mapa','fin','aviso','comp','nom','carnet','charla','bita','cred','info','hud'])$(i).hidden=true;$('voz').classList.add('no');$('rotulo').classList.add('no');cVoz=[];tVoz=0;tRot=0}
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 let tNo,colaN=[];function apunta(k){if(mem.bit.includes(k))return;mem.bit.push(k);guarda();colaN.push(BITACORA[k].t);if(!tNo)sigNota()}
 function sigNota(){const t=colaN.shift();if(!t){tNo=0;return}$('noT').textContent=t;$('nota').style.top=innerWidth<=640?Math.max(120,$('meta').getBoundingClientRect().bottom+8)+'px':'';$('nota').classList.remove('no');nota(880,.3,'sine',.05,1320);tNo=setTimeout(()=>{$('nota').classList.add('no');tNo=setTimeout(sigNota,450)},3200)}
@@ -542,24 +546,54 @@ let rep;function fin(o){callaNota();salirCap();tema(o.cap=='voidan'?'final':'cas
  const v=mem.vez[o.cap]||0,Q=PREGUNTAS[o.cap][v%PREGUNTAS[o.cap].length];mem.vez[o.cap]=v+1;guarda();$('prQ').textContent=Q.q;$('prE').textContent='';
  $('prO').replaceChildren(...Q.o.map((t,i)=>{const b=el('button',t);b.onclick=()=>{if(i==Q.r){b.className='bien';for(const z of $('prO').children)z.disabled=true;$('prE').textContent='¡Eso es! '+Q.e+' Ganaste una estrella para tu mapa.';mem.est[o.cap]=1;guarda();nota(784,.4);nota(1175,.7,'sine',.07)}else{b.className='mal';b.disabled=true;$('prE').textContent='Casi. ¡Piénsalo otra vez!';nota(240,.25,'sine',.06)}};return b}))}
 $('alMapa').onclick=()=>rep=='voidan'&&!mem.epi?epilogo():mapa();
-function epilogo(){charla('epilogo',()=>charla('antesadios',()=>{viaja('adios',0,()=>charla('despues',()=>{mem.epi=1;guarda();creditos(1)}))}))}
+function epilogo(){charla('epilogo',()=>charla('antesadios',()=>{viaja('adios',0,()=>charla('despues',()=>{mem.epi=1;mem.fec??=new Date().toISOString();guarda();carnet(()=>creditos(1))}))}))}
 function creditos(f){if(f){ocultar();tema('final')}$('cred').hidden=false;$('cred').scrollTop=0;$('crX').textContent=f?'Volver al mapa':'Volver';$('crX').onclick=()=>{$('cred').hidden=true;if(f)mapa()};$('crX').focus()}$('aCred').onclick=()=>creditos();$('otra').onclick=()=>arranca(rep);
-$('jugar').onclick=()=>{arrancaAudio();if(mem.ini)mapa();else historia()};
+$('jugar').onclick=()=>{arrancaAudio();const va=()=>mem.ini?mapa():historia();mem.nom?va():pideNombre(va)};
 for(let k=0;k<30;k++){const b=el('i',null,'brillo');b.style.cssText=`left:${rnd(1,99)}%;top:${rnd(1,80)}%;animation-delay:-${rnd(0,5)}s;animation-duration:${rnd(1,3.4)}s`;$('chTi').append(b)}
 /* ---------- Recomendar el juego ---------- */
 const ENLACE='https://astronomiaoan.co/santiagovargas/ariymax.html',INVITA='¡Viaja por el universo con Ari y Max! Un juego gratis para descubrir estrellas, cometas y agujeros negros.';
-{const u=encodeURIComponent(ENLACE),t=encodeURIComponent(INVITA),L={coW:`https://wa.me/?text=${t}%20${u}`,coF:`https://www.facebook.com/sharer/sharer.php?u=${u}`,coE:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,coG:`https://t.me/share/url?url=${u}&text=${t}`,coM:`mailto:?subject=${encodeURIComponent('Ari y Max entre las estrellas')}&body=${t}%0A%0A${u}`};
- for(const k in L){const a=$(k);a.href=L[k];if(k!='coM'){a.target='_blank';a.rel='noopener noreferrer'}}
+let abreComp;
+{const u=encodeURIComponent(ENLACE);for(const k of['coW','coF','coE','coG']){$(k).target='_blank';$(k).rel='noopener noreferrer'}
+ const enlaces=m=>{const t=encodeURIComponent(m),L={coW:`https://wa.me/?text=${t}%20${u}`,coF:`https://www.facebook.com/sharer/sharer.php?u=${u}`,coE:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,coG:`https://t.me/share/url?url=${u}&text=${t}`,coM:`mailto:?subject=${encodeURIComponent('Ari y Max entre las estrellas')}&body=${t}%0A%0A${u}`};for(const k in L)$(k).href=L[k]};
  let vuelta=null;const cierra=()=>{$('comp').hidden=true;vuelta?.focus?.()};
- for(const b of document.querySelectorAll('[data-comp]'))b.onclick=()=>{vuelta=b;$('coO').textContent='';$('coS').hidden=!navigator.share;$('comp').hidden=false;$('coW').focus({preventScroll:true})};
+ abreComp=(b,m=INVITA,av='')=>{vuelta=b;enlaces(m);$('coO').textContent=av;$('coS').hidden=!navigator.share||!!av;$('comp').hidden=false;$('coW').focus({preventScroll:true})};for(const b of document.querySelectorAll('[data-comp]'))b.onclick=()=>abreComp(b);
  $('coX').onclick=cierra;$('comp').onclick=e=>{if(e.target==$('comp'))cierra()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('comp').hidden)cierra()});
  $('coS').onclick=()=>navigator.share({title:'Ari y Max entre las estrellas',text:INVITA,url:ENLACE}).catch(()=>{});
  $('coC').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(ENLACE);ok=true}catch(e){const i=el('textarea');i.value=ENLACE;i.style.cssText='position:fixed;opacity:0';$('comp').append(i);i.select();try{ok=document.execCommand('copy')}catch(_){}i.remove()}$('coO').textContent=ok?'¡Enlace copiado! Pégalo donde quieras.':ENLACE;if(ok)nota(988,.3,'sine',.06,1480)}}
+/* ---------- Nombre y carnet de viaje ---------- */
+function pideNombre(f,vuelve){const I=$('noI');I.value=mem.nom||'';$('nom').hidden=false;$('noB').textContent=mem.nom?'Guardar':'¡A volar!';I.focus({preventScroll:true});
+ $('noF').onkeydown=$('noF').onkeyup=e=>{e.stopPropagation();if(e.key=='Escape')$('noX').click()};
+ $('noF').onsubmit=e=>{e.preventDefault();const n=I.value.replace(/\s+/g,' ').trim();if(!n){I.value='';I.focus();return}mem.nom=n;guarda();I.blur();$('nom').hidden=true;scrollTo(0,0);nota(784,.25,'sine',.08);f()};
+ $('noX').onclick=()=>{I.blur();$('nom').hidden=true;scrollTo(0,0);vuelve?.()}}
+const foto=k=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=ART[k]});
+async function pintaCarnet(){try{await Promise.all([document.fonts.load('800 60px Grandstander','Ñá'),document.fonts.load('700 30px Nunito','Ñá')])}catch(e){}
+ const [fo,ti,ar,mx,...me]=await Promise.all(['fondo','titulo','ariatras','maxatras',...CAPS.map(c=>c.m)].map(foto)),c=document.createElement('canvas');c.width=1600;c.height=1000;const x=c.getContext('2d'),G='Grandstander,"Comic Sans MS",cursive',N='Nunito,sans-serif',ca=(a,b,w,h,q)=>{x.beginPath();x.roundRect(a,b,w,h,q)},tx=(t,a,b,f,col,al='left')=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,a,b)};
+ x.imageSmoothingQuality='high';x.drawImage(fo,0,0,1600,1000);x.fillStyle='#fdf1da';ca(48,48,1504,904,54);x.fill();x.strokeStyle='#f6c453';x.lineWidth=8;ca(66,66,1468,868,42);x.stroke();
+ /* foto: Ari y Max mirando el cielo */
+ x.save();ca(104,104,470,792,34);x.clip();x.drawImage(fo,420,0,594,1000,104,104,470,792);x.drawImage(ti,144,136,390,313);const g=x.createLinearGradient(0,700,0,896);g.addColorStop(0,'#3f7d6500');g.addColorStop(.45,'#3f7d65');g.addColorStop(1,'#2c5d52');x.fillStyle=g;x.beginPath();x.ellipse(339,980,420,230,0,0,6.3);x.fill();x.drawImage(ar,128,560,228,269);x.drawImage(mx,322,556,234,266);x.restore();
+ x.strokeStyle='#1d2140';x.lineWidth=5;ca(104,104,470,792,34);x.stroke();
+ tx('Carnet de viaje espacial',626,176,`800 66px ${G}`,'#1d2140');tx('Este carnet confirma que',628,246,`700 32px ${N}`,'#4a4f70');
+ let z=104;do{z-=3;x.font=`800 ${z}px ${G}`}while(x.measureText(mem.nom).width>856&&z>34);tx(mem.nom,628,352,x.font,'#c5423a');x.strokeStyle='#1d2140';x.lineWidth=4;x.setLineDash([2,13]);x.lineCap='round';x.beginPath();x.moveTo(630,386);x.lineTo(1488,386);x.stroke();x.setLineDash([]);
+ tx('acompañó a Ari y Max en un viaje por el universo.',628,440,`700 36px ${N}`,'#1d2140');
+ CAPS.forEach((q,i)=>{const X=680+i*125,Y=560,si=mem.hecho[q.id];x.save();x.beginPath();x.arc(X,Y,50,0,6.3);x.clip();x.globalAlpha=si?1:.25;x.drawImage(me[i],X-50,Y-50,100,100);x.restore();x.beginPath();x.arc(X,Y,51,0,6.3);x.lineWidth=6;x.strokeStyle=si?'#f6c453':'#c9b795';x.stroke();tx(q.n,X,Y+88,`800 24px ${G}`,'#1d2140','center')});
+ const da=(t,v,a)=>{tx(t,a,740,`700 26px ${N}`,'#6b6f8c');let q=36;do{q--;x.font=`800 ${q}px ${G}`}while(x.measureText(v).width>355&&q>20);tx(v,a,786,x.font,'#1d2140')},fe=new Date(mem.fec||Date.now());da('Fecha del viaje',fe.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}),628);da('Descubrimientos',`${mem.bit.length} de ${Object.keys(BITACORA).length}`,1016);
+ tx('astronomiaoan.co/santiagovargas/ariymax.html',628,872,`700 25px ${N}`,'#6b6f8c');
+ x.save();x.translate(1388,790);x.rotate(-.2);x.globalAlpha=.88;x.strokeStyle=x.fillStyle='#c5423a';x.lineWidth=7;x.beginPath();x.arc(0,0,98,0,6.3);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,84,0,6.3);x.stroke();x.textAlign='center';x.font=`800 30px ${G}`;x.fillText('Polvo de',0,-20);x.fillText('estrellas',0,14);x.save();x.translate(0,50);x.scale(.9,.9);x.fill(ESTR);x.restore();x.restore();
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('sin imagen')),'image/png'))}
+let caU='',caB=null;
+function carnet(f){if(!mem.nom)return pideNombre(()=>carnet(f),f);ocultar();tema('final');const P=$('carnet');P.hidden=false;P.scrollTop=0;$('caO').textContent='';$('caX').textContent=f?'Continuar':'Volver';$('caX').onclick=()=>{P.hidden=true;f?f():mapa()};$('caN').onclick=()=>pideNombre(hace);
+ const hace=async()=>{caB=null;$('caD').disabled=$('caC').disabled=true;try{caB=await pintaCarnet();if(caU)URL.revokeObjectURL(caU);caU=URL.createObjectURL(caB);$('caI').src=caU;$('caI').alt=`Carnet de viaje espacial de ${mem.nom}: acompañó a Ari y Max en un viaje por el universo.`;$('caD').disabled=$('caC').disabled=false}catch(e){$('caO').textContent='No se pudo dibujar el carnet. Vuelve a intentarlo desde Información, en Ari y Max.'}};
+ hace();[523,659,784,1047].forEach((q,i)=>setTimeout(()=>nota(q,.4,'triangle',.08),i*130));$('caD').focus({preventScroll:true})}
+$('caD').onclick=()=>{const a=el('a');a.href=caU;a.download='carnet-ari-y-max.png';document.body.append(a);a.click();a.remove();$('caO').textContent=tactil?'Si no se descarga, mantén presionada la imagen para guardarla.':'¡Listo! Busca tu carnet en Descargas.'};
+$('caC').onclick=async()=>{const F=new File([caB],'carnet-ari-y-max.png',{type:'image/png'}),d={files:[F],title:'Mi carnet de viaje espacial',text:`¡Acompañé a Ari y Max en un viaje por el universo! Viaja tú también: ${ENLACE}`};
+ if(navigator.canShare?.(d)){try{await navigator.share(d);return}catch(e){if(e.name=='AbortError')return}}
+ abreComp($('caC'),'¡Acompañé a Ari y Max en un viaje por el universo! Viaja tú también:','Para mostrar tu carnet, descárgalo y adjunta la imagen a tu mensaje.')};
+$('inC').onclick=()=>{arrancaAudio();carnet()};
 const historia=()=>charla('inicio',()=>{mem.ini=1;guarda();viaja('despegue',0,mapa)});
 $('bFin').onclick=$('inF').onclick=()=>{arrancaAudio();epilogo()};
 $('mHis').onclick=$('inH').onclick=()=>{arrancaAudio();historia()};
 let volver=null;function info(t='juego'){volver=document.activeElement;$('info').hidden=false;$('info').scrollTop=0;pestana(t);$('oMus').value=mem.opc.mus;$('oFx').value=mem.opc.fx;$('oTx').value=mem.opc.tx;$('oBt').textContent='';$('oBo').textContent='Borrar mi avance';
- $('inF').hidden=!mem.hecho.voidan;
+ $('inC').hidden=!mem.epi;$('inF').hidden=!mem.hecho.voidan;
  $('inJ').replaceChildren(...CAPS.map(c=>{const l=el('li'),i=new Image,d=el('div');i.src=ART[c.m];i.alt='';d.append(el('b',c.n),AYUDA[c.id]+(c.id=='voidan'?' Se abre al completar las otras seis paradas.':''));l.append(i,d);return l}));
  $('inQ').replaceChildren(...QUIEN.map(([f,n,t])=>{const l=el('li'),g=figura(f);g.onclick=()=>{g.guino();habla(n,t,g);n=='Max'?guau():n=='Ari'&&risa()};l.append(g,el('b',n),t);return l}));$('inX').focus()}
 function pestana(t){for(const b of document.querySelectorAll('.tabs button')){const on=b.dataset.t==t;b.setAttribute('aria-selected',on);$('in_'+b.dataset.t).hidden=!on}}
@@ -608,7 +642,7 @@ function cuadro(dt){
  if(modo!='fin')R.render(S,cam)}
 function paso1(dt){if(activa){if(!$('charla').hidden)dt=0;if(quieto)dt=0;activa.cuadro(dt);if(dt&&activa&&$('menu').hidden){voces(dt);if(tRot>0&&(tRot-=dt)<=0)$('rotulo').classList.add('no')}}else if($('fin').hidden&&$('mapa').hidden&&$('charla').hidden)cuadro(dt)}
 function bucle(a){const dt=Math.min(.05,(a-ult)/1000);ult=a;if(!window.PRUEBA)paso1(dt);cuadroE(dt);requestAnimationFrame(bucle)}
-window.juego={historia,info,fugaz,tocaInicio,viaja,epilogo,get H(){return H},cuadro,paso1,mapa,entrar,arranca,mem,get activa(){return activa},R,get G(){return G},get modo(){return modo},K,saltar,cosas,rayos};
+window.juego={carnet,historia,info,fugaz,tocaInicio,viaja,epilogo,get H(){return H},cuadro,paso1,mapa,entrar,arranca,mem,get activa(){return activa},R,get G(){return G},get modo(){return modo},K,saltar,cosas,rayos};
 requestAnimationFrame(bucle);inicio();
 </script>
 <!-- Default Statcounter code for Ari y Max
