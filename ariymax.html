@@ -278,7 +278,7 @@ button:focus-visible{outline:4px solid var(--sol);outline-offset:3px}
 <section id="cred" class="capa" hidden><div class="cont"><div class="par"><img id="deA" alt="Ari"><img id="deM" alt="Max"></div><h2>Créditos</h2>
  <p>Basado en el libro<b>Ari y Max entre las estrellas</b></p><p>de<b>Eva Méndez Robayo y Santiago Vargas Domínguez</b></p><p>Ilustraciones de<b>Jan C. Fuentes</b></p><div class="fila cen"><button id="crX">Volver</button><button class="b2" data-comp>Recomendar el juego</button></div></div></section>
 
-<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612281554"></script><script src="ariymax/figuras.js?v=202612281554"></script><script src="ariymax/sonido.js?v=202612281554"></script><script src="ariymax/capitulos.js?v=202612281554"></script><script src="ariymax/capitulos2.js?v=202612281554"></script><script src="ariymax/capitulos3.js?v=202612281554"></script>
+<script>window.BASE='ariymax/'</script><script src="ariymax/art.js?v=202612281608"></script><script src="ariymax/figuras.js?v=202612281608"></script><script src="ariymax/sonido.js?v=202612281608"></script><script src="ariymax/capitulos.js?v=202612281608"></script><script src="ariymax/capitulos2.js?v=202612281608"></script><script src="ariymax/capitulos3.js?v=202612281608"></script>
 <script type="module">
 const $=i=>document.getElementById(i), ART=window.ART;
 $('deA').src=ART.ariatras;$('deM').src=ART.maxatras;$('fiR').src=ART.roble;$('fiA').src=ART.arifly;$('fiM').src=ART.maxfly;$('loma').style.backgroundImage=`url("${ART.jardin}")`;const figM=figura('maxcara'),figA=figura('aricara');$('chM').append(figM);$('chA').append(figA);$('carnet').style.backgroundImage=$('cred').style.backgroundImage=$('mapa').style.backgroundImage=$('charla').style.backgroundImage=`url("${ART.fondo}")`;
@@ -590,7 +590,7 @@ function noche(x,t){const Z=1650/1300,g=esc.gi||0,tb=esc.tb||0,bo=esc.bo||0;
 /* Ari ya está de pie, vuelta hacia su hermana: mueve la mano y la boca al hablar */
 function depie(x,t,g,bo,Z){const E=.5,PX=n=>590+515*1.1*E-n*E,PY=n=>1650-850*1.1*E+n*E;esc.hb=(esc.hb||0)+((bo>.12?1:0)-(esc.hb||0))*.06;x.save();x.scale(Z,Z);x.globalAlpha=g;
  /* Sarita baja la mirada hacia Ari */
- x.fillStyle='#eceaf4';x.beginPath();x.arc(234,1276,11.8,0,7);x.fill();x.fillStyle='#050304';x.beginPath();x.arc(238.500,1277.500,7.900,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(236.500,1274,1.700,0,7);x.fill();
+ x.fillStyle='#eceaf4';x.beginPath();x.arc(240.500,1359.700,8.700,0,7);x.fill();x.fillStyle='#050304';x.beginPath();x.arc(243.800,1359.900,5.900,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(242.300,1357.500,1.300,0,7);x.fill();
  x.translate(578,1650);x.rotate(Math.sin(t*1.1)*.006);x.scale(1,1+Math.sin(t*1.7)*.003);x.translate(-578,-1650);
  x.save();x.translate(PX(BP[2]),PY(BP[1]));x.translate((BP[2]-BP[0])*E,0);x.scale(-1,1);x.drawImage(IMG.n_pie,0,0,(BP[2]-BP[0])*E,(BP[3]-BP[1])*E);x.restore();
  const hx=PX(632*1.1),hy=PY(378*1.1);x.save();x.translate(hx,hy);x.rotate(Math.sin(t*4.6)*(.03+.13*esc.hb));x.scale(-1,1);x.drawImage(IMG.n_man,(BM[0]-632*1.1)*E,(BM[1]-378*1.1)*E,(BM[2]-BM[0])*E,(BM[3]-BM[1])*E);x.restore();
