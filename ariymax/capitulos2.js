@@ -76,7 +76,7 @@ Object.assign(CHARLAS,{
 
 /* ===== VIAJES: despegue desde el jardín y vuelos entre paradas ===== */
 /* dibujo completo de un personaje (con su boca) para verlo de lejos o de cerca, con bordes nítidos */
-window.dibujo=async(J,k)=>{const F=FIG[k],i=(await J.carga(J.ART[k])).image,b=J.ART['b_'+k]&&(await J.carga(J.ART['b_'+k])).image,w=F?.w||i.width,h=F?.h||i.height,t=J.lienzo(w,h,g=>{g.drawImage(i,0,0,w,h);if(b&&F?.b)g.drawImage(b,...F.b)});t.anisotropy=4;t.ce=F?[F.cara[0]/w,1-F.cara[1]/h]:[.5,.5];t.w=w;t.h=h;return t};
+window.dibujo=async(J,k)=>{const F=FIG[k],i=(await J.carga(J.ART[k])).image,b=J.ART['b_'+k]&&(await J.carga(J.ART['b_'+k])).image,w=F?.w||i.width,h=F?.h||(k=='cindara'?760:i.height),t=J.lienzo(w,h,g=>{g.drawImage(i,0,0,w,F?h:i.height*w/i.width);if(b&&F?.b)g.drawImage(b,...F.b)});t.anisotropy=4;t.ce=F?[F.cara[0]/w,1-F.cara[1]/h]:[.5,.5];t.w=w;t.h=h;return t};
 const LLEGA={lucerna:['lucerna',1000],cindara:['cindara',640],kai:['kaicara',600],pyros:['pyroscara',1050],helena:['estacion',900],lumex:['lumexcara',1000],voidan:['voidancara',1000]};
 HACER.viaje=J=>{
  const {T,R,V,rnd,pick,lim,mez,lienzo,brillo,nota}=J,S=new T.Scene,cam=new T.PerspectiveCamera(50,1,.1,500);S.add(cam,new T.HemisphereLight(0xffffff,0x6070b0,2.6));
