@@ -75,6 +75,9 @@ Object.assign(CHARLAS,{
 });
 
 /* ===== VIAJES: despegue desde el jardín y vuelos entre paradas ===== */
+/* dibujo completo de un personaje (con su boca) para verlo de lejos o de cerca, con bordes nítidos */
+window.dibujo=async(J,k)=>{const F=FIG[k],i=(await J.carga(J.ART[k])).image,b=J.ART['b_'+k]&&(await J.carga(J.ART['b_'+k])).image,w=F?.w||i.width,h=F?.h||i.height,t=J.lienzo(w,h,g=>{g.drawImage(i,0,0,w,h);if(b&&F?.b)g.drawImage(b,...F.b)});t.anisotropy=4;t.ce=F?[F.cara[0]/w,1-F.cara[1]/h]:[.5,.5];t.w=w;t.h=h;return t};
+const LLEGA={lucerna:['lucerna',1000],cindara:['cindara',640],kai:['kaicara',600],pyros:['pyroscara',1050],helena:['estacion',900],lumex:['lumexcara',1000],voidan:['voidancara',1000]};
 HACER.viaje=J=>{
  const {T,R,V,rnd,pick,lim,mez,lienzo,brillo,nota}=J,S=new T.Scene,cam=new T.PerspectiveCamera(50,1,.1,500);S.add(cam,new T.HemisphereLight(0xffffff,0x6070b0,2.6));
  const fon=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({depthWrite:false}));fon.renderOrder=-20;fon.position.z=-300;cam.add(fon);titila(T,cam,fon,J);
@@ -89,10 +92,10 @@ HACER.viaje=J=>{
   const H=[];return{m,H,mete(x,y,z,w,vx,vy,dt){for(const q of H){q[0]+=vx*dt;q[1]+=vy*dt}if(dt||!H.length){H.unshift([x,y,z]);if(H.length>N)H.pop()}luz.position.set(x,y,z);luz.scale.setScalar(w*3.4);for(let i=0;i<N;i++){const q=H[Math.min(i,H.length-1)],r=H[Math.min(i+1,H.length-1)];let dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1;const k=w*(1-i/N*.7);p.set([q[0]-dy/l*k,q[1]+dx/l*k,q[2],q[0]+dy/l*k,q[1]-dx/l*k,q[2]],i*6)}g.attributes.position.needsUpdate=true},limpia(){H.length=0}}}
  const c1=cinta('#ff9fd0','#8f5bd6'),c2=cinta('#8fe0ff','#3a78e0');
  const listo=Promise.all(['fondo','arifly','maxfly','ariatras','maxatras','jardin'].map(k=>J.carga(J.ART[k]))).then(async t=>{t[0].wrapS=t[0].wrapT=T.MirroredRepeatWrapping;fon.material.map=t[0];ari=J.pers(t[1],'v',2.5);max=J.pers(t[2],'oreja',2.5);sA=J.pers(t[3],'ari',2.3);sM=J.pers(t[4],'v',2.1);sM.material.uniforms.f.value=0;jar=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t[5],transparent:true,depthWrite:false}));jar.renderOrder=1;S.add(ari,max,sA,sM,jar);
-  for(const c of CAPS){const i=(await J.carga(J.ART[c.m])).image;tDes[c.id]=lienzo(256,256,g=>{g.drawImage(i,0,0,256,256);g.globalCompositeOperation='destination-in';const r=g.createRadialGradient(128,128,70,128,128,127);r.addColorStop(0,'#000');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,256,256)})}
+  for(const c of CAPS){const q=LLEGA[c.id];const m=await dibujo(J,q[0]);if(c.id=='cindara'){const g=m.image.getContext('2d'),w=m.w,h=m.h,n=lienzo(w,h,x=>{x.fillStyle='#000';x.beginPath();x.ellipse(w*.5,h*.5,w*.38,h*.38,0,0,7);x.fill();for(let i=0;i<17;i++){const a=i/17*6.283,q=[.1,.13,.085,.12][i%4]*w;x.beginPath();x.arc(w*.5+Math.cos(a)*w*.355,h*.5+Math.sin(a)*h*.375,q,0,7);x.fill()}}).image;g.globalCompositeOperation='destination-in';g.filter='blur(2px)';g.drawImage(n,0,0);g.filter='none';m.ce=[.5,.5]}tDes[c.id]=m;m.k=q[1]}
   des=new T.Sprite(new T.SpriteMaterial({transparent:true,depthWrite:false}));des.renderOrder=-2;S.add(des)});
  let giro=0,t=0,modo,fin,W=1,H=1,hx=8,hy=5.6,cu,vel,mot=0,son=null;const suena=k=>{const p=son,n=J.vuelo(k);son=()=>{p?.();n?.()}},calla=()=>{son?.();son=null};
- return {listo,config(m,d,f){modo=m;fin=f;if(d){des.material.map=tDes[d];des.material.needsUpdate=true}},
+ return {listo,config(m,d,f){modo=m;fin=f;if(d){des.material.map=tDes[d];des.center.set(...tDes[d].ce);des.material.needsUpdate=true}},
   medir(w,h){W=w;H=h;cam.aspect=w/h;cam.position.set(0,0,12);cam.updateProjectionMatrix();hy=12*Math.tan(25*Math.PI/180);hx=hy*cam.aspect;const q=600*Math.tan(25*Math.PI/180)*1.05;fon.scale.set(q*Math.max(cam.aspect,.65),q,1);if(fon.material.map)fon.material.map.repeat.set(cam.aspect<1?.32:1,cam.aspect<1?1.05:.9)},
   sale(){calla()},entrar(){calla();t=giro=mot=0;cu=4;if(modo!='despegue')suena('viaje');vel=modo=='despegue'?0:16;c1.limpia();c2.limpia();const d=modo=='despegue';jar.visible=sA.visible=sM.visible=luna.visible=d;ari.visible=max.visible=!d;des.visible=!d;tierra.visible=false;ari.scale.setScalar(1);max.scale.setScalar(1);cam.position.y=0;J.meta(d?'Modo turbo':'¡Rumbo a la próxima parada!',0,0,'Toca la pantalla para saltar')},
   puntero(q){if(q=='baja'&&t>1)this.acaba()},acaba(){if(!fin)return;const f=fin;fin=null;calla();J.destello();f()},
@@ -109,7 +112,7 @@ HACER.viaje=J=>{
    else{const D=5.4,e=r(0,1.1),q=r(3.5,D),lo=Math.sin(t*2.3);vel=16+r(.8,2)*40-q*30;const ax=mez(-hx-3,-hx*.26,e),dx=hx*.5*(1-q),dy=hy*.36*(1-q);
     ari.position.set(mez(ax+lo*.3,dx,q),mez(-hy*.2+Math.sin(t*2)*.4,dy,q),mez(0,-9,q));max.position.set(mez(ax+Math.cos(t*2.6)*2.1*k+1.4*k,dx,q),mez(hy*.08+Math.sin(t*2.6)*1.7*k,dy,q),mez(.4,-9,q));const z=k*(1-q*.85);ari.scale.setScalar(z);max.scale.setScalar(z);ari.rotation.z=.25+lo*.12;max.rotation.z=Math.sin(t*2.6)*.35;
     c1.mete(ari.position.x-.8*k*z,ari.position.y-.3,ari.position.z-.1,.36*z,-vel*.45,0,dt);c2.mete(max.position.x-1*k*z,max.position.y-.5*z,max.position.z-.1,.3*z,-vel*.45,0,dt);
-    des.position.set(dx,dy,-16);const u=Math.pow(lim(t/D,0,1),3.2);des.scale.setScalar(mez(1.6,hy*5.4,u));raya(dt,-vel,0,0,.035);if(t>D+.15)this.acaba()}
+    des.position.set(dx,dy,-16);const u=Math.pow(lim(t/D,0,1),3.2);{const m=des.material.map,z=mez(1.6,Math.min(hy*5.4,hx*5),u)/m.k;des.scale.set(m.w*z,m.h*z,1)}raya(dt,-vel,0,0,.035);if(t>D+.15)this.acaba()}
    for(const m of[ari,max,sA])m.material.uniforms.t.value=t;c1.m.material.uniforms.t.value=c2.m.material.uniforms.t.value=t;if(dt)fon.material.map.offset.x+=dt*vel*.0004;tierra.children[1].rotation.y=t*.15;R.render(S,cam)}};
  function raya(dt,vx,vy,cy,l){for(let i=0;i<NL;i++){const d=ld[i];d[0]+=vx*dt*d[3];d[1]+=vy*dt*d[3];if(d[0]<-34)d[0]+=68;if(d[1]<-20)d[1]+=40;const y=d[1]+cy,a=Math.max(.06,Math.abs(vx)*l*d[3]),b=Math.max(.0,Math.abs(vy)*l*1.2*d[3]);lp.set([d[0],y,d[2],d[0]+a,y+b,d[2]],i*6)}lg.attributes.position.needsUpdate=true}};
 
