@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El libro del Sol: programas y datos · Santiago Vargas Domínguez</title>
+<meta name="description" content="Programas, cuadernos de Jupyter y datos de El libro del Sol. Fundamentos de Astrofísica Solar, de Santiago Vargas Domínguez.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=14">
+<script src="script.js" defer>
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header>
+<a class="brand" href="index.html">SANTIAGO VARGAS<span>DOMÍNGUEZ</span>
+</a>
+<button class="menu" aria-expanded="false" aria-controls="navegacion">Menú</button>
+<nav id="navegacion" aria-label="Navegación principal">
+<a href="index.html">Inicio</a>
+<a href="trayectoria.html">Trayectoria</a>
+<a href="investigacion.html">Investigación</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="docencia.html" aria-current="page">Docencia</a>
+<a href="comunidad.html">Actividad académica</a>
+<a href="divulgacion.html">Divulgación</a>
+<a href="arte.html">Arte y ciencia</a>
+<a href="medios.html">Medios</a>
+</nav>
+</header>
+<main id="contenido">
+<section class="intro wrap">
+<p class="eyebrow">MATERIAL DIGITAL</p>
+<h1>El libro del Sol: programas y datos.</h1>
+<p class="lead">Los programas, los cuadernos de Jupyter y los datos de <em>El libro del Sol. Fundamentos de Astrofísica Solar</em>, un texto para estudiantes de posgrado que está en preparación.</p>
+<p><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/tree/main/libro-sol" target="_blank" rel="noopener noreferrer">Abrir la carpeta en GitHub ↗</a> &nbsp; <a class="textlink" href="libro-sol/ejercicios-libro-del-sol.zip" download>Descargar los ejercicios (ZIP)</a></p>
+</section>
+<section class="wrap" id="ejercicios">
+<p class="eyebrow">APÉNDICES B Y C</p>
+<h2>Ejercicios computacionales.</h2>
+<article class="editorial-row"><div class="rowlabel">Ejercicio B.1</div><div><h3>Equilibrio hidrostático</h3><p>Integra una atmósfera isoterma con los métodos de Euler y Runge–Kutta y mide cómo baja el error al reducir el paso.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/cuadernos/b1_hidrostatico.ipynb" target="_blank" rel="noopener noreferrer">Ver el cuaderno ↗</a> &nbsp; <a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/codigo/b1_hidrostatico.py" target="_blank" rel="noopener noreferrer">Ver el programa ↗</a></p></div></article>
+<article class="editorial-row"><div class="rowlabel">Ejercicio B.2</div><div><h3>Transporte radiativo</h3><p>Calcula el oscurecimiento al limbo de una atmósfera gris y lo compara con la solución analítica.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/cuadernos/b2_transporte.ipynb" target="_blank" rel="noopener noreferrer">Ver el cuaderno ↗</a> &nbsp; <a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/codigo/b2_transporte.py" target="_blank" rel="noopener noreferrer">Ver el programa ↗</a></p></div></article>
+<article class="editorial-row"><div class="rowlabel">Ejercicio B.3</div><div><h3>Onda magnetosónica en MHD</h3><p>Propaga una onda en una dimensión y muestra el efecto de la difusión numérica y de la condición de Courant.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/cuadernos/b3_mhd1d.ipynb" target="_blank" rel="noopener noreferrer">Ver el cuaderno ↗</a> &nbsp; <a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/codigo/b3_mhd1d.py" target="_blank" rel="noopener noreferrer">Ver el programa ↗</a></p></div></article>
+<article class="editorial-row"><div class="rowlabel">Ejercicio B.4</div><div><h3>Una fulguración real</h3><p>Obtiene los tiempos y la energía radiada de la fulguración M2.5 del 7 de junio de 2011 con datos de GOES-15.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/cuadernos/b4_goes.ipynb" target="_blank" rel="noopener noreferrer">Ver el cuaderno ↗</a> &nbsp; <a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/codigo/b4_goes.py" target="_blank" rel="noopener noreferrer">Ver el programa ↗</a></p></div></article>
+<article class="editorial-row"><div class="rowlabel">Ejercicios C.1 y C.3</div><div><h3>Pronóstico de fulguraciones</h3><p>Compara tres formas de separar los datos de entrenamiento y de prueba. Usa un catálogo sintético.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/cuadernos/c1_particiones.ipynb" target="_blank" rel="noopener noreferrer">Ver el cuaderno ↗</a> &nbsp; <a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/codigo/c1_particiones.py" target="_blank" rel="noopener noreferrer">Ver el programa ↗</a></p></div></article>
+<article class="editorial-row"><div class="rowlabel">Ejercicio C.2</div><div><h3>Rotación solar</h3><p>Recupera una ley de rotación por correlación cruzada a partir de un magnetograma de SDO/HMI.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/cuadernos/c2_rotacion.ipynb" target="_blank" rel="noopener noreferrer">Ver el cuaderno ↗</a> &nbsp; <a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/blob/main/libro-sol/codigo/c2_rotacion.py" target="_blank" rel="noopener noreferrer">Ver el programa ↗</a></p></div></article>
+</section>
+<section class="wrap" id="instalacion">
+<p class="eyebrow">CÓMO USARLOS</p>
+<h2>Instalación.</h2>
+<p>Con Python 3.13, descargue los ejercicios, abra una terminal en la carpeta y escriba:</p>
+<pre style="background:#f1f5f8;padding:20px 24px;overflow-x:auto;font-size:15px;line-height:1.6">pip install -r requirements.txt
+cd cuadernos
+jupyter lab</pre>
+<p>El archivo <code>requirements.txt</code> fija la versión de cada biblioteca con la que se comprobaron los programas.</p>
+</section>
+<section class="wrap" id="figuras">
+<p class="eyebrow">FIGURAS Y DATOS</p>
+<h2>Con qué se hizo el libro.</h2>
+<article class="editorial-row"><div class="rowlabel">Figuras</div><div><h3>Programas de las figuras</h3><p>El código en Python de las figuras propias. Algunos programas necesitan además imágenes que no se incluyen en la carpeta.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/tree/main/libro-sol/scripts" target="_blank" rel="noopener noreferrer">Ver los programas ↗</a></p></div></article>
+<article class="editorial-row"><div class="rowlabel">Datos</div><div><h3>Observaciones y modelos</h3><p>Archivos de SDO, GOES-15, RHESSI, e-CALLISTO y Parker Solar Probe, el número de manchas de SILSO y los modelos BS05 y FAL-C. El origen de cada uno se indica en la carpeta.</p><p class="small" style="margin-top:12px"><a class="textlink" href="https://github.com/AstronomiaOAN/santiagovargas/tree/main/libro-sol/datos" target="_blank" rel="noopener noreferrer">Ver los datos ↗</a></p></div></article>
+</section>
+</main>
+<footer id="contacto">
+<div>
+<p class="eyebrow">CONTACTO</p>
+<h2>La ciencia empieza<br>con una conversación.</h2>
+<a class="email" href="mailto:svargasd@unal.edu.co">svargasd@unal.edu.co</a>
+</div>
+<div class="footinfo">
+<p>Santiago Vargas Domínguez<br>Director · <a href="https://astronomiaoan.co/observatorio" target="_blank" rel="noopener noreferrer">Observatorio Astronómico Nacional</a><br><a href="https://unal.edu.co/" target="_blank" rel="noopener noreferrer">Universidad Nacional de Colombia</a><br>Bogotá, Colombia</p>
+<a href="https://scholar.google.com/citations?hl=en&amp;user=9DDaTaAAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Publicaciones en Google Scholar ↗</a>
+<br>
+<a href="https://iauarchive.eso.org/administration/membership/individual/17094/" target="_blank" rel="noopener noreferrer">Perfil en la Unión Astronómica Internacional ↗</a>
+<div class="profile-links"><a href="https://www.researchgate.net/profile/Santiago-Vargas-Dominguez-2?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a><a href="https://orcid.org/0000-0002-5999-4842" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://x.com/astrosvd" target="_blank" rel="noopener noreferrer">X · @astrosvd ↗</a></div>
+<p class="small">© 2026 Santiago Vargas Domínguez</p>
+</div>
+</footer>
+</body>
+</html>
