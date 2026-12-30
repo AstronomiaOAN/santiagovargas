@@ -52,3 +52,6 @@ Instrumentos: VSCO 2 Community Edition (Versilian Studios, CC0). Música origina
 Personas: malla humana base y deformadores de MakeHuman (makehumancommunity.org, CC0), adaptados para el juego.
 Movimiento: capturas de la Carnegie Mellon University Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), creada con financiación de NSF EIA-0196217. Uso libre.
 Texturas PBR (ladrillo, piedra, concreto, asfalto, adoquín, estuco, teja, madera, metal): generadas para el juego.
+
+Estrellas: HYG Database 4.1, de David Nash (https://github.com/astronexus/HYG-Database), licencia CC BY-SA 4.0. Posiciones y brillos recalculados para verse desde Ran (Épsilon Eridani). El archivo cielo/estrellas.json se distribuye con la misma licencia.
+Letra: Michroma y Exo 2 (SIL Open Font License 1.1).
