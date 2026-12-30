@@ -1,4 +1,4 @@
-/* Exorbis · sonido: banda sonora orquestal original y efectos grabados con instrumentos reales; si un archivo no llega, suena una versión sintetizada */
+/* Exilium · sonido: banda sonora orquestal original y efectos grabados con instrumentos reales; si un archivo no llega, suena una versión sintetizada */
 const SON = (() => {
   let X, sal, mus, fxg, sordo, ru, D = null, TB = null, i = 0, prox = 0, vm = .5, vf = .75, cuadroN = 0, sorda = 0, agacha = 1, duro = 0, tS = 4, tM = 9; const hz = n => 440 * 2 ** ((n - 69) / 12);
   // pistas: [archivo, largo del bucle en segundos (0 = una sola vez), volumen]. Cada vuelta empieza sobre la cola de la anterior.

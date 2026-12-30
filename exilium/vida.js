@@ -1,4 +1,4 @@
-/* Exorbis · vida diaria: la isla de la resistencia, gente que hace cosas y el taller de Dalia */
+/* Exilium · vida diaria: la isla de la resistencia, gente que hace cosas y el taller de Dalia */
 
 /* ---------- El agua que esconde a la resistencia ---------- */
 const FOSO = { a: 19, b: 38, nv: 2.95, m: null, construir() { const e1 = POS.u.e1.value.clone(), e2 = POS.u.e2.value.clone(); const W = Object.assign(Object.create(LAGO), { on: [] }); W.construir([REFUGIO[0], REFUGIO[1], 37, this.nv]); this.m = W.m; POS.u.e1.value.copy(e1); POS.u.e2.value.copy(e2);

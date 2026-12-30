@@ -1,4 +1,4 @@
-/* Exorbis · el Umbral (agujero de gusano) y la Tierra: Bogotá, recorrible */
+/* Exilium · el Umbral (agujero de gusano) y la Tierra: Bogotá, recorrible */
 Object.defineProperty(J, 'otro', { get() { return !!(J.luna || J.tierra) } }); // otro mundo que no es Korrath
 
 /* ---------- El Umbral ----------

@@ -1,4 +1,4 @@
-/* Exorbis · efectos: humo volumétrico, faros con haz, lluvia y superficies mojadas */
+/* Exilium · efectos: humo volumétrico, faros con haz, lluvia y superficies mojadas */
 
 /* ---------- Humo y fuego volumétricos ----------
    Cada nube es una esfera de densidad: el rayo la recorre paso a paso con ruido 3D, absorbe luz, se sombrea hacia la estrella y brilla donde está caliente.

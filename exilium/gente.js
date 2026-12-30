@@ -1,4 +1,4 @@
-/* Exorbis · Bogotá llena: ropa de calle, multitud, tráfico, puestos de comida, metro elevado y Terminal del Norte */
+/* Exilium · Bogotá llena: ropa de calle, multitud, tráfico, puestos de comida, metro elevado y Terminal del Norte */
 const TERM = [-128, 792], METRO_C = [-194, 24], METRO_T = [-194, 792], VIA = -224, HV = 9.4, enTerm = (x, y) => x > -214 && x < -40 && y > 704 && y < 880;
 
 /* ---------- Ropa de calle ---------- */

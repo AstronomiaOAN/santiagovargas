@@ -1,4 +1,4 @@
-/* Exorbis · mapa grande y radar. El norte (arriba) apunta siempre hacia Atlas. */
+/* Exilium · mapa grande y radar. El norte (arriba) apunta siempre hacia Atlas. */
 const SITIOS = [['Refugio de los arcos', REFUGIO, '#ffb36a', 'casa'], ['Ciudad de los Sorn', CIUDAD, '#ff8fd0', 'torre'], ['La mina', MINA, '#ffd25a', 'pico'], ['Las jaulas', CELDAS, '#ff7a88', 'jaula'], ['Lugar del impacto', CHOQUE, '#9fd8ff', 'nave'], ['La Golondrina', PISTA, '#ffd25a', 'nave']];
 const MAPA = (() => {
   const L = 380, N = 760, F = 'Rubik,sans-serif', fondo = document.createElement('canvas'); fondo.width = fondo.height = N; let z = 1, cx = 0, cy = 0, abierto = false, arr = null, movio = 0; const $m = i => document.getElementById(i);

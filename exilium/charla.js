@@ -1,4 +1,4 @@
-/* Exorbis · conversaciones: preguntar, responder con tu propio tono y pedir ayuda a KIT */
+/* Exilium · conversaciones: preguntar, responder con tu propio tono y pedir ayuda a KIT */
 const G_ = (f, m) => PER.s == 'm' ? m : f, SABE = {}; // SABE: preguntas ya hechas y confianza ganada
 /* tema: [pregunta, respuesta(s), { si: condición, hace: efecto, una: solo una vez }] */
 const TEMAS = {
@@ -7,6 +7,8 @@ const TEMAS = {
     ['¿Qué quiere la resistencia?', ['Que nadie nazca con collar. Los Sorn tienen una ley que dice que los humanos no existimos si no zumbamos. Queremos que caiga.', 'No queremos hacerles lo que nos hicieron. Queremos vivir al lado, no debajo.']],
     ['¿Y los humanos de la ciudad?', ['Son la mayoría. Unos esperan el momento, otros tienen miedo y otros ya hicieron su vida. No son nuestros enemigos.', 'Habla con ellos. Te van a decir verdades que aquí no nos gusta oír.'], { si: () => J.mi >= 1 }],
     ['¿Cómo evito a los Sorn?', ['No tienen ojos. Leen el suelo. Agáchate y pasas a su lado; corre y te siente media ciudad.', 'Si oyes chasquidos, uno te está buscando. Si oyes un grito, ya te encontró. En el agua y en la arena casi no sienten.']],
+    ['¿Qué es esa esfera de fuego sobre la mina?', ['El Crisol. Un pedazo de volcán con balcones. De ahí sale la energía de los collares y de media ciudad.', 'Nos hacen sacar piedra debajo de eso. Si algún día se cae, por lo menos nadie va a pedir horas extra.']],
+    ['¿Y la nave enorme que da vueltas?', ['El Arca. Lleva mineral a la Aguja y busca pasos con su luz. No puede verte, claro. La luz es para los humanos: para que nos acordemos de que está ahí.']],
     ['¿Qué construyen allá arriba?', ['La Aguja. Un cable que apunta siempre a Atlas, porque los dos planetas nunca dejan de mirarse.', 'Llevan sesenta años con eso. Mi madre cargó piedra para la base.']],
     ['¿Viste caer otra nave como la mía?', ['Vi dos luces. Una eras tú. La otra se perdió detrás del horizonte, y con este relieve podría estar en cualquier parte.'], { si: () => J.mi < 3 }],
     ['¿Tienes algo que me sirva?', ['Toma. Una celda de energía de la Meridiano. Lleva más de un siglo cargada, así que trátala con respeto.'], { si: () => J.mi >= 1, una: 1, hace() { J.extra = (J.extra || 0) + 1; J.energia = J.maxE(); HUD.aviso('Tu aturdidor tiene una carga más') } }]] },
@@ -16,16 +18,21 @@ const TEMAS = {
     ['¿Por qué el eclipse nos ayuda?', ['Porque la estrella y Atlas quedan en línea y jalan juntos. La marea sacude la roca.', 'Con el suelo temblando, tus pasos son un susurro en un estadio.']],
     ['¿Cómo están los que rescatamos?', () => [J.salvados ? `Van ${J.salvados}. Flacos y asustados, pero comen. Eso es bueno.` : 'Todavía no hay a quién revisar. Arregla eso.']],
     ['¿Me revisas?', ['A ver. Respira. Listo. Descansa cuando puedas, que no eres de titanio.'], { hace() { J.vida = J.maxV(); J.o2 = 100; HUD.aviso('Vida y oxígeno al máximo') } }]] },
-  KIT: { rol: 'Tu asistente. El dron que flota a tu lado', hola: () => 'Aquí estoy. Pregunta lo que quieras.', t: [
+  KIT: { rol: 'Tu asistente. El dron que flota a tu lado y proyecta hologramas', hola: () => 'Aquí estoy. Pregunta lo que quieras.', t: [
+    ['Proyecta un guía hasta el objetivo', ['Listo. Sigue a la figura turquesa.'], { mis: 1, si: () => HOLOS.m != 'guia' && (J.marca || J.ruta), hace() { setTimeout(() => { CHARLA.cerrar(); HOLOS.guia() }, 0) } }],
+    ['Consulta lo que hay alrededor', ['Un momento. Abro el mapa holográfico.'], { hace() { setTimeout(() => { CHARLA.cerrar(); HOLOS.consulta() }, 0) } }],
+    ['Lanza un señuelo', ['Va mi doble. Que haga ruido por los dos.'], { si: () => !J.tierra, hace() { setTimeout(() => { CHARLA.cerrar(); HOLOS.senuelo() }, 0) } }],
+    ['¿Para qué nos mandaron a Korrath?', ['Desde la Tierra se veía un planeta con mucha agua, metales y buen clima. El informe lo llamó «apto para la vida humana».', 'Debíamos confirmar el agua, preparar la primera base y averiguar qué le pasó a la Meridiano. Lo tercero ya está resuelto. No fue la antena.']],
+    ['¿Quiénes eran los otros ocho?', ['Comandante Duarte, Kofi, Mei, Iván, Salma, Beto, Freya y Andrés. Estaban en el refugio de popa, el lugar más seguro de la nave.', 'Guardo sus voces. No sé qué hacer con ellas, pero borrarlas no es una opción.']],
     ['¿Quién eres tú, exactamente?', ['KIT: Kit de Inteligencia para Tripulantes. Manejo tu oxígeno, tu mapa y tu radio, cuando hay radio.', 'También hago compañía. Eso no venía en el manual, pero nadie se ha quejado.']],
-    ['¿Qué hago ahora?', () => [J.pasoA ? `${J.pasoA.t}. ${J.pasoA.como || ''}` : J.preso ? 'Estás en una jaula. Espera a que el guardia se aleje y fuerza la cerradura con Acción.' : 'No hay nada urgente. Habla con la gente, visita la ciudad o busca una caravana.']],
+    ['¿Qué hago ahora?', () => [J.pasoA ? `${J.pasoA.t}. ${J.pasoA.como || ''}` : J.preso ? 'Estás en una jaula. Espera a que el guardia se aleje y pídeme que abra la cerradura con Acción.' : 'No hay nada urgente. Habla con la gente, visita la ciudad o busca una caravana.']],
     ['¿Cómo disparo el aturdidor?', () => [TACTIL ? 'Con el botón Aturdir. Apunta arrastrando el dedo a la derecha.' : 'Apunta con el mouse y haz clic con el botón izquierdo. Si prefieres el teclado, presiona F.', 'Cada disparo gasta una carga. Se recuperan solas en unos segundos.']],
     ['Márcame el oxígeno más cercano', () => { const o = O2.reduce((a, b) => J.pos.distanceTo(b.p) < J.pos.distanceTo(a.p) ? b : a); J.ruta = o.p.clone(); return [`Hay oxígeno a ${Math.round(J.pos.distanceTo(o.p))} metros. Lo marqué.`] }],
     ['¿Qué significan los ruidos de los Sorn?', ['Chasquidos: sintieron algo y te están buscando con el eco. Un grito: ya saben dónde estás. Una trompa lejana: vienen más.', 'Mira también la luz de su pecho. Azul, calma. Ámbar, sospecha. Roja, te persiguen.']],
     ['¿Dónde está Alex?', () => [J.mi < 3 ? 'No lo sé. Perdí su nave en la tormenta. Podría estar muy cerca o al otro lado del planeta.' : J.mi == 3 ? 'Hay una señal de auxilio humana. Con tres mediciones te digo el lugar.' : J.mi == 4 && J.pa < 5 ? 'En Veda, la luna. Con gente que no usa collar.' : J.mi == 8 || J.mi == 9 ? 'Del otro lado, sosteniendo el Umbral con las dos manos. Cada hora aquí son días para Alex.' : 'En la base de Veda. Dice que su «mucha suerte» funcionó.']],
     ['¿Qué es el Umbral?', ['Un agujero de gusano: dos puntos del espacio pegados como las dos caras de una hoja doblada. Por eso la boca es una esfera y no una puerta.', 'Hay que sostenerlo abierto desde un lado mientras alguien cruza. Si se suelta, se cierra en menos de un segundo.'], { si: () => J.mi >= 5 }],
     ['¿Korrath es un planeta o una luna?', ['Un planeta. Él y Atlas son un planeta doble: giran uno alrededor del otro y siempre se muestran la misma cara. Por eso Atlas no se mueve del cielo.', 'La luna es Veda, esa piedra pálida que pasa por el cielo.']],
-    ['¿Qué nos pasó allá arriba?', ['Una fulguración de clase X. Primero llegó la luz, luego partículas y al final una nube de plasma magnetizado.', 'Al sacudir el campo magnético, metió corriente en cada cable de la Aurora. La nave se quemó por dentro.']]] }
+    ['¿Qué nos pasó allá arriba?', ['Una fulguración de clase X, justo el día de llegada. La puntualidad del universo es admirable. Primero llegó la luz, luego partículas y al final una nube de plasma magnetizado.', 'Al sacudir el campo magnético, metió corriente en cada cable de la Aurora. El reactor dos estalló y se llevó la popa con ocho personas adentro.']]] }
 };
 /* Los rescatados: cada quien tiene nombre, oficio, una historia y algo que ofrecer */
 const GENTE = [

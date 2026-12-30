@@ -1,4 +1,4 @@
-/* Exorbis · Bogotá: la sabana completa, los cerros, el Observatorio, las rutas por calles y los viajes por dentro */
+/* Exilium · Bogotá: la sabana completa, los cerros, el Observatorio, las rutas por calles y los viajes por dentro */
 const OBS = [0, -104], GUADA = [585, -330, 292], enCiu = p => p[0] < 240 && p[1] < 500;
 
 /* ---------- Rutas: por carreras y calles, nunca en línea recta por encima de las casas ---------- */

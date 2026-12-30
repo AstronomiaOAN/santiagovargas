@@ -1,4 +1,4 @@
-/* Exorbis · los Sorn, sus vehículos y los humanos cautivos. Todos miran hacia +Z. */
+/* Exilium · los Sorn, sus vehículos y los humanos cautivos. Todos miran hacia +Z. */
 PLACA = 0;
 /* ---------- Cuerpos ---------- */
 const NAC = '#cfc4cc', NAC2 = '#8f7f9c', OSC = '#2a2432';
