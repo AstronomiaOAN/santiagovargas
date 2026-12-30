@@ -48,3 +48,7 @@ bees buzzing.aif — simongray (CC0) http://www.freesound.org/people/simongray/s
 Drink Pouring.wav — antwash (CC0) http://www.freesound.org/people/antwash/sounds/118559/
 
 Instrumentos: VSCO 2 Community Edition (Versilian Studios, CC0). Música original compuesta para el juego.
+
+Personas: malla humana base y deformadores de MakeHuman (makehumancommunity.org, CC0), adaptados para el juego.
+Movimiento: capturas de la Carnegie Mellon University Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), creada con financiación de NSF EIA-0196217. Uso libre.
+Texturas PBR (ladrillo, piedra, concreto, asfalto, adoquín, estuco, teja, madera, metal): generadas para el juego.
