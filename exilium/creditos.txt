@@ -57,3 +57,6 @@ Estrellas: HYG Database 4.1, de David Nash (https://github.com/astronexus/HYG-Da
 Letra: Michroma y Exo 2 (SIL Open Font License 1.1).
 
 Pregones de Bogotá: el de las arepas y la voz que dice «Exilium» son grabaciones de Santiago Vargas. Los demás son voces sintéticas de Piper: «ald» (dominio público, Unlicense), «claude» de HirCoir (Apache 2.0) y «daniela», entrenada con el corpus de español argentino de OpenSLR 61, de Google (CC BY-SA 4.0). Entonación modificada para este juego.
+
+Imágenes de la Tierra en la introducción: NASA, distribuidas con three-globe (Vasco Asturiano, licencia MIT).
+Voces del prólogo y de la introducción: sintéticas, de Piper.
