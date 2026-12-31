@@ -47,7 +47,7 @@ Object.assign(CHARLAS,{
   ['','Max lifted his ears and stared at her, as if he were making up his mind about something.',0,'lluvia',0,'orejas'],
   ['Max','No, it isn\'t fair. But stars never go out completely, Ari. They just change.',0,'lluvia'],
   ['Ari','W-who said that!? … Max!? YOU CAN TALK!?',0,'lluvia','espacio','susto'],
-  ['Max','I always could. I was just waiting for the right moment to tell you.'],
+  ['Max',"Yes! I always could. I was just waiting for the right moment to tell you."],
   ['Max','I\'m not an ordinary dog: I\'m a traveler from another planet. And I have lots of friends for you to meet!'],
   ['Max','Look what I had buried in the garden: space traveler goggles!','gafas'],
   ['Ari','Then I\'ll keep a logbook. That way I can tell Tita everything we discover!'],
