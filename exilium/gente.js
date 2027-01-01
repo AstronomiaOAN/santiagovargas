@@ -53,4 +53,4 @@ const METRO = { D: 17, tr: [],
 { const p0 = VIAJE.paso, a0 = VIAJE.aterriza; VIAJE.paso = dt => VIAJE.a.metro ? METRO.paso(dt) : p0(dt); VIAJE.aterriza = () => VIAJE.a.metro ? METRO.fin() : a0() }
 
 /* ---------- De zona a zona: laguna, terminal, centro y cerro ---------- */
-const ZONA = { de: (x, y) => y > 980 ? 0 : y > 540 ? 1 : x > 300 ? 3 : 2, via(a, b) { const p = this.de(...a), q = this.de(...b); if (p == q) return b; return p == 0 ? CHIVA_G : p == 1 ? (q == 0 ? CHIVA_B : METRO_T) : p == 2 ? (q == 3 ? [TELE[0] - 2, TELE[1]] : METRO_C) : TIERRA.cumbre }, pos(p) { if (!p) return p; const a = KOR.loc(J.up), b = KOR.loc(V().copy(p).normalize()), q = this.via(a, b); return q == b ? p : EN(...q) } };
+const ZONA = { de: (x, y) => y > 980 ? 0 : y > 540 ? 1 : x > 300 ? 3 : 2, via(a, b) { const p = this.de(...a), q = this.de(...b); if (p == q) return b; return p == 0 ? CHIVA_G : p == 1 ? (q == 0 ? CHIVA_B : METRO_T) : p == 2 ? (q == 3 ? [TELE[0] - 2, TELE[1]] : METRO_C) : TIERRA.tope }, pos(p) { if (!p) return p; const a = KOR.loc(J.up), b = KOR.loc(V().copy(p).normalize()), q = this.via(a, b); return q == b ? p : EN(...q) } };
