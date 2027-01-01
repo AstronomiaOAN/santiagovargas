@@ -60,3 +60,12 @@ Pregones de Bogotá: el de las arepas y la voz que dice «Exilium» son grabacio
 
 Imágenes de la Tierra en la introducción: NASA Visible Earth (Blue Marble, nubes, relieve y luces nocturnas), recortadas y retocadas para el juego.
 Voces del prólogo y de la introducción: sintéticas, de Piper.
+
+Imágenes astronómicas del telescopio y cielo de la introducción, tomadas de Stellarium (stellarium.org), recortadas y adaptadas para el juego:
+Messier 83: TRAPPIST/E. Jehin/ESO. NGC 1365: ESO/IDA/Danish 1.5 m/R. Gendler, J-E. Ovaldsen, C. Thöne y C. Féron. NGC 7742: Hubble Heritage Team, NASA/ESA.
+NGC 362: ESO/VISTA VMC. NGC 5189 y Centaurus A (NGC 5128): ESO. El Joyero (NGC 4755): ESO/Y. Beletsky. Procesamiento adicional de algunas imágenes: Sun Shuwei.
+Luna: mapa de Ruslan Kabatsayev (CC BY-SA 4.0), con datos de sondas. Júpiter: James Hastings-Trew, con datos de Cassini. Saturno: Oleg Pluton (CC BY 4.0).
+Vía Láctea: panorama de Axel Mellinger, Universidad de Potsdam, modificado para el juego.
+
+Escudo del Observatorio, retrato de Agustín Codazzi y fotografías antiguas del Observatorio: aportados por Santiago Vargas.
+Las empresas de flotas, sus nombres y sus diseños son inventados.

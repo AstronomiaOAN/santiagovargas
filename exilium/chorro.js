@@ -1,0 +1,21 @@
+/* Exilium · chorros de propulsión: núcleo blanco, diamantes de choque, envoltura turbulenta que se abre, halo en la tobera y destello visto de frente */
+const CHORRO = { L: [], n: 0,
+  geo() { if (this.g) return this.g; const g = new T.BufferGeometry, P = [], I = [], NY = 26; for (let j = 0; j <= NY; j++) for (const x of [-1, -.5, 0, .5, 1]) P.push(x, j / NY, 0); for (let j = 0; j < NY; j++) for (let i = 0; i < 4; i++) { const a = j * 5 + i; I.push(a, a + 1, a + 6, a, a + 6, a + 5) } const b = P.length / 3; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) P.push(x, y, 1); I.push(b, b + 1, b + 2, b, b + 2, b + 3); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); return this.g = g },
+  nuevo() { const u = { b: { value: V() }, d: { value: V(0, 1, 0) }, r: { value: 1 }, L: { value: 10 }, k: { value: 1 }, t: uT, s: { value: Math.random() * 50 }, c1: { value: new T.Color }, c2: { value: new T.Color }, va: { value: 1 } }, m = new T.Mesh(this.geo(), new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: u, vertexShader: `uniform vec3 b,d;uniform float r,L,t,s,va;varying vec3 v;varying float fr;
+      void main(){v=position;vec3 vi=normalize(cameraPosition-b);fr=abs(dot(vi,d));vec3 p;if(position.z>.5){vec3 R=normalize(cross(vec3(.013,1.,.007),vi)),U=cross(vi,R);p=b+(R*position.x+U*position.y)*r*(3.0+2.2*fr)+vi*r*.5;}else{float y=position.y;vec3 q=b+d*y*L,w=normalize(cross(d,cameraPosition-q)+vec3(1e-5));float an=mix(1.15,1.15+2.5*va,pow(y,.75));p=q+w*position.x*r*an+w*sin(y*9.-t*31.+s)*r*.10*y;}gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, fragmentShader: `uniform vec3 c1,c2;uniform float t,k,s,L,r,va;varying vec3 v;varying float fr;${RUIDO}
+      void main(){vec3 c;if(v.z>.5){float q=length(v.xy);float n=.86+.14*n3(vec3(t*22.,s,1.));float ra=pow(max(0.,1.-abs(v.y)*5.5),2.)*exp(-abs(v.x)*2.6)*.55;c=(vec3(1.)*exp(-q*q*70.)*2.6+mix(vec3(1.),c1,.6)*exp(-q*q*16.)*1.1+c1*exp(-q*4.2)*.75*smoothstep(1.,.55,q)+c1*ra)*n*.55;}
+      else{float y=v.y,x=abs(v.x),an=1.15+2.5*va*pow(y,.75),X=x*an;float n=f3(vec3(v.x*2.4,y*L/r*.42-t*15.,s)),n2=f3(vec3(v.x*6.,y*L/r*1.1-t*26.,s+9.));
+       float cu=pow(1.-y,1.5)*smoothstep(0.,.02,y);float env=smoothstep(1.,.15,x+(n-.5)*.75*(.25+y));
+       float nu=exp(-pow(X/(.62*(1.-.72*y)),2.)*2.2)*pow(1.-y,2.6);
+       float ce=y*L/r*.30,f=fract(ce),di=max(0.,1.-abs(f-.42)*3.4-X*1.5);di=di*di*exp(-y*3.4)*3.;
+       c=c2*env*cu*(.35+1.5*n)*.85+c1*env*cu*(.25+1.3*n2)*exp(-X*1.25)*1.25+mix(c1,vec3(1.),.72)*nu*(1.5+.9*n2)+vec3(1.)*di*1.15;c*=.92+.08*sin(t*71.+s);c*=mix(.80,.32,fr*fr);}
+       gl_FragColor=vec4(c*k,1.);}` })); m.frustumCulled = false; m.renderOrder = 21; m.userData.movil = 1; S.add(m); const q = { m, u, t: 0 }; this.L.push(q); return q },
+  /* p: boca de la tobera · d: hacia dónde sale · r: radio · L: largo · k: fuerza · va: cuánto se abre (1 en el vacío, .3 en el aire) */
+  pon(p, d, r, L, c1 = '#8fe6ff', c2 = '#2a6cff', k = 1, va = 1) { if (k < .02) return; if (this.f0 !== uT.value) { this.f0 = uT.value; for (const q of this.L) { q.t = 0; q.m.visible = false } } const q = this.L.find(q => q.t && q.u.b.value.distanceToSquared(p) < r * r * .3) || this.L.find(q => !q.t) || (this.L.length < 24 ? this.nuevo() : null); if (!q) return; q.t = 1; const u = q.u; u.b.value.copy(p); u.d.value.copy(d).normalize(); u.r.value = r * (.94 + Math.random() * .12); u.L.value = L * 1.25 * (.92 + Math.random() * .16) * (.55 + .45 * k); u.k.value = k; u.va.value = va; u.c1.value.set(c1); u.c2.value.set(c2); q.m.visible = true; return q },
+  /* destello que ilumina lo que está cerca */
+  luz(p, c, k) { const l = this.l; l.position.copy(p); l.color.set(c); l.intensity = k * (.8 + Math.random() * .4); this.tl = uT.value },
+  /* desde un punto propio de un objeto */
+  de(o, x, y, z, dx, dy, dz, r, L, ...a) { o.updateWorldMatrix(true, false); return this.pon(V(x, y, z).applyMatrix4(o.matrixWorld), V(dx, dy, dz).transformDirection(o.matrixWorld), r, L, ...a) }
+};
+CHORRO.l = new T.PointLight('#7fc4ff', 0, 9, 1.7); S.add(CHORRO.l);
+{ const p0 = pasoFx; pasoFx = dt => { p0(dt); if (CHORRO.tl !== uT.value) CHORRO.l.intensity *= .6; if (CHORRO.f0 !== uT.value) for (const q of CHORRO.L) { q.t = 0; q.m.visible = false } } }
