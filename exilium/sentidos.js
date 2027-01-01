@@ -2,7 +2,7 @@
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e };
 
 /* ---------- Primera persona ---------- */
-const FP = { fuera() { if (MANOS.g) MANOS.g.visible = false; NOVA.g.visible = NOVA.cab.visible = true }, on: () => AJ.cam != 1, k: 0, h: 1.64,
+const FP = { fuera() { if (MANOS.g) MANOS.g.visible = false; NOVA.g.visible = NOVA.cab.visible = true }, on: () => AJ.vis == 1, k: 0, h: 1.64,
   si() { return this.on() && J.jugando && !J.cine && !J.perso && !J.charla && !JAULA.on && J.vivo && !AUR.on && !(J.modo == 'moto' && J.moto?.auto) },
   arma() { return this.si() && J.modo == 'pie' && J.armado && !J.tierra && !J.luna && !J.canal && RELOJ.w < .1 && !(GESTO.a) && COMB.tg <= 0 && !(J.vel.length() > 5.6 && J.apunta <= 0) },
   camara(dt) { const u = J.up, f = J.camF, n = NOVA, e = n.g.scale.y; this.h = mez(this.h, (J.agachado ? 1.02 : 1.63) * e, 1 - Math.exp(-9 * dt)); const c = Math.cos(J.pit), s = Math.sin(J.pit), v = V().copy(f).multiplyScalar(c).addScaledVector(u, -s), v2 = J.vel.length(), an = CALMA ? 0 : lim(v2 / 7, 0, 1) * (n.suelo ? 1 : 0), p = V();
