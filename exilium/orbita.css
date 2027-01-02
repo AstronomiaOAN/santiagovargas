@@ -1,0 +1,64 @@
+/* Exilium · botones como trazos de una carta celeste: una línea, un astro y su órbita; nada de tarjetas */
+html body button{--t:var(--sol);position:relative;background:none;color:var(--crema);border:0;border-radius:0;clip-path:none;transform:none;box-shadow:none;text-shadow:0 1px 6px #02080c;font-weight:600;letter-spacing:.015em;padding:.75rem 1.1rem .75rem 2.5rem;text-align:left;isolation:isolate}
+html body button>*{transform:none}
+html body button::before{content:"";position:absolute;left:.55rem;top:50%;width:1.15rem;height:1.15rem;margin:-.575rem 0 0;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--t) 0 2.5px,#0000 3.2px);border:1.5px solid color-mix(in srgb,var(--t) 75%,#0000);border-right-color:#0000;clip-path:none;transform:rotate(-35deg);transition:transform .35s,background .2s;opacity:1}
+html body button::after{content:"";position:absolute;inset:auto 0 0 1.1rem;height:1.5px;background:linear-gradient(90deg,var(--t),#0000);transform:scaleX(.42);transform-origin:0 50%;transition:transform .3s;opacity:.9}
+html body button:hover,html body button:focus-visible{background:linear-gradient(90deg,color-mix(in srgb,var(--t) 24%,#0000),#0000 88%);color:#fff;outline:0}
+html body button:is(:hover,:focus-visible,[aria-pressed=true])::before{transform:rotate(145deg);background:radial-gradient(circle at 50% 50%,var(--t) 0 5px,#0000 5.7px)}
+html body button:is(:hover,:focus-visible,[aria-pressed=true])::after{transform:none}
+html body button[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--t) 30%,#0000),#0000);color:var(--t)}
+html body button:disabled{--t:#8fa3a8;background:none;color:#a9b9bc}
+html body button.sec{--t:var(--agua)}
+@media(prefers-reduced-motion:reduce){html body button::before,html body button::after{transition:none}}
+/* pestañas y botones compactos: solo la línea */
+html body :is(#peT,#peF p,#ajL,#mapa header,#puC .rue,.mo) button{padding:.5rem .8rem;text-align:center}
+html body :is(#peT,#peF p,#ajL,#mapa header,#puC .rue,.mo) button::before{display:none}
+html body :is(#peT,#peF p,#ajL,#mapa header,#puC .rue,.mo) button::after{inset:auto .3rem 0;background:var(--t);transform:scaleX(.2);transform-origin:50% 50%}
+html body :is(#peT,#peF p,#ajL,#mapa header,#puC .rue,.mo) button:is(:hover,:focus-visible,[aria-pressed=true])::after{transform:none}
+html body :is(#peT,#peF p,#ajL,#mapa header,#puC .rue,.mo) button:is(:hover,[aria-pressed=true],[aria-selected=true]){background:linear-gradient(0deg,color-mix(in srgb,var(--t) 26%,#0000),#0000)}
+/* respuestas: una constelación; cada opción es una estrella unida a la siguiente */
+html body :is(#chO,#deO,#puC .ops){gap:0;position:relative;padding-left:.2rem}
+html body :is(#chO,#deO,#puC .ops)::before{content:"";position:absolute;left:1.27rem;top:1.5rem;bottom:1.5rem;width:0;border-left:1.5px dotted #ffffff70}
+html body :is(#chO,#deO,#puC .ops) button{background:none;padding:.72rem 1rem .72rem 2.9rem;min-height:48px}
+html body :is(#chO,#deO,#puC .ops) button:is(:hover,:focus-visible){background:linear-gradient(90deg,#0000 1.4rem,color-mix(in srgb,var(--t) 24%,#0000) 2.4rem,#0000)}
+html body :is(#deO,#puC .ops) button::before{background:radial-gradient(circle,var(--t) 0 3px,#0c1a20 3.8px)}
+html body #chO button::before{display:none}
+html body #chO kbd{position:absolute;left:.16rem;top:50%;width:1.9rem;height:1.9rem;margin-top:-.95rem;padding:0;display:grid;place-items:center;border-radius:50%;background:#0c1a20;color:var(--t);border:1.5px solid var(--t);box-shadow:none;font:700 .95rem/1 "Exo 2",sans-serif;transition:.2s}
+html body #chO button:is(:hover,:focus-visible) kbd{background:var(--t);color:#0c1a20;box-shadow:0 0 0 4px color-mix(in srgb,var(--t) 30%,#0000)}
+html body #chO .mis{--t:var(--sol);color:var(--sol)}html body #chO button:not(.mis){--t:var(--agua)}
+html body #chO .ya{opacity:.62;--t:#a9b9bc}html body #chO .ya kbd{border-style:dashed}
+html body #chO button::after,html body #deO button::after{inset:auto 0 0 2.9rem;transform:scaleX(0)}
+html body #chO button:is(:hover,:focus-visible)::after,html body #deO button:is(:hover,:focus-visible)::after{transform:none}
+/* aviso de acción: la tecla dentro de una órbita y una línea de mira */
+html body #acc{background:linear-gradient(90deg,#04121800,#041218d0 18% 78%,#04121800);border:0;border-radius:0;clip-path:none;box-shadow:none;color:var(--crema);padding:.5rem 2.6rem .5rem 1.6rem;gap:14px;transform:translateX(-50%);text-shadow:0 1px 5px #02080c;font-size:1.1rem}
+html body #acc>*{transform:none}
+html body #acc::before{display:none}
+html body #acc::after{content:"";position:absolute;left:3.6rem;right:0;bottom:.3rem;height:1.5px;background:linear-gradient(90deg,var(--agua),#0000);clip-path:none}
+html body #acc kbd{position:relative;width:2.5rem;height:2.5rem;padding:0;flex:none;display:grid;place-items:center;border-radius:50%;background:#041218;color:var(--crema);border:1.5px solid var(--agua);box-shadow:none;font-size:1.15rem}
+html body #acc kbd::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid #5ff0d860;border-top-color:var(--sol);animation:orb 3.2s linear infinite}
+@keyframes orb{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){html body #acc kbd::after{animation:none}}
+html body.tactil #acc{padding:.55rem 1.8rem}html body.tactil #acc::after{left:1.4rem;right:1.4rem;background:linear-gradient(90deg,#0000,var(--agua),#0000)}
+/* celular: diales graduados */
+html body #bots button{position:fixed;text-align:center;padding:0;letter-spacing:0;border-radius:50%;border:0;background:radial-gradient(circle,#041218c8 0 62%,#04121870 63%);color:var(--crema);font-size:14px;overflow:visible}
+html body #bots button::before{inset:0;width:auto;height:auto;margin:0;border:0;border-radius:50%;transform:none;background:repeating-conic-gradient(var(--t) 0 2.5deg,#0000 2.5deg 15deg);-webkit-mask:radial-gradient(closest-side,#0000 87%,#000 88%);mask:radial-gradient(closest-side,#0000 87%,#000 88%);z-index:-1}
+html body #bots button::after{inset:5px;height:auto;background:none;border-radius:50%;border:1.5px solid #ffffff38;border-top-color:var(--t);transform:rotate(-30deg);z-index:-1}
+html body #bots #bE{--t:var(--agua)}html body #bots #bF{--t:#ff7a6a}html body #bots #bE{background:radial-gradient(circle,#0d4a48e0 0 62%,#04121870 63%)!important;color:#fff!important}
+html body #bots button:is(.on,:active){background:radial-gradient(circle,color-mix(in srgb,var(--t) 70%,#041218) 0 62%,#04121870 63%);color:#fff}
+html body #bots button:is(.on,:active)::after{transform:rotate(150deg)}
+html body #celda{border:0;border-radius:0;background:linear-gradient(90deg,#04121800,#041218f0 8% 92%,#04121800);border-top:1.5px solid #8fffb0;padding:14px 48px}html body #celda button{--t:#8fffb0;background:none;border:0}
+html body :is(#relB,#kitB) button{background:linear-gradient(0deg,#041218e0,#04121890);padding:.5rem .9rem .6rem .6rem;--t:var(--sol)}html body #kitB button{--t:var(--agua)}html body :is(#relB,#kitB) button::before{display:none}html body :is(#relB,#kitB) button::after{inset:auto 0 0 0}html body :is(#relB,#kitB) kbd{background:none;color:var(--t);border:1.5px solid var(--t);border-radius:50%;width:1.7rem;height:1.7rem;padding:0;display:grid;place-items:center}html body :is(#relB,#kitB) [aria-pressed=true]{color:var(--t)}
+html body #salta{position:absolute}html body #charla>div{border-left:0;background:linear-gradient(90deg,#041218f5 70%,#041218d0)}
+/* creador de personaje y botones con estilos anteriores */
+html body button.sec,html body #perso button:not([style*="background"]){background:none;color:var(--crema)}
+html body #menu button,html body .capa button{padding-left:2.5rem}
+html body :is(#peId,#pePie) button{padding:.7rem .7rem .7rem 2.1rem}
+html body :is(#peId,#pePie) button::before{left:.45rem}
+html body #perso button[aria-pressed=true]:not(.col),html body #perso #peOk{color:var(--sol);background:linear-gradient(90deg,#ffd25a40,#ffd25a08);text-shadow:0 1px 6px #02080c}
+html body #perso button[style*="background"]::after{display:none}
+html body #perso>div{border-radius:0;border:0;background:linear-gradient(90deg,#061a22f5 82%,#061a22c0)}
+html body #peNom{border-radius:0;background:none;border:0;border-bottom:1.5px solid var(--sol);color:var(--crema)}html body #peNom::placeholder{color:#c6d6d6}
+html body #perso button[aria-pressed=true]:not(.col),html body #perso #peOk{color:var(--sol)!important;background:linear-gradient(90deg,#ffd25a48,#ffd25a0a)!important}
+html body #pePie button{white-space:nowrap}html body #pePie{gap:4px}
+html body #ajustes>div,html body :is(#ficha,#diario,#decide)>div{border-radius:0;background:linear-gradient(90deg,#061a22fa,#061a22d8);border:0;border-top:1.5px solid var(--sol)}
+html body :is(#menu,#arma) kbd{background:none;color:var(--crema);border:1.5px solid #ffffff80;border-radius:99px}
+html body #perso .col,html body #perso .col:hover{background:var(--c)!important;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff40}html body #perso .col::after{display:none}html body #perso .col[aria-pressed=true]{outline:3px solid var(--sol);outline-offset:2px}
