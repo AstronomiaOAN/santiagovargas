@@ -26,7 +26,7 @@ const VIAL = { tp: 0, PQ: [],
   const q0 = COMB.pega; COMB.pega = function (me, tp, dir, pat) { q0.call(this, me, tp, dir, pat); if (tp && J.tierra && !(tp == 1 && NINO(me))) POLI.delito(me.poli ? 1 : .55, me.poli ? 'Agresión a la autoridad' : 'Agresión en la vía pública') };
   const m0 = Moto.prototype.manejar; Moto.prototype.manejar = function (dt, ...a) { m0.call(this, dt, ...a); if (this.auto && J.moto == this) VIAL.maneja(this, dt) };
   const e0 = camara; camara = function (dt) { e0(dt); if (J.modo == 'moto' && J.moto?.auto) NOVA.g.visible = false };
-  const o0 = TIERRA.opc; TIERRA.opc = function (add) { o0.call(this, add); if (J.celda || !CIU() || J.modo != 'pie') return; for (const o of this.autos) if (!o.bus && o.v < 3 && o.m.visible) add(o.m.position, 3.3, 'Robar el carro', () => VIAL.roba(o), .6); VENDE.opc(add) };
+  const o0 = TIERRA.opc; TIERRA.opc = function (add) { o0.call(this, add); if (J.celda || !CIU() || J.modo != 'pie') return; for (const o of this.autos) if (!o.bus && !o.mot && o.v < 3 && o.m.visible) add(o.m.position, 3.3, 'Robar el carro', () => VIAL.roba(o), .6); VENDE.opc(add) };
   const g1 = TIERRA.gente; TIERRA.gente = function (a) { g1.call(this, a); VIAL.parquea() };
   const t0 = TIERRA.paso; TIERRA.paso = function (dt) { t0.call(this, dt); if (J.jugando && !J.cine && CIU()) { VIAL.pita(dt); for (const o of this.autos) if (o.par_ > 0) { o.par_ -= dt; o.v = Math.min(o.v, .3) } } CENTRO.paso(); POLI.paso(dt); VENDE.paso(dt); MUSICA_.paso(dt) } }
 

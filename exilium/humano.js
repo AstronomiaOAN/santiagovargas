@@ -93,7 +93,7 @@ function barbaH(o, P, N, mC, gc, C) { const I = HUM.L[0].c.array, Z = mC.geometr
 
 /* ---------- Vestir: arma el cuerpo completo ---------- */
 const HUESOS = ['pel', 'tor', 'cab', 'bi', 'ai', 'mi', 'di', 'bd', 'ad', 'md', 'dd', 'pi', 'ri', 'ti', 'pd', 'rd', 'td'], ESC_H = 1.055;
-function desnuda(n) { n.g.traverse(x => { if (x.userData?.mio) { x.geometry.dispose(); if (x.material.userData?.u) { x.material.userData.u.tF.value?.dispose(); x.material.dispose() } } }); for (const c of [...n.g.children]) n.g.remove(c) }
+function desnuda(n) { n.g.traverse(x => { if (x.userData?.mio) { x.geometry.index = null; x.geometry.dispose(); if (x.material.userData?.u) { x.material.userData.u.tF.value?.dispose(); x.material.dispose() } } }); for (const c of [...n.g.children]) n.g.remove(c) }
 function vestir_(o = PER, n = NOVA) { const m = o.s == 'm', q = HUM.medidas(o.s), C = CARA_[m ? 'm' : 'f'], civ = !!o.civil, T0 = o.ropa || TRAJES[o.traje], A = T0[1], B = o.ropa ? T0[2] : DETALLES[o.detalle], dis = o.ropa ? 0 : o.diseno, Gt = '#2b2438'; if (civ) vistaCalle(o); const cv = o.civil || {}, tipo = civ ? cv.n : 0; desnuda(n); n.g.scale.setScalar(ESC_H * (m ? 1 : .968) * (1 + n50(o.alto) * .08));
   n.fem = !m; if (n == NOVA) n.uMo ||= { value: 0 }; n.telas?.forEach(t => TELAS.quita(t)); n.telas = null;
   // esqueleto
