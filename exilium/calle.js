@@ -1,5 +1,5 @@
 /* Exilium · la vida dura de la calle: atropellos, pitos, carros que se pueden robar, Policía, celda, vendedores de la lluvia y música de los almacenes */
-const enCalzada = (x, y) => { if (!enCiudad(x, y) || y > 446 || x > 230) return false; const a = Math.abs(((x + 224 + 640) % 64) - 32), b = Math.abs(((y + 200 + 640) % 64) - 32); return a > 27.2 || b > 27.2 };
+const enCalzada = (x, y) => { if (!enCiudad(x, y) || y > 510 || x > 230) return false; const a = Math.abs(((x + 224 + 640) % 64) - 32), b = Math.abs(((y + 200 + 640) % 64) - 32); return a > 27.2 || b > 27.2 };
 const CIU = () => J.tierra && !TIERRA.guat() && !TIERRA.term() && KOR.loc(J.up)[0] < 240;
 
 /* ---------- Tráfico: pitos, atropellos y carros robados ---------- */
